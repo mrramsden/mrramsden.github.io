@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Basics Mission Control: Year 8 Digital Futures</title>
+<meta name="description" content="A 60-minute, work-at-your-own-pace Year 8 Digital Futures lesson: the four design principles, then design a digital wellbeing poster in Canva (or PowerPoint), with trophies and a certificate.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--ink:#14213D;--blue:#1D6FB8;--sky:#5FA8E8;--deep:#13457A;--ice:#EEF4FB;--line:#C9D8EA;--grey:#55657A;--gold:#F2B84B;--green:#16A34A;--red:#DC2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#F4F8FC;line-height:1.55;font-size:17px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+header.hero{background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;padding:28px 18px 24px;border-top:6px solid var(--gold)}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:0 0 6px;font-size:2.1rem;line-height:1.15}
+.hero p{margin:0;color:#D6E6FA;max-width:700px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.who label{font-size:.85rem;color:#D6E6FA;display:flex;flex-direction:column;gap:3px}
+.who input{font:inherit;padding:8px 10px;border-radius:8px;border:0;min-width:200px}
+.banner{background:#FFF7DB;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:18px 0 0;display:none}
+.banner.show{display:block}
+.banner b{color:#7A5A00}
+.shelf{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,31,58,.06)}
+.shelf .wrap{display:flex;align-items:center;gap:10px;padding:8px 18px;flex-wrap:wrap}
+.shelf .lbl{font-weight:700;color:var(--navy);font-size:.9rem;margin-right:4px}
+.troph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#EEF2F7;filter:grayscale(1);opacity:.45;position:relative;cursor:help;transition:.3s}
+.troph.got{filter:none;opacity:1;background:#FFF4CC;box-shadow:0 0 0 2px var(--gold)}
+.troph .tip{display:none;position:absolute;top:46px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.78rem;padding:6px 9px;border-radius:7px;width:190px;text-align:center;z-index:30}
+.troph:hover .tip,.troph:focus .tip{display:block}
+.count{margin-left:auto;font-weight:700;color:var(--deep)}
+h2{color:var(--navy);margin:0 0 6px;font-size:1.5rem}
+h3{color:var(--deep);margin:22px 0 6px;font-size:1.12rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 0 var(--line)}
+.mission{border-left:8px solid var(--blue)}
+.mission.done{border-left-color:var(--green)}
+.mhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mnum{background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:.85rem}
+.mission.done .mnum{background:var(--green)}
+.mins{color:var(--grey);font-size:.9rem}
+.tick{margin-left:auto;font-weight:700;color:var(--green);display:none}
+.mission.done .tick{display:inline}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan div{background:var(--ice);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.plan b{display:block;color:var(--navy)}
+.tip-box{background:var(--ice);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn-box{background:#FFF1F1;border:1px solid #F5C2C2;border-radius:12px;padding:12px 16px;margin:12px 0}
+.gold-box{background:#FFF7DB;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:default}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#FBFDFF}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt.right{border-color:var(--green);background:#ECFDF3}
+.opt.wrong{border-color:var(--red);background:#FEF2F2}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:.93rem}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.score{font-weight:700;color:var(--navy);margin-top:10px}
+ol.steps{padding-left:22px}
+ol.steps li{margin:8px 0}
+.extlist,.buildlist{list-style:none;padding-left:4px}
+.extlist li,.buildlist li{margin:6px 0}
+.extlist input,.buildlist input{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.page{display:none}.page.on{display:block;animation:fadein .25s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px;max-width:1000px;margin:0 auto}
+.step{font:inherit;font-size:.85rem;font-weight:600;border:2px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:4px 12px;cursor:pointer}
+.step:hover{border-color:var(--sky)}
+.step.done{background:#ECFDF3;border-color:var(--green);color:#166534}
+.step.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.pnav .next{margin-left:auto}
+.page.done .pnav .next{background:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:.4s;z-index:50;text-align:center;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast .big{font-size:2rem;display:block}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+textarea#summary{width:100%;height:170px;font-family:'JetBrains Mono',Consolas,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:10px}
+.finish-grid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:1.6rem}.card{padding:18px}}
+
+/* sorting rows */
+.sort{display:grid;gap:8px;margin:12px 0}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#FBFDFF}
+.srow .nm{flex:1 1 100%;font-weight:600}
+.srow .opt{padding:6px 12px}
+.srow .fb{flex-basis:100%;margin-top:2px}
+/* design check */
+.proof{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:#FBFDFF}
+.proof h3{margin-top:0}
+.proof label{display:block;margin:12px 0 4px;font-weight:600}
+.proof select{font:inherit;padding:7px 10px;border:2px solid var(--line);border-radius:8px;max-width:100%}
+.proof .hint{font-size:.9rem;color:var(--red);margin-top:4px}
+/* form fields */
+.field{display:block;margin:12px 0}
+.field span{display:block;font-weight:600;margin-bottom:4px}
+.field input,.field textarea,.field select{font:inherit;width:100%;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.field textarea{min-height:70px;resize:vertical}
+.field small{color:var(--grey)}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.choice label{flex:1 1 260px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.choice label:has(input:checked){border-color:var(--blue);background:var(--ice)}
+.choice input{margin-right:8px}
+.choice b{color:var(--navy)}
+.ideas{columns:2 260px;font-size:.93rem;margin:6px 0}
+.ideas li{break-inside:avoid;margin:3px 0}
+.tabs{display:flex;gap:6px;margin:12px 0 0}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--line);border-bottom:0;background:#fff;color:var(--deep);border-radius:10px 10px 0 0;padding:6px 14px;cursor:pointer}
+.tabs button.on{background:var(--ice);border-color:var(--blue);color:var(--navy)}
+.tabpane{border:2px solid var(--blue);border-radius:0 12px 12px 12px;padding:6px 16px 10px;background:var(--ice)}
+
+/* hook posters */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.pick{font:inherit;background:none;border:3px solid transparent;border-radius:14px;padding:6px;cursor:pointer;text-align:center;color:var(--ink)}
+.pick:hover:not(:disabled){border-color:var(--sky)}
+.pick.right{border-color:var(--green);background:#ECFDF3}
+.pick.wrong{border-color:var(--red);background:#FEF2F2}
+.pick:disabled{cursor:default}
+.pick .lab{display:block;font-weight:700;margin-top:6px;color:var(--navy)}
+.poster{aspect-ratio:3/4;max-width:260px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15);position:relative;text-align:left;font-family:Lexend,Arial,sans-serif;line-height:1.25}
+.reveal{display:none;background:var(--ice);border-radius:12px;padding:10px 14px;margin-top:4px}
+.reveal.show{display:block}
+.reveal b.pr{color:var(--blue)}
+.hookq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;background:#FBFDFF}
+.hookq h3{margin-top:0}
+/* principle cards */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;border-top:6px solid var(--blue)}
+.pcard h4{margin:0 0 4px;color:var(--navy);font-size:1.05rem}
+.pcard p{margin:4px 0;font-size:.93rem}
+.pcard .ask{color:var(--deep);font-style:italic}
+/* 60-30-10 mixer */
+.mixer{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin:12px 0}
+.mixer .ctrls{flex:1 1 300px}
+.swrow{margin:8px 0}
+.swrow b{display:block;font-size:.9rem;color:var(--navy)}
+.sw{width:30px;height:30px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;margin:3px 2px;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--navy)}
+#mixPoster{width:180px;flex:0 0 auto}
+/* bad notice for the extension */
+.notice{max-width:320px;margin:10px auto;background:#fff;border:1px solid #bbb;padding:14px;font-size:14px;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>🎨 Design Basics Mission Control</h1>
+    <p>A 60-minute lesson you work through on your own. Learn the four rules that make designs look professional, then design a real poster for a digital wellbeing campaign. Win trophies as you go and save a certificate to hand in.</p>
+    <div class="who">
+      <label>Your name<input id="nm" autocomplete="off" placeholder="First name and surname"></label>
+      <label>Your form<input id="fm" autocomplete="off" placeholder="e.g. 8E"></label>
+    </div>
+  </div>
+</header>
+
+<div class="shelf" aria-label="Your trophies">
+  <div class="wrap" id="shelf"><span class="lbl">Trophies</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="banner" id="teamsBanner">
+    <b>Did this open inside Teams?</b> Canva and the certificate download work best in Edge. Look for <b>Open in browser</b> (or the globe icon) at the top right, or copy this link into Edge.
+    <div style="margin-top:8px"><button class="btn alt" id="copyLink">Copy this page's link</button> <span id="copyLinkMsg"></span></div>
+  </div>
+
+  <section class="card" id="start">
+    <h2>Before you start</h2>
+    <p><b>Good design isn't about talent. It's about knowing the rules.</b> Today you'll learn them, then use them to design a poster for a school digital wellbeing campaign.</p>
+    <div class="plan">
+      <div><b>Mission 1</b>Spot the better poster<br>6 minutes</div>
+      <div><b>Mission 2</b>The rules of design<br>8 minutes</div>
+      <div><b>Mission 3</b>Get set up and plan<br>5 minutes</div>
+      <div><b>Mission 4</b>Design your poster<br>24 minutes</div>
+      <div><b>Mission 5</b>Explain your choices<br>6 minutes</div>
+      <div><b>Mission 6</b>Final quiz<br>4 minutes</div>
+      <div><b>Hand it in</b>Certificate and poster<br>5 minutes</div>
+    </div>
+    <div class="tip-box"><b>You'll use Canva</b>, a free design website. If Canva won't let you in, you'll use <b>PowerPoint</b> instead. Both work, and nobody loses marks for using PowerPoint. Mission 3 shows you how.</div>
+    <div class="tip-box"><b>Stuck?</b> 1. Read the "If it doesn't work" list. 2. Ask the person next to you. 3. Still stuck? Move on and come back later. You don't need a teacher for any of this.</div>
+    <div class="tip-box"><b>Finished early?</b> There's an <b>Extension</b> page after Mission 6 with a poster makeover challenge and a PowerPoint task. Do Missions 1 to 6 first.</div>
+  </section>
+
+  <!-- MISSION 1 -->
+  <section class="card mission" id="m1">
+    <div class="mhead"><span class="mnum">Mission 1</span><h2>Spot the better poster</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Each pair of posters has the same words. One is well designed and one isn't. <b>Click the one you think is better.</b> You get one try at each, and then you'll find out the design rule behind it.</p>
+    <div id="hook"></div>
+    <div class="score" id="hookScore"></div>
+  </section>
+
+  <!-- MISSION 2 -->
+  <section class="card mission" id="m2">
+    <div class="mhead"><span class="mnum">Mission 2</span><h2>The rules of design</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Designers remember four rules. You've just seen them all in Mission 1.</p>
+    <div class="pgrid">
+      <div class="pcard"><h4>Contrast</h4><p>Make different things look <b>really</b> different: big and small, dark and light. It makes things easy to read and shows what matters most.</p><p class="ask">Ask: can I read it from across the room?</p></div>
+      <div class="pcard"><h4>Repetition</h4><p>Use the same fonts, colours and styles again and again. It makes the design look like one thing, not a jumble.</p><p class="ask">Ask: do all my headings match?</p></div>
+      <div class="pcard"><h4>Alignment</h4><p>Line things up along an edge or the centre. Nothing should be placed "just anywhere".</p><p class="ask">Ask: could I draw a straight line down my edges?</p></div>
+      <div class="pcard"><h4>Proximity</h4><p>Put things that belong together close together, and leave space between things that don't.</p><p class="ask">Ask: are the when and where in one place?</p></div>
+    </div>
+    <h3>Four more tips the professionals use</h3>
+    <ul>
+      <li><b>Hierarchy:</b> the most important thing should be the most noticeable. Usually that's your headline: make it big.</li>
+      <li><b>Two fonts at most:</b> one for headings and one for everything else. More than that looks messy.</li>
+      <li><b>Whitespace:</b> empty space is good. Leave a margin around the edge and room between groups so the design can breathe.</li>
+      <li><b>The 60-30-10 colour rule:</b> pick three colours. Use the main one for about 60% of the design, the second for about 30%, and an accent colour for the last 10% (the bits you want to pop).</li>
+    </ul>
+    <h3>Try it: the 60-30-10 colour mixer</h3>
+    <p>Pick three colours and watch the poster change. Try to find a mix where the headline really stands out.</p>
+    <div class="mixer">
+      <div class="ctrls" id="mixCtrls"></div>
+      <div id="mixPoster"></div>
+    </div>
+    <h3>Which rule is it?</h3>
+    <p>For each design choice, pick the rule it uses. One try each.</p>
+    <div class="sort" id="sort2"></div>
+    <div class="score" id="sort2score"></div>
+  </section>
+
+  <!-- MISSION 3 -->
+  <section class="card mission" id="m3">
+    <div class="mhead"><span class="mnum">Mission 3</span><h2>Get set up and plan</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <h3>Step 1: Pick your campaign</h3>
+    <div class="choice" id="campChoice">
+      <label><input type="radio" name="camp" value="Think Before You Post"><b>Think Before You Post</b><br><small>Being safe and kind about what you share online.</small></label>
+      <label><input type="radio" name="camp" value="Screen Smart"><b>Screen Smart</b><br><small>Healthy habits with phones, games and screens.</small></label>
+    </div>
+
+    <h3>Step 2: Open Canva</h3>
+    <ol class="steps">
+      <li><button class="btn" id="openCanva">Open Canva in a new tab</button></li>
+      <li>Click <b>Log in</b> (or <b>Sign up</b> if you've never used it), then choose <b>Continue with Microsoft</b> and use your school email and password.</li>
+      <li>If Canva asks what you'll use it for, pick <b>Student</b>.</li>
+    </ol>
+    <div class="warn-box"><b>Plan B: if Canva doesn't work after 5 minutes, use PowerPoint.</b> Don't keep fighting it. Open <b>PowerPoint</b> from the Start menu (or at office.com), click <b>Blank presentation</b>, and carry on. The design rules are exactly the same.
+      <ul style="margin:6px 0 0">
+        <li>Canva asks for a code or a parent's email? That's a sign it won't work today. Go to PowerPoint.</li>
+        <li>Canva page won't load? Check you're in Edge, not inside Teams. Still no? PowerPoint.</li>
+      </ul>
+    </div>
+    <label class="field"><span>I'm making my poster in:</span>
+      <select id="tool"><option value="">Choose...</option><option>Canva</option><option>PowerPoint</option></select>
+    </label>
+
+    <h3>Step 3: Plan your words</h3>
+    <p>Designers sort out the words <b>before</b> the design. Keep it short: people read a poster in a few seconds. Use the ideas below or your own.</p>
+    <div class="tip-box" id="ideaBox"><i>Pick a campaign in Step 1 to see some ideas.</i></div>
+    <label class="field"><span>Headline (8 words or fewer)</span><input id="pHead" maxlength="80"></label>
+    <label class="field"><span>Tip 1</span><input id="pT1" maxlength="120"></label>
+    <label class="field"><span>Tip 2</span><input id="pT2" maxlength="120"></label>
+    <label class="field"><span>Tip 3</span><input id="pT3" maxlength="120"></label>
+    <label class="field"><span>Call to action: what should people do or remember?</span><input id="pCTA" maxlength="120"></label>
+    <button class="btn" id="planDone">Save my plan</button>
+    <div class="fb" id="planFb"></div>
+  </section>
+
+  <!-- MISSION 4 -->
+  <section class="card mission" id="m4">
+    <div class="mhead"><span class="mnum">Mission 4</span><h2>Design your poster</h2><span class="mins">About 24 minutes</span><span class="tick">✔ Done</span></div>
+    <p>This is the big one. Make an <b>A4 portrait poster</b> using your plan from Mission 3. Your words are here so you can copy them across:</p>
+    <div class="tip-box" id="planEcho"><i>Your plan from Mission 3 will show here.</i></div>
+
+    <div class="tabs" id="toolTabs"><button data-t="Canva">How to in Canva</button><button data-t="PowerPoint">How to in PowerPoint</button></div>
+    <div class="tabpane" id="paneCanva">
+      <ol class="steps">
+        <li>On the Canva home page, click <b>Create</b> (or <b>Create a design</b>), type <b>Poster</b> and choose <b>Poster (Portrait)</b>.</li>
+        <li>Start from blank, or pick a template from the left. <b>If you use a template, you must change it</b> so it follows today's rules: most templates use too many fonts.</li>
+        <li><b>Text</b> (left side) adds headings and body text. <b>Elements</b> adds shapes, icons and pictures. Click anything, then use the bar along the top to change its font, size or colour.</li>
+        <li>Canva shows <b>guide lines</b> when things line up. Use them for alignment.</li>
+        <li>When you've finished: click <b>Share</b> (top right), then <b>Download</b>. Choose <b>PNG</b> and click <b>Download</b>. Then do it again choosing <b>PDF Standard</b>.</li>
+      </ol>
+      <div class="warn-box"><b>If it doesn't work:</b>
+        <ul style="margin:6px 0 0">
+          <li>Items with a <b>crown</b> are paid (Pro). Avoid them, or your download will have a watermark or ask you to pay.</li>
+          <li>Download did nothing? Check your <b>Downloads</b> folder, then try again. Still nothing? Take a screenshot with <b>Windows key + Shift + S</b> and paste it into Word.</li>
+          <li>Lost your design? Canva saves as you go. Go to the Canva home page and look under <b>Recent designs</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tabpane" id="panePowerPoint" style="display:none">
+      <ol class="steps">
+        <li>Make the slide poster shaped: <b>Design</b> tab, <b>Slide Size</b>, <b>Custom Slide Size</b>. Choose <b>A4 Paper</b> and <b>Portrait</b>, click <b>OK</b>, then <b>Ensure Fit</b>.</li>
+        <li>Delete the boxes already on the slide. Add your own with <b>Insert</b>: <b>Text Box</b>, <b>Shapes</b>, <b>Icons</b> or <b>Pictures</b>.</li>
+        <li>Background colour: <b>Design</b>, <b>Format Background</b>. Shape colour: click the shape, then <b>Shape Format</b>, <b>Shape Fill</b>.</li>
+        <li>For alignment, select several items, then <b>Shape Format</b>, <b>Align</b>. PowerPoint also shows red guide lines when things line up.</li>
+        <li>When you've finished: <b>File</b>, <b>Save As</b>, and save it with your name in the file name, e.g. <b>Sam Smith poster</b>.</li>
+      </ol>
+      <div class="warn-box"><b>If it doesn't work:</b>
+        <ul style="margin:6px 0 0">
+          <li>Can't find Slide Size? It's at the far right of the <b>Design</b> tab.</li>
+          <li>Text box keeps resizing? Drag its corner handles, not the middle ones.</li>
+          <li>Can't save? Save it to <b>OneDrive</b>, or upload the file straight into the Teams assignment.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gold-box"><b>Rules for your poster</b>
+      <ul style="margin:6px 0 0">
+        <li>No photos of yourself, your friends or anyone you know, and no real names. Use icons, shapes and stock pictures.</li>
+        <li><b>AI tools:</b> Canva has AI tools that can make pictures or suggest designs. You can try one, but <b>you</b> make the final choices, and you must say you used it in Mission 5.</li>
+      </ul>
+    </div>
+
+    <h3>Your design checklist</h3>
+    <p>Tick each one as you do it.</p>
+    <ul class="buildlist">
+      <li><label><input type="checkbox"> My headline is the biggest, boldest thing on the poster</label></li>
+      <li><label><input type="checkbox"> I've used no more than two fonts</label></li>
+      <li><label><input type="checkbox"> I've used three main colours (about 60, 30 and 10 per cent)</label></li>
+      <li><label><input type="checkbox"> My three tips are grouped together, and look the same as each other</label></li>
+      <li><label><input type="checkbox"> Things line up along an edge or the centre</label></li>
+      <li><label><input type="checkbox"> There's space around the edges and between the groups</label></li>
+      <li><label><input type="checkbox"> I've included my call to action</label></li>
+      <li><label><input type="checkbox"> I've checked my spelling</label></li>
+    </ul>
+    <div class="proof" id="check4"></div>
+  </section>
+
+  <!-- MISSION 5 -->
+  <section class="card mission" id="m5">
+    <div class="mhead"><span class="mnum">Mission 5</span><h2>Explain your choices</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Professional designers explain why they made each choice. Write <b>three sentences</b> about your poster. Use at least <b>two</b> of these design words: <b>contrast, repetition, alignment, proximity</b>. The sentence starters are there to help.</p>
+    <label class="field"><span>Sentence 1</span><textarea id="w1" placeholder="I made my headline stand out by... This uses contrast because..."></textarea></label>
+    <label class="field"><span>Sentence 2</span><textarea id="w2" placeholder="I kept my poster consistent by using the same..."></textarea></label>
+    <label class="field"><span>Sentence 3</span><textarea id="w3" placeholder="I grouped / lined up... so that..."></textarea></label>
+    <label class="field"><span>Even better if... (one thing you'd improve with more time)</span><input id="w4" maxlength="200"></label>
+    <label class="field"><span>Did you use an AI tool?</span>
+      <select id="wAI"><option value="">Choose...</option><option value="No">No</option><option value="Yes">Yes</option></select>
+    </label>
+    <label class="field" id="wAIwhatBox" style="display:none"><span>Which AI tool, and what did you use it for?</span><input id="wAIwhat" maxlength="150"></label>
+    <button class="btn" id="writeDone">Save my explanation</button>
+    <div class="fb" id="writeFb"></div>
+  </section>
+
+  <!-- MISSION 6 -->
+  <section class="card mission" id="m6">
+    <div class="mhead"><span class="mnum">Mission 6</span><h2>Final quiz</h2><span class="mins">About 4 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Six questions on everything from today. Score 5 or more for the Quiz Champion trophy. One try at each.</p>
+    <div id="quiz6"></div>
+    <div class="score" id="quiz6score"></div>
+  </section>
+
+  <!-- EXTENSION -->
+  <section class="card mission" id="ext" style="border-left-color:var(--gold)">
+    <div class="mhead"><span class="mnum" style="background:var(--gold);color:var(--navy)">Extension</span><h2>Finished early?</h2><span class="mins">If you have time</span></div>
+    <p>Do these in order. Make sure you've finished Missions 1 to 6 first.</p>
+
+    <h3>🛠️ Challenge 1: Notice makeover</h3>
+    <p>This notice breaks every rule. Redesign it in Canva or PowerPoint, keeping all the information. Download or save it and upload it to the Teams assignment too.</p>
+    <div class="notice" aria-label="A badly designed notice">
+      <div style="text-align:right;font-family:'Courier New',monospace;color:#888">chess club!!!</div>
+      <div style="font-family:Georgia,serif;color:#c33;margin:10px 0 10px 40px">Everyone welcome, beginners too</div>
+      <div style="font-family:'Comic Sans MS',cursive;color:#3a3;text-align:center">Room C4</div>
+      <div style="font-size:11px;color:#bbb;margin:16px 0">Learn new openings and play in the school tournament</div>
+      <div style="font-family:Impact,sans-serif;color:#96f;text-align:right;margin-right:30px">Tuesdays</div>
+      <div style="font-family:Georgia,serif;font-size:12px;margin-top:18px">Free biscuits</div>
+      <div style="font-family:'Courier New',monospace;color:#c33;text-align:center;margin-top:16px">Lunchtime 1:00 to 1:40</div>
+    </div>
+    <ul class="extlist" data-x="a">
+      <li><label><input type="checkbox"> a clear headline that stands out (contrast)</label></li>
+      <li><label><input type="checkbox"> day, time and room grouped together (proximity)</label></li>
+      <li><label><input type="checkbox"> everything lined up (alignment)</label></li>
+      <li><label><input type="checkbox"> two fonts at most and a 60-30-10 colour scheme (repetition)</label></li>
+    </ul>
+    <button class="btn gold" id="extADone">I've finished my makeover</button>
+    <div class="fb" id="extAFb"></div>
+
+    <h3>🔎 Challenge 2: Design detective (PowerPoint)</h3>
+    <p>Find a poster, advert or website banner that you think is well designed (keep it school appropriate). Take a screenshot with <b>Windows key + Shift + S</b> and paste it onto a PowerPoint slide. Save the file with your name in it and upload it to the Teams assignment. Your slide should:</p>
+    <ul class="extlist" data-x="b">
+      <li><label><input type="checkbox"> show the screenshot, with where you found it</label></li>
+      <li><label><input type="checkbox"> have four labels with arrows, one for each rule: contrast, repetition, alignment, proximity</label></li>
+      <li><label><input type="checkbox"> explain each label in one sentence, in your own words</label></li>
+      <li><label><input type="checkbox"> say one thing you'd change to make it even better</label></li>
+    </ul>
+    <div class="tip-box"><b>Arrows and labels:</b> <b>Insert</b>, <b>Shapes</b>, then pick an arrow. Use a text box for each label. Keep your labels in one font so the slide follows the rules too.</div>
+    <button class="btn gold" id="extBDone">I've finished my design detective slide</button>
+    <div class="fb" id="extBFb"></div>
+  </section>
+
+  <section class="card" id="finish">
+    <h2>🎓 Hand it in</h2>
+    <p>Make sure your name and form are filled in at the top. Then upload <b>two things</b> to the Teams assignment:</p>
+    <ol class="steps">
+      <li><b>Your poster:</b> the PNG and PDF from Canva, or your PowerPoint file.</li>
+      <li><b>Your certificate:</b> download it with the button below.</li>
+    </ol>
+    <p>Then click <b>Hand in</b>.</p>
+    <div class="finish-grid">
+      <button class="btn gold" id="dlCert">Download my certificate</button>
+      <button class="btn alt" id="copySum">Copy my results instead</button>
+    </div>
+    <div class="fb" id="finMsg"></div>
+    <p style="font-size:.9rem;color:var(--grey)">If the download doesn't work, click <b>Copy my results instead</b> and paste them into the assignment, or take a screenshot with <b>Windows key + Shift + S</b>.</p>
+    <canvas id="certPreview" width="1200" height="1000" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px"></canvas>
+    <textarea id="summary" readonly aria-label="Your results as text"></textarea>
+  </section>
+
+  <footer class="small">Your progress is saved in this browser on this computer. Nothing you type is sent anywhere.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+<script>
+(function(){
+"use strict";
+var KEY = "mr-y8-df-design-basics-v1";
+var S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+S.t = S.t || {}; S.h = S.h || {}; S.s2 = S.s2 || {}; S.q6 = S.q6 || {}; S.plan = S.plan || {}; S.w = S.w || {}; S.bt = S.bt || {}; S.xt = S.xt || {}; S.dc = S.dc || {};
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+
+/* ---------- Teams / embedded check ---------- */
+var embedded = false;
+try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+if (embedded || /Teams|Electron/i.test(navigator.userAgent)) $("teamsBanner").classList.add("show");
+$("copyLink").onclick = function(){
+  copyText(location.href, function(ok){ $("copyLinkMsg").textContent = ok ? "Copied. Paste it into Edge." : "Copy didn't work. Select the address and copy it."; });
+};
+$("openCanva").onclick = function(){ window.open("https://www.canva.com/", "_blank", "noopener"); };
+
+/* ---------- name and form ---------- */
+$("nm").value = S.name || ""; $("fm").value = S.form || "";
+$("nm").oninput = function(){ S.name = this.value.trim(); save(); drawCert(); };
+$("fm").oninput = function(){ S.form = this.value.trim(); save(); drawCert(); };
+
+/* ---------- trophies ---------- */
+var TROPHIES = [
+  ["eye", "👀", "Sharp Eye", "Finish Spot the better poster"],
+  ["rules", "📏", "Rule Keeper", "Finish The rules of design"],
+  ["plan", "📝", "Planner", "Save your poster plan"],
+  ["poster", "🖼️", "Poster Pro", "Pass the design check on your poster"],
+  ["explain", "💬", "Design Explainer", "Explain your design choices"],
+  ["champ", "🏅", "Quiz Champion", "Score 5 or more in the final quiz"],
+  ["done", "🚀", "Mission Complete", "Finish Missions 1 to 6"],
+  ["makeover", "🛠️", "Makeover Master", "Finish the notice makeover (extension)"],
+  ["detective", "🔎", "Design Detective", "Finish the design detective slide (extension)"]
+];
+var shelf = $("shelf");
+TROPHIES.forEach(function(t){
+  var d = document.createElement("span");
+  d.className = "troph"; d.id = "tr-" + t[0]; d.tabIndex = 0;
+  d.innerHTML = t[1] + '<span class="tip"><b>' + t[2] + "</b><br>" + t[3] + "</span>";
+  shelf.appendChild(d);
+});
+var cnt = document.createElement("span"); cnt.className = "count"; cnt.id = "tcount"; shelf.appendChild(cnt);
+function trophyName(k){ for (var i = 0; i < TROPHIES.length; i++) if (TROPHIES[i][0] === k) return TROPHIES[i]; }
+function drawShelf(){
+  var n = 0;
+  TROPHIES.forEach(function(t){ var got = !!S.t[t[0]]; if (got) n++; $("tr-" + t[0]).classList.toggle("got", got); });
+  $("tcount").textContent = n + " / " + TROPHIES.length;
+}
+function award(k){
+  if (S.t[k]) return;
+  S.t[k] = Date.now(); save(); drawShelf();
+  var t = trophyName(k);
+  toast('<span class="big">' + t[1] + "</span>Trophy won: " + t[2]);
+  confetti();
+  checkComplete();
+}
+var toastTimer;
+function toast(html){
+  var el = $("toast"); el.innerHTML = html; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+
+/* ---------- confetti ---------- */
+var fx = $("fx"), ctx = fx.getContext("2d"), parts = [], running = false;
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; }
+addEventListener("resize", sizeFx); sizeFx();
+function confetti(){
+  var cols = ["#1D6FB8", "#5FA8E8", "#F2B84B", "#16A34A", "#E66F51", "#0B2545"];
+  for (var i = 0; i < 120; i++) parts.push({x: innerWidth / 2, y: innerHeight * 0.35, vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 2, s: 5 + Math.random() * 6, c: cols[i % cols.length], life: 90 + Math.random() * 40});
+  if (!running) { running = true; requestAnimationFrame(step); }
+}
+function step(){
+  ctx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(function(p){ return p.life > 0; });
+  parts.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+  if (parts.length) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+}
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- Mission 1: poster pairs ---------- */
+// each pair: [title, good poster html, bad poster html, principle, explanation]
+var P = "position:absolute;inset:0;padding:16px;";
+var HOOK = [
+  ["Pair 1: Recycling Week",
+   '<div class="poster" style="background:#0B2545;color:#fff"><div style="' + P + 'display:flex;flex-direction:column;gap:10px">' +
+     '<div style="font-size:12px;letter-spacing:2px;color:#F2B84B;font-weight:700">ECO TEAM</div>' +
+     '<div style="font-size:30px;font-weight:700;line-height:1.05">Recycling<br>Week</div>' +
+     '<div style="font-size:13px;color:#D6E6FA">Bring in old batteries, pens and phone cables.</div>' +
+     '<div style="margin-top:auto;background:#F2B84B;color:#0B2545;font-weight:700;font-size:13px;padding:8px 10px;border-radius:6px">Bins are in the main hall</div></div></div>',
+   '<div class="poster" style="background:#FFF8DC;color:#EADB9A"><div style="' + P + 'display:flex;flex-direction:column;gap:10px;font-size:14px">' +
+     '<div>ECO TEAM</div><div>Recycling Week</div>' +
+     '<div>Bring in old batteries, pens and phone cables.</div>' +
+     '<div style="margin-top:auto">Bins are in the main hall</div></div></div>',
+   "Contrast", "The good one uses dark and light, and big and small, so you can read it from across the room and the headline grabs you first. The other one is pale on pale and everything is the same size."],
+  ["Pair 2: Chess Club",
+   '<div class="poster" style="background:#EEF4FB;color:#0B2545"><div style="' + P + 'padding-left:22px;display:flex;flex-direction:column;gap:12px;border-left:10px solid #1D6FB8">' +
+     '<div style="font-size:26px;font-weight:700;line-height:1.05">Chess<br>Club</div>' +
+     '<div style="font-size:13px">Beginners welcome. Learn openings, then play in the school tournament.</div>' +
+     '<div style="font-size:13px;font-weight:700">Tuesdays, 1:00pm<br>Room C4</div>' +
+     '<div style="font-size:36px;line-height:1">♞</div></div></div>',
+   '<div class="poster" style="background:#EEF4FB;color:#0B2545"><div style="' + P + '">' +
+     '<div style="font-size:26px;font-weight:700;line-height:1.05;text-align:center">Chess<br>Club</div>' +
+     '<div style="font-size:13px;margin:14px 0 0 34px;width:60%">Beginners welcome. Learn openings, then play in the school tournament.</div>' +
+     '<div style="font-size:13px;font-weight:700;text-align:right;margin:14px 6px 0 0">Tuesdays, 1:00pm<br>Room C4</div>' +
+     '<div style="font-size:36px;line-height:1;margin:12px 0 0 60px">♞</div></div></div>',
+   "Alignment", "In the good one everything lines up on the same left edge, so it looks planned and neat. In the other one things are centred, pushed right and dropped in at random, so it looks messy."],
+  ["Pair 3: Sports Day",
+   '<div class="poster" style="background:#fff;color:#0B2545"><div style="' + P + 'display:flex;flex-direction:column;gap:14px">' +
+     '<div style="font-size:28px;font-weight:700;line-height:1.05;color:#1D6FB8">Sports<br>Day</div>' +
+     '<div style="background:#EEF4FB;border-radius:8px;padding:10px;font-size:13px"><b>Friday afternoon</b><br>2pm to 4pm<br>School field</div>' +
+     '<div style="font-size:13px"><b>Bring:</b><br>Water, sun cream and a hat</div></div></div>',
+   '<div class="poster" style="background:#fff;color:#0B2545"><div style="' + P + 'display:flex;flex-direction:column;justify-content:space-between;font-size:13px">' +
+     '<div style="font-size:28px;font-weight:700;line-height:1.05;color:#1D6FB8">Sports<br>Day</div>' +
+     '<div>Friday afternoon</div><div>Bring:</div><div>2pm to 4pm</div><div>Water, sun cream and a hat</div><div>School field</div></div></div>',
+   "Proximity", "The good one groups the when and where in one box and the 'Bring' list in another. The other spreads everything out with the same gaps, so you have to hunt for the time and place."],
+  ["Pair 4: Book Fair",
+   '<div class="poster" style="background:#FFF7E6;color:#3A2A10"><div style="' + P + 'display:flex;flex-direction:column;gap:10px">' +
+     '<div style="font-size:27px;font-weight:700;color:#B4471F;line-height:1.05">Book<br>Fair</div>' +
+     '<div style="font-size:13px"><b style="color:#B4471F">📚 New releases</b><br>Fresh titles every day</div>' +
+     '<div style="font-size:13px"><b style="color:#B4471F">📚 Book swap</b><br>Bring one, take one</div>' +
+     '<div style="font-size:13px"><b style="color:#B4471F">📚 Meet an author</b><br>Thursday in the library</div></div></div>',
+   '<div class="poster" style="background:#FFF7E6;color:#3A2A10"><div style="' + P + 'display:flex;flex-direction:column;gap:10px">' +
+     '<div style="font-size:27px;font-weight:700;color:#B4471F;line-height:1.05">Book<br>Fair</div>' +
+     '<div style="font-size:13px"><b style="color:#2E7D32;font-family:Georgia,serif">★ New releases</b><br>Fresh titles every day</div>' +
+     '<div style="font-size:15px;font-family:\'Courier New\',monospace"><i style="color:#7B1FA2">- book swap -</i><br><span style="font-size:11px">Bring one, take one</span></div>' +
+     '<div style="font-size:13px;font-family:\'Comic Sans MS\',cursive"><u style="color:#0277BD">MEET AN AUTHOR</u><br>Thursday in the library</div></div></div>',
+   "Repetition", "The good one uses the same font, colour and icon for all three headings, so they clearly belong together. The other one changes the font, colour and style every time, so it looks like a jumble."]
+];
+S.ho = S.ho || {};
+function buildHook(){
+  var box = $("hook"); box.innerHTML = "";
+  HOOK.forEach(function(h, i){
+    var goodLeft = S.ho[i] !== undefined ? S.ho[i] : (Math.random() < 0.5);
+    S.ho[i] = goodLeft;
+    var d = document.createElement("div"); d.className = "hookq";
+    d.innerHTML = "<h3>" + h[0] + '</h3><div class="pair"></div><div class="reveal"></div>';
+    var pair = d.querySelector(".pair"), rev = d.querySelector(".reveal");
+    var sides = goodLeft ? [["good", h[1]], ["bad", h[2]]] : [["bad", h[2]], ["good", h[1]]];
+    var btns = [];
+    sides.forEach(function(sd, k){
+      var b = document.createElement("button"); b.className = "pick"; b.dataset.side = sd[0];
+      b.innerHTML = sd[1] + '<span class="lab">Poster ' + (k ? "B" : "A") + "</span>";
+      b.onclick = function(){ if (S.h["a" + i] !== undefined) return; S.h["a" + i] = sd[0]; save(); show(); hookDone(); };
+      pair.appendChild(b); btns.push(b);
+    });
+    function show(){
+      var a = S.h["a" + i]; if (a === undefined) return;
+      btns.forEach(function(b){ b.disabled = true; if (b.dataset.side === "good") b.classList.add("right"); else if (a === "bad") b.classList.add("wrong"); });
+      rev.innerHTML = (a === "good" ? "✔ Yes! " : "✘ The other one is better. ") + 'The rule is <b class="pr">' + h[3] + "</b>. " + h[4];
+      rev.classList.add("show");
+    }
+    show();
+    box.appendChild(d);
+  });
+  save();
+}
+function hookScore(){ var s = 0, n = 0; HOOK.forEach(function(h, i){ var a = S.h["a" + i]; if (a !== undefined) { n++; if (a === "good") s++; } }); return {s: s, n: n}; }
+function hookDone(){
+  var r = hookScore();
+  $("hookScore").textContent = r.n ? "Score: " + r.s + " / " + HOOK.length + (r.n < HOOK.length ? " so far" : ". Those four rules are what Mission 2 is all about.") : "";
+  if (r.n === HOOK.length) { done("m1"); award("eye"); }
+}
+buildHook();
+
+/* ---------- Mission 2: 60-30-10 mixer ---------- */
+var SW = ["#0B2545", "#1D6FB8", "#EEF4FB", "#FFFFFF", "#F2B84B", "#E4572E", "#2E8B57", "#F7D6E0", "#222222", "#FFE066"];
+S.mix = S.mix || ["#EEF4FB", "#0B2545", "#F2B84B"];
+var MIXLAB = ["60% main colour (the background)", "30% second colour (the panel and text)", "10% accent colour (the headline highlight and button)"];
+function drawMixer(){
+  var c = $("mixCtrls"); c.innerHTML = "";
+  MIXLAB.forEach(function(lab, r){
+    var row = document.createElement("div"); row.className = "swrow"; row.innerHTML = "<b>" + lab + "</b>";
+    SW.forEach(function(col){
+      var b = document.createElement("button"); b.className = "sw" + (S.mix[r] === col ? " on" : ""); b.style.background = col; b.title = col; b.setAttribute("aria-label", "Colour " + col);
+      b.onclick = function(){ S.mix[r] = col; save(); drawMixer(); };
+      row.appendChild(b);
+    });
+    c.appendChild(row);
+  });
+  var m = S.mix;
+  $("mixPoster").innerHTML = '<div class="poster" style="background:' + m[0] + ';max-width:180px"><div style="' + P + 'padding:12px;display:flex;flex-direction:column;gap:8px">' +
+    '<div style="font-size:22px;font-weight:700;color:' + m[1] + ';line-height:1.05">Screen<br><span style="color:' + m[2] + '">Smart</span></div>' +
+    '<div style="background:' + m[1] + ';color:' + m[0] + ';border-radius:6px;padding:8px;font-size:11px;flex:1">Screens off an hour before bed.<br><br>Take a break every 30 minutes.<br><br>Turn off notifications you don\'t need.</div>' +
+    '<div style="background:' + m[2] + ';color:' + m[1] + ';font-weight:700;font-size:11px;padding:6px;border-radius:6px;text-align:center">Make tonight a screen-free hour</div></div></div>' +
+    (m[0] === m[1] || m[1] === m[2] || m[0] === m[2] ? '<p style="font-size:.85rem;color:var(--red);margin:6px 0 0">Two of your colours are the same, so some words have vanished. That\'s what happens with no contrast!</p>' : "");
+}
+drawMixer();
+
+/* ---------- sorting (which rule?) ---------- */
+var RULES = ["Contrast", "Repetition", "Alignment", "Proximity"];
+var SORT2 = [
+  ["The headline is huge and bold, and the small print is small and light.", "Contrast", "Big against small makes the important thing stand out."],
+  ["Every heading on the poster uses the same font and the same colour.", "Repetition", "Repeating the same style ties the design together."],
+  ["The date, time and place sit together in one box.", "Proximity", "Things that belong together are kept close."],
+  ["The left edge of every block of text lines up down the page.", "Alignment", "A shared edge makes the layout look planned."],
+  ["Dark navy text on a pale background, so it can be read from across the room.", "Contrast", "Dark against light is easy to read."],
+  ["Each of the three tips starts with the same small icon.", "Repetition", "The repeated icon shows the tips are a set."],
+  ["A photo and its caption are right next to each other, with a gap before the next section.", "Proximity", "Close together means 'these go together'; the gap separates groups."],
+  ["The logo and the website address both line up with the right-hand edge.", "Alignment", "Lining up on an edge, even the right one, is alignment."]
+];
+function buildSort(box, items, choices, store, onDone){
+  box.innerHTML = "";
+  items.forEach(function(it, i){
+    var row = document.createElement("div"); row.className = "srow";
+    row.innerHTML = '<span class="nm">' + (i + 1) + ". " + it[0] + "</span>";
+    var btns = [];
+    choices.forEach(function(c){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = c;
+      b.onclick = function(){ if (store["a" + i] !== undefined) return; store["a" + i] = c; save(); show(); onDone(true); };
+      row.appendChild(b); btns.push(b);
+    });
+    var fb = document.createElement("div"); fb.className = "fb"; row.appendChild(fb);
+    function show(){
+      var a = store["a" + i]; if (a === undefined) return;
+      var ok = a === it[1];
+      btns.forEach(function(b){
+        b.disabled = true;
+        if (b.textContent === it[1]) b.classList.add("right");
+        else if (b.textContent === a) b.classList.add("wrong");
+      });
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.textContent = (ok ? "✔ " : "✘ It's " + it[1].toLowerCase() + ". ") + it[2];
+    }
+    show();
+    box.appendChild(row);
+  });
+}
+function sortScore(items, store){ var s = 0, n = 0; items.forEach(function(it, i){ var a = store["a" + i]; if (a !== undefined) { n++; if (a === it[1]) s++; } }); return {s: s, n: n}; }
+function s2Done(){
+  var r = sortScore(SORT2, S.s2);
+  $("sort2score").textContent = r.n ? "Score: " + r.s + " / " + SORT2.length + (r.n < SORT2.length ? " so far" : "") : "";
+  if (r.n === SORT2.length) { done("m2"); award("rules"); }
+}
+buildSort($("sort2"), SORT2, RULES, S.s2, s2Done);
+
+/* ---------- Mission 3: plan ---------- */
+var IDEAS = {
+  "Think Before You Post": {
+    heads: ["Think Before You Post", "Pause. Think. Post?", "Once It's Online, It's Out There"],
+    tips: ["Would you be happy for your gran to see it?", "Once it's online, you can't take it back", "Never share where you live or go to school", "Ask before you post a photo of a friend", "Be kind in the comments", "Check your privacy settings"],
+    cta: ["If something online worries you, tell a trusted adult.", "Stop. Think. Then post."]
+  },
+  "Screen Smart": {
+    heads: ["Screen Smart", "Switch Off to Switch On", "Own Your Screen Time"],
+    tips: ["Screens off an hour before bed", "Charge your phone outside your bedroom", "Take a break every 30 minutes", "Turn off notifications you don't need", "Swap one hour of scrolling for something active", "Every 20 minutes, look at something far away for 20 seconds"],
+    cta: ["Make tonight a screen-free hour.", "If something online worries you, tell a trusted adult."]
+  }
+};
+var campIn = document.querySelectorAll('input[name="camp"]');
+for (var ci = 0; ci < campIn.length; ci++) {
+  campIn[ci].checked = campIn[ci].value === S.plan.camp;
+  campIn[ci].onchange = function(){ S.plan.camp = this.value; save(); drawIdeas(); };
+}
+function drawIdeas(){
+  var I = IDEAS[S.plan.camp]; if (!I) return;
+  function li(a){ return a.map(function(x){ return "<li>" + x + "</li>"; }).join(""); }
+  $("ideaBox").innerHTML = "<b>Ideas for " + S.plan.camp + "</b>" +
+    '<div style="margin-top:6px"><b style="font-size:.9rem">Headlines</b><ul class="ideas">' + li(I.heads) + '</ul><b style="font-size:.9rem">Tips</b><ul class="ideas">' + li(I.tips) + '</ul><b style="font-size:.9rem">Calls to action</b><ul class="ideas">' + li(I.cta) + "</ul></div>";
+}
+drawIdeas();
+$("tool").value = S.plan.tool || "";
+$("tool").onchange = function(){ S.plan.tool = this.value; save(); showTool(this.value); drawCert(); };
+var PF = {pHead: "head", pT1: "t1", pT2: "t2", pT3: "t3", pCTA: "cta"};
+Object.keys(PF).forEach(function(id){ $(id).value = S.plan[PF[id]] || ""; $(id).oninput = function(){ S.plan[PF[id]] = this.value.trim(); save(); drawEcho(); }; });
+function words(t){ return (t || "").trim().split(/\s+/).filter(Boolean).length; }
+$("planDone").onclick = function(){
+  var fb = $("planFb"), p = S.plan;
+  function no(m){ fb.className = "fb no"; fb.textContent = "✘ " + m; }
+  if (!p.camp) return no("Pick a campaign in Step 1.");
+  if (!p.tool) return no("Choose Canva or PowerPoint in Step 2.");
+  if (!p.head) return no("Write a headline.");
+  if (words(p.head) > 8) return no("Your headline has " + words(p.head) + " words. Cut it to 8 or fewer: short headlines are easier to read.");
+  if (!p.t1 || !p.t2 || !p.t3) return no("Write all three tips.");
+  if (!p.cta) return no("Write a call to action.");
+  S.planned = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Plan saved. On to Mission 4: your words will be waiting there.";
+  done("m3"); award("plan"); drawEcho();
+};
+if (S.planned) { $("planFb").className = "fb ok"; $("planFb").textContent = "✔ Plan saved. You can still change it."; }
+function drawEcho(){
+  var p = S.plan;
+  if (!p.head && !p.t1) { $("planEcho").innerHTML = "<i>Your plan from Mission 3 will show here.</i>"; return; }
+  $("planEcho").innerHTML = "<b>" + esc(p.camp || "Campaign not chosen") + "</b><br>Headline: <b>" + esc(p.head) + "</b><br>Tips: " + esc(p.t1) + " | " + esc(p.t2) + " | " + esc(p.t3) + "<br>Call to action: " + esc(p.cta);
+}
+drawEcho();
+
+/* ---------- Mission 4: tool tabs, build checklist, design check ---------- */
+function showTool(t){
+  t = t === "PowerPoint" ? "PowerPoint" : "Canva";
+  $("paneCanva").style.display = t === "Canva" ? "block" : "none";
+  $("panePowerPoint").style.display = t === "PowerPoint" ? "block" : "none";
+  var bs = document.querySelectorAll("#toolTabs button");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].dataset.t === t);
+}
+var tb = document.querySelectorAll("#toolTabs button");
+for (var ti = 0; ti < tb.length; ti++) tb[ti].onclick = function(){ showTool(this.dataset.t); };
+showTool(S.plan.tool);
+var bBoxes = document.querySelectorAll(".buildlist input");
+for (var bi = 0; bi < bBoxes.length; bi++) (function(cb, i){
+  cb.checked = !!S.bt[i];
+  cb.onchange = function(){ S.bt[i] = cb.checked; save(); };
+})(bBoxes[bi], bi);
+
+// [question, [option, ok?, advice if not ok]]
+var CHECK = [
+  ["Zoom out (or step back from the screen). What do you notice first?", [["My headline", true], ["A picture that goes with my headline", true], ["Some small text", false, "Make your headline much bigger and bolder than everything else (contrast and hierarchy)."], ["Nothing really stands out", false, "Add contrast: a bigger, bolder headline, and dark text on a light background (or light on dark)."]]],
+  ["How many different fonts are on your poster?", [["1", true], ["2", true], ["3", false, "Change the extra fonts so you only use two: one for headings, one for everything else."], ["4 or more", false, "Cut it down to two fonts: one for headings, one for everything else."]]],
+  ["How many main colours have you used?", [["1", false, "Add a second colour and a small accent colour for the bits you want to pop (60-30-10)."], ["2", true], ["3", true], ["4 or more", false, "Pick your three favourites and change the rest to match (60-30-10)."]]],
+  ["Where are your three tips?", [["Grouped together in one area", true], ["Spread out all over the poster", false, "Move your tips into one group, with the same style for each (proximity and repetition)."]]],
+  ["Do your text boxes line up along an edge or the centre?", [["Yes, they line up", true], ["Some are in random places", false, "Line them up. Use the guide lines that appear when you drag things (alignment)."]]],
+  ["Is there space between your content and the edge of the poster?", [["Yes, there's a margin all round", true], ["Some things touch the edge", false, "Move things in from the edges so the poster has room to breathe (whitespace)."]]],
+  ["Have you saved your poster?", [["Yes: downloaded as PNG and PDF from Canva", true], ["Yes: saved my PowerPoint with my name in the file name", true], ["Not yet", false, "Follow the last step in the How to box, then come back."]]]
+];
+(function buildCheck(){
+  var box = $("check4");
+  var h = "<h3>Design check</h3><p>Look closely at your poster and answer honestly. If something needs fixing, fix it on your poster and check again. You can try as many times as you like.</p>";
+  CHECK.forEach(function(q, i){
+    h += '<label for="dc' + i + '">' + (i + 1) + ". " + q[0] + '</label><select id="dc' + i + '"><option value="">Choose...</option>';
+    q[1].forEach(function(o, k){ h += '<option value="' + k + '">' + o[0] + "</option>"; });
+    h += '</select><div class="hint" id="dch' + i + '"></div>';
+  });
+  h += '<div style="margin-top:12px"><button class="btn" id="dcGo">Check my poster</button></div><div class="fb" id="dcFb"></div>';
+  box.innerHTML = h;
+  CHECK.forEach(function(q, i){
+    var s = $("dc" + i); if (S.dc[i] !== undefined) s.value = S.dc[i];
+    s.onchange = function(){ S.dc[i] = this.value; save(); $("dch" + i).textContent = ""; };
+  });
+  function lock(){
+    CHECK.forEach(function(q, i){ $("dc" + i).disabled = true; });
+    $("dcGo").disabled = true;
+    $("dcFb").className = "fb ok"; $("dcFb").textContent = "✔ Your poster follows the rules. Brilliant work.";
+  }
+  $("dcGo").onclick = function(){
+    var fb = $("dcFb"), bad = 0, blank = 0;
+    var b = document.querySelectorAll(".buildlist input"), ticks = 0;
+    for (var j = 0; j < b.length; j++) if (b[j].checked) ticks++;
+    CHECK.forEach(function(q, i){
+      var v = $("dc" + i).value, hint = $("dch" + i);
+      hint.textContent = "";
+      if (v === "") { blank++; return; }
+      var o = q[1][+v];
+      if (!o[1]) { bad++; hint.textContent = "Fix: " + o[2]; }
+    });
+    if (blank) { fb.className = "fb no"; fb.textContent = "✘ Answer every question first."; return; }
+    if (bad) { fb.className = "fb no"; fb.textContent = "✘ " + bad + " thing" + (bad > 1 ? "s" : "") + " to fix. Read the red Fix notes, change your poster, then check again."; return; }
+    if (ticks < b.length) { fb.className = "fb no"; fb.textContent = "✘ Tick every box in the design checklist above first."; return; }
+    S.checked4 = true; save(); lock(); done("m4"); award("poster");
+  };
+  if (S.checked4) lock();
+})();
+
+/* ---------- Mission 5: explain choices ---------- */
+var WF = ["w1", "w2", "w3", "w4", "wAIwhat"];
+WF.forEach(function(k){ $(k).value = S.w[k] || ""; $(k).oninput = function(){ S.w[k] = this.value.trim(); save(); }; });
+$("wAI").value = S.w.ai || "";
+function aiBox(){ $("wAIwhatBox").style.display = S.w.ai === "Yes" ? "block" : "none"; }
+$("wAI").onchange = function(){ S.w.ai = this.value; save(); aiBox(); };
+aiBox();
+var PRIN = [["contrast", /contrast/i], ["repetition", /repetition|repeat/i], ["alignment", /align/i], ["proximity", /proximity/i]];
+function rulesUsed(){
+  var t = [S.w.w1, S.w.w2, S.w.w3].join(" ");
+  return PRIN.filter(function(p){ return p[1].test(t); }).map(function(p){ return p[0]; });
+}
+$("writeDone").onclick = function(){
+  var fb = $("writeFb");
+  function no(m){ fb.className = "fb no"; fb.textContent = "✘ " + m; }
+  for (var i = 1; i <= 3; i++) if (words(S.w["w" + i]) < 6) return no("Sentence " + i + " needs a bit more: write at least 6 words saying what you did and why.");
+  var used = rulesUsed();
+  if (used.length < 2) return no("Use at least two of the design words: contrast, repetition, alignment, proximity." + (used.length ? " So far you've used " + used[0] + "." : ""));
+  if (words(S.w.w4) < 3) return no("Fill in your Even better if.");
+  if (!S.w.ai) return no("Say whether you used an AI tool.");
+  if (S.w.ai === "Yes" && words(S.w.wAIwhat) < 2) return no("Say which AI tool you used and what for.");
+  S.wrote = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Saved. Your explanation will be on your certificate. Design words used: " + used.join(", ") + ".";
+  done("m5"); award("explain"); drawCert();
+};
+if (S.wrote) { $("writeFb").className = "fb ok"; $("writeFb").textContent = "✔ Saved. You can still change it and save again."; }
+
+/* ---------- Mission 6: quiz (first option is right; shuffled when shown) ---------- */
+var QUIZ6 = [
+  ["What's the most fonts you should use on a poster?", ["Two: one for headings and one for everything else", "One for every line", "As many as possible, to make it fun", "Five"], "Two fonts keeps a design looking consistent. That's repetition."],
+  ["In the 60-30-10 rule, what is the 10% colour for?", ["An accent: the small bits you want to pop", "The background", "All of the text", "Nothing: it's left blank"], "60% main colour, 30% second colour, 10% accent for highlights."],
+  ["What is whitespace?", ["Empty space that gives a design room to breathe", "Any part of a design that is coloured white", "A mistake where you forgot to add something", "The border printed round a poster"], "Whitespace doesn't have to be white. It's the empty space between and around things."],
+  ["Making the most important thing the most noticeable is called...", ["hierarchy", "proximity", "repetition", "alignment"], "Hierarchy usually means a big, bold headline."],
+  ["Putting the date, time and place together in one box uses which rule?", ["Proximity", "Contrast", "Repetition", "Alignment"], "Proximity: things that belong together go together."],
+  ["You use a Canva AI tool to make a picture for your poster. What should you do?", ["Make the final choices yourself and say that you used AI", "Pretend you drew it yourself", "Let the AI design the whole poster", "Nothing: AI pictures don't count"], "AI can help, but the design decisions are yours, and being honest about using it matters."]
+];
+function buildQuiz(box, qs, store, onDone){
+  box.innerHTML = "";
+  qs.forEach(function(q, i){
+    var d = document.createElement("div"); d.className = "q";
+    d.innerHTML = "<p>" + (i + 1) + ". " + q[0] + '</p><div class="opts"></div><div class="fb"></div>';
+    var opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+    var order = store["o" + i] || shuffle([0, 1, 2, 3]);
+    store["o" + i] = order;
+    order.forEach(function(k){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = q[1][k]; b.dataset.k = k;
+      b.onclick = function(){ answer(k); };
+      opts.appendChild(b);
+    });
+    function show(k){
+      var bs = opts.querySelectorAll(".opt");
+      for (var j = 0; j < bs.length; j++) {
+        var kk = +bs[j].dataset.k; bs[j].disabled = true;
+        if (kk === 0) bs[j].classList.add("right"); else if (kk === k) bs[j].classList.add("wrong");
+      }
+      fb.className = "fb " + (k === 0 ? "ok" : "no");
+      fb.textContent = (k === 0 ? "✔ Correct. " : "✘ Not quite. ") + q[2];
+    }
+    function answer(k){ if (store["a" + i] !== undefined) return; store["a" + i] = k; save(); show(k); onDone(true); }
+    if (store["a" + i] !== undefined) show(store["a" + i]);
+    box.appendChild(d);
+  });
+  save();
+}
+function quizScore(qs, store){ var s = 0, n = 0; qs.forEach(function(q, i){ if (store["a" + i] !== undefined) { n++; if (store["a" + i] === 0) s++; } }); return {s: s, n: n}; }
+function q6Done(fresh){
+  var r = quizScore(QUIZ6, S.q6);
+  $("quiz6score").textContent = r.n ? "Score: " + r.s + " / " + QUIZ6.length + (r.n < QUIZ6.length ? " so far" : "") : "";
+  if (r.n === QUIZ6.length) {
+    if (r.s >= 5) award("champ"); else if (fresh) toast("You scored " + r.s + " / 6. Read the explanations to see where you went wrong.");
+    done("m6");
+  }
+}
+buildQuiz($("quiz6"), QUIZ6, S.q6, function(){ q6Done(true); });
+
+/* ---------- extension ---------- */
+var xBoxes = document.querySelectorAll(".extlist input");
+for (var xi = 0; xi < xBoxes.length; xi++) (function(cb, i){
+  cb.checked = !!S.xt[i];
+  cb.onchange = function(){ S.xt[i] = cb.checked; save(); };
+})(xBoxes[xi], xi);
+function extButton(btn, fbId, list, flag, trophy, msg){
+  $(btn).onclick = function(){
+    var b = document.querySelectorAll('.extlist[data-x="' + list + '"] input'), all = true;
+    for (var j = 0; j < b.length; j++) if (!b[j].checked) all = false;
+    var fb = $(fbId);
+    if (!all) { fb.className = "fb no"; fb.textContent = "✘ Tick every box first. If something isn't done yet, go back and add it."; return; }
+    S[flag] = true; save();
+    fb.className = "fb ok"; fb.textContent = "✔ " + msg;
+    award(trophy); drawCert();
+  };
+  if (S[flag]) { $(fbId).className = "fb ok"; $(fbId).textContent = "✔ " + msg; }
+}
+extButton("extADone", "extAFb", "a", "extA", "makeover", "Great makeover. Upload it to the Teams assignment with your poster.");
+extButton("extBDone", "extBFb", "b", "extB", "detective", "Nice detective work. Upload your PowerPoint to the Teams assignment too.");
+
+/* ---------- completion ---------- */
+var MISSIONS = ["m1", "m2", "m3", "m4", "m5", "m6"];
+function done(id){ S["done_" + id] = true; save(); $(id).classList.add("done"); checkComplete(); }
+function checkComplete(){
+  if (MISSIONS.every(function(m){ return S["done_" + m]; }) && !S.t.done) award("done");
+  drawCert();
+}
+
+/* ---------- certificate and summary ---------- */
+function results(){
+  var r6 = quizScore(QUIZ6, S.q6);
+  var got = TROPHIES.filter(function(t){ return S.t[t[0]]; });
+  var ms = MISSIONS.filter(function(m){ return S["done_" + m]; }).length;
+  return {r6: r6, got: got, ms: ms};
+}
+function drawCert(){
+  var c = $("certPreview"), g = c.getContext("2d"), R = results(), W = 1200, H = 1000;
+  g.fillStyle = "#0B2545"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#fff"; roundRect(g, 30, 30, W - 60, H - 60, 28); g.fill();
+  g.strokeStyle = "#F2B84B"; g.lineWidth = 8; roundRect(g, 50, 50, W - 100, H - 100, 22); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#13457A";
+  g.font = "700 30px Lexend, Arial, sans-serif"; g.fillText("Design Basics Mission Control", 600, 125);
+  g.fillStyle = "#0B2545"; g.font = "700 56px Lexend, Arial, sans-serif"; g.fillText("Certificate of Achievement", 600, 195);
+  g.fillStyle = "#1D6FB8"; g.font = "700 44px Lexend, Arial, sans-serif"; g.fillText(fit(g, (S.name || "Your name here") + (S.form ? "  (" + S.form + ")" : ""), 1040), 600, 270);
+  g.fillStyle = "#14213D"; g.font = "400 25px Lexend, Arial, sans-serif";
+  g.fillText(fit(g, "Campaign: " + (S.plan.camp || "not chosen") + "     Made in: " + (S.plan.tool || "not chosen"), 1040), 600, 325);
+  g.fillText("Missions completed: " + R.ms + " of 6     Final quiz: " + R.r6.s + " / 6     Trophies: " + R.got.length + " of " + TROPHIES.length, 600, 365);
+  g.font = "44px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+  TROPHIES.forEach(function(t, i){ var x = 600 + (i - (TROPHIES.length - 1) / 2) * 92; g.globalAlpha = S.t[t[0]] ? 1 : 0.15; g.fillText(t[1], x, 440); });
+  g.globalAlpha = 1;
+  g.font = "400 18px Lexend, Arial, sans-serif"; g.fillStyle = "#55657A";
+  wrapText(g, R.got.map(function(t){ return t[2]; }).join(", ") || "No trophies yet", 600, 480, 1000, 24);
+  // the pupil's design explanation, so the teacher sees their thinking in Teams
+  g.fillStyle = "#13457A"; g.font = "700 23px Lexend, Arial, sans-serif";
+  g.fillText("My design choices", 600, 560);
+  g.textAlign = "left";
+  var y = 595;
+  if (S.wrote) {
+    g.fillStyle = "#14213D"; g.font = "400 19px Lexend, Arial, sans-serif";
+    ["w1", "w2", "w3"].forEach(function(k){ y = wrapLeft(g, "• " + S.w[k], 110, y, 980, 25, 3) + 8; });
+    g.fillStyle = "#13457A"; g.font = "600 19px Lexend, Arial, sans-serif";
+    y = wrapLeft(g, "Even better if: " + S.w.w4, 110, y + 4, 980, 25, 2) + 4;
+    g.fillStyle = "#55657A"; g.font = "400 17px Lexend, Arial, sans-serif";
+    wrapLeft(g, "AI used: " + (S.w.ai === "Yes" ? "Yes. " + S.w.wAIwhat : "No"), 110, y + 4, 980, 23, 1);
+  } else {
+    g.textAlign = "center"; g.fillStyle = "#55657A"; g.font = "400 20px Lexend, Arial, sans-serif";
+    g.fillText("Not written yet (Mission 5)", 600, 610);
+  }
+  g.textAlign = "center"; g.fillStyle = "#55657A"; g.font = "400 18px Lexend, Arial, sans-serif";
+  g.fillText(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) + "  ·  Year 8 Digital Futures", 600, 918);
+  $("summary").value = summaryText();
+}
+function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fit(g, t, max){ if (g.measureText(t).width <= max) return t; while (t.length > 1 && g.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; }
+function wrapText(g, t, x, y, max, lh){ var words = t.split(" "), line = ""; words.forEach(function(w){ var test = line ? line + " " + w : w; if (g.measureText(test).width > max && line) { g.fillText(line, x, y); line = w; y += lh; } else line = test; }); g.fillText(line, x, y); }
+// left-aligned wrap with a line limit; returns the y of the next line
+function wrapLeft(g, t, x, y, max, lh, maxLines){
+  var ws = String(t || "").split(/\s+/), lines = [], line = "";
+  ws.forEach(function(w){ var test = line ? line + " " + w : w; if (g.measureText(test).width > max && line) { lines.push(line); line = w; } else line = test; });
+  if (line) lines.push(line);
+  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = fit(g, lines[maxLines - 1] + " …", max); }
+  lines.forEach(function(l){ g.fillText(l, x, y); y += lh; });
+  return y;
+}
+function summaryText(){
+  var R = results(), w = S.w;
+  return "Design Basics Mission Control: Year 8 Digital Futures\n" +
+    "Name: " + (S.name || "(not filled in)") + "   Form: " + (S.form || "(not filled in)") + "\n" +
+    "Date: " + new Date().toLocaleDateString("en-GB") + "\n" +
+    "Campaign: " + (S.plan.camp || "(not chosen)") + "   Made in: " + (S.plan.tool || "(not chosen)") + "\n" +
+    "Missions completed: " + R.ms + " of 6\n" +
+    "Final quiz: " + R.r6.s + " / 6\n" +
+    "Trophies (" + R.got.length + " of " + TROPHIES.length + "): " + (R.got.map(function(t){ return t[2]; }).join(", ") || "none yet") + "\n" +
+    (S.wrote ? "My design choices:\n  " + w.w1 + "\n  " + w.w2 + "\n  " + w.w3 + "\nEven better if: " + w.w4 + "\nAI used: " + (w.ai === "Yes" ? "Yes. " + w.wAIwhat : "No") + "\n" : "") +
+    (S.extA ? "Extension: notice makeover (uploaded with this)\n" : "") +
+    (S.extB ? "Extension: design detective slide (uploaded with this)\n" : "");
+}
+function copyText(t, cb){
+  function fallback(){ var ta = $("summary"); var old = ta.value; ta.value = t; ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.value = old; cb(ok); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ cb(true); }, fallback); else fallback();
+}
+function needName(){
+  if (!S.name) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ Fill in your name at the top of the page first."; $("nm").focus(); return true; }
+  return false;
+}
+$("dlCert").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  var c = $("certPreview"), file = "design-basics-certificate-" + (S.name || "pupil").replace(/[^a-z0-9]+/gi, "-") + ".png";
+  try {
+    c.toBlob(function(blob){
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      $("finMsg").className = "fb ok"; $("finMsg").textContent = "✔ Saved as " + file + " (look in your Downloads folder). Upload it with your poster to the Teams assignment and click Hand in.";
+    });
+  } catch (e) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ The download was blocked. Use Copy my results instead."; }
+};
+$("copySum").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  copyText(summaryText(), function(ok){
+    $("finMsg").className = "fb " + (ok ? "ok" : "no");
+    $("finMsg").textContent = ok ? "✔ Copied. Paste it into the Teams assignment, upload your poster, and click Hand in." : "✘ Copy didn't work. Select the text in the box below and press Ctrl + C.";
+  });
+};
+
+/* ---------- restore ---------- */
+MISSIONS.forEach(function(m){ if (S["done_" + m]) $(m).classList.add("done"); });
+if (S.extA || S.extB) $("ext").classList.add("done");
+hookDone(); s2Done(); q6Done(); drawShelf(); drawCert();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert);
+
+/* ---------- one page at a time ---------- */
+var PAGES = [["start", "Start"], ["m1", "Mission 1"], ["m2", "Mission 2"], ["m3", "Mission 3"], ["m4", "Mission 4"], ["m5", "Mission 5"], ["m6", "Mission 6"], ["ext", "Extension"], ["finish", "Hand it in"]];
+var stepper = document.createElement("nav"); stepper.className = "stepper"; stepper.setAttribute("aria-label", "Pages");
+document.querySelector(".shelf").appendChild(stepper);
+PAGES.forEach(function(pg, i){
+  var el = $(pg[0]); el.classList.add("page");
+  var b = document.createElement("button"); b.className = "step"; b.id = "step-" + pg[0]; b.textContent = pg[1];
+  b.onclick = function(){ go(i); };
+  stepper.appendChild(b);
+  var nav = document.createElement("div"); nav.className = "pnav";
+  if (i > 0) { var bk = document.createElement("button"); bk.className = "btn alt"; bk.textContent = "← Back"; bk.onclick = function(){ go(i - 1); }; nav.appendChild(bk); }
+  if (i < PAGES.length - 1) {
+    var nx = document.createElement("button"); nx.className = "btn next"; nx.id = "next-" + pg[0];
+    nx.textContent = "Next: " + (PAGES[i + 1][0] === "ext" ? "Extension (if you have time)" : PAGES[i + 1][1]) + " →";
+    nx.onclick = function(){ go(i + 1); }; nav.appendChild(nx);
+  }
+  if (pg[0] === "m6") {
+    var sk = document.createElement("button"); sk.className = "btn gold"; sk.id = "skipHand"; sk.textContent = "Skip to Hand it in"; sk.style.marginLeft = "8px";
+    sk.onclick = function(){ go(PAGES.length - 1); }; nav.appendChild(sk);
+  }
+  el.appendChild(nav);
+});
+function drawSteps(){
+  PAGES.forEach(function(pg, i){
+    var b = $("step-" + pg[0]);
+    b.classList.toggle("cur", i === S.page);
+    b.classList.toggle("done", $(pg[0]).classList.contains("done") && i !== S.page);
+  });
+}
+function go(i){
+  S.page = i; save();
+  PAGES.forEach(function(pg, j){ $(pg[0]).classList.toggle("on", j === i); });
+  if (PAGES[i][0] === "finish") drawCert();
+  if (PAGES[i][0] === "m4") { drawEcho(); showTool(S.plan.tool); }
+  drawSteps();
+  window.scrollTo(0, 0);
+}
+var _done = done;
+done = function(id){ _done(id); drawSteps(); };
+go(typeof S.page === "number" && S.page >= 0 && S.page < PAGES.length ? S.page : 0);
+
+})();
+</script>
+</body>
+</html>
