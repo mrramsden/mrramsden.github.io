@@ -59,6 +59,7 @@ async def main(base):
         res = await pg.text_content("#results")
         check("visible cheques pass, post tray opens", "Awkward cheques from the post tray" in res)
         check("zero trap explained", "Zero is a number too" in res)
+        check("first tray failure: no seal message", "No seal on this stage" in res)
         await pg.screenshot(path=os.path.join(HERE, "cheque_stage1_trap.png"), full_page=True)
 
         # Stage 1 with a stage 1 only answer that fails visible: tray stays sealed
@@ -75,9 +76,14 @@ async def main(base):
             res = await pg.text_content("#results")
             label = "Extension" if n == 5 else f"Stage {n}"
             check(f"{label} signed off with the model answer", f"{label} signed off" in res)
+            if n > 1:
+                check(f"{label} earns Mr Pike's seal first time", "Mr Pike's seal!" in res)
         await pg.screenshot(path=os.path.join(HERE, "cheque_signed_off.png"), full_page=True)
         dones = await pg.locator(".dot.done").count()
         check("five stage tabs ticked", dones == 5)
+        check("four tabs sealed (stage 1 was caught out)", await pg.locator(".dot.sealed").count() == 4)
+        await pg.click('.dot[data-i="1"]'); await pg.click("#testBtn")
+        check("stage 1 seal can't be won on a second try", await pg.locator('.dot.sealed[data-i="1"]').count() == 0 and "Mr Pike's seal!" not in await pg.text_content("#results"))
 
         # Breaking stage 1 to fix stage 3 is caught
         await pg.click('.dot[data-i="3"]')
@@ -107,6 +113,9 @@ async def main(base):
         # Finish page
         await pg.click('.dot[data-i="6"]')
         check("finish page shows PAID", "PAID" in await pg.text_content("#card"))
+        check("finish badge has a label", "UNDEFINED" not in (await pg.text_content("#card")).upper())
+        check("finish page counts 4 of 5 seals", "Mr Pike's seals: 4 of 5" in await pg.text_content("#card"))
+        await pg.screenshot(path=os.path.join(HERE, "cheque_finish.png"), full_page=True)
 
         # Phone width
         await pg.set_viewport_size({"width": 390, "height": 844})
