@@ -116,7 +116,7 @@ table.eg td:first-child { font-family: 'JetBrains Mono', monospace; font-size: .
 .cheque .box { border: 1.5px solid var(--bank); background: #fff; padding: 3px 10px; font-family: 'Special Elite', cursive; font-size: 1rem; color: var(--ink); }
 .cheque .signed { font-family: 'Playfair Display', serif; font-style: italic; color: var(--bank-lt); }
 .cheque .stamp {
-  position: absolute; right: 18px; top: 34px; transform: rotate(-12deg);
+  position: absolute; right: 22px; top: 48px; transform: rotate(-12deg);
   font-family: 'Special Elite', cursive; font-size: 1.05rem; letter-spacing: 3px;
   color: var(--claret); border: 3px double var(--claret); padding: 2px 10px; opacity: .8;
 }
@@ -152,21 +152,16 @@ textarea#code {
   white-space: pre; overflow: auto; tab-size: 4; caret-color: var(--gold);
 }
 /* Mr Pike's seal: every awkward cheque right the first time the post tray opens */
-.wax {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 46px; height: 46px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #c8434d 0%, #8a1f2b 55%, #5e1119 100%);
-  box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 -2px 4px rgba(0,0,0,.3), inset 0 2px 3px rgba(255,180,180,.25);
-  color: rgba(255,225,220,.88); font-family: 'Playfair Display', serif; font-weight: 900; font-size: .9rem; letter-spacing: 1px;
-  border: 2px solid rgba(94,17,25,.6);
-}
-.wax.sm { width: 28px; height: 28px; font-size: .58rem; letter-spacing: 0; }
-.cheque .wax { position: absolute; right: 150px; bottom: 8px; transform: rotate(8deg); }
+.wax { display: inline-block; flex: none; width: 54px; height: 54px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.wax svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.wax.sm { width: 32px; height: 32px; }
+.wax.dull { filter: grayscale(1); opacity: .45; }
+.cheque .wax { position: absolute; right: 140px; bottom: 4px; transform: rotate(8deg); width: 60px; height: 60px; }
 .dot.sealed::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: radial-gradient(circle at 35% 30%, #d0505a, #8a1f2b); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .sealnote { display: flex; gap: 12px; align-items: center; background: #fbf0ee; border: 1px solid #e3c4c0; border-radius: 3px; padding: 8px 12px; margin-top: 10px; font-size: .86rem; color: var(--ink-mid); }
 .seals { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 14px; }
 .seals .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .74rem; color: var(--ink-light); font-family: 'Special Elite', cursive; }
-.seals .empty { width: 46px; height: 46px; border-radius: 50%; border: 2px dashed var(--paper-dk); }
+.seals .empty { width: 54px; height: 54px; border-radius: 50%; border: 2px dashed var(--paper-dk); }
 /* the introduction page: story only, no workbench */
 body.intro .bench { display: none; }
 body.intro .layout { grid-template-columns: 1fr; max-width: 820px; margin: 0 auto; }
@@ -212,6 +207,10 @@ textarea#code, code, pre.cb, .out, .row .call, .sig, table.eg td { font-variant-
 </head>
 <body>
 <nav class="mr-back" style="font:600 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:8px 16px;max-width:1200px;margin:0 auto"><a href="./" style="color:#1F6FB2;text-decoration:none">&larr; Key Stage 5</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="waxBody" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#d4525b"/><stop offset=".45" stop-color="#a52a35"/><stop offset="1" stop-color="#5c0f18"/></radialGradient>
+  <radialGradient id="waxPress" cx="60%" cy="65%" r="70%"><stop offset="0" stop-color="#b8343f"/><stop offset=".7" stop-color="#8e1f2a"/><stop offset="1" stop-color="#6a1520"/></radialGradient>
+</defs></svg>
 <div class="wrap">
   <header class="site-header">
     <div class="bank-name">Ashford &amp; District Savings Bank</div>
@@ -269,6 +268,36 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
+
+/* Mr Pike's wax seal: irregular poured edge, pressed inner disc, embossed initials */
+const SEAL_EDGE = (() => {
+  const pts = [], n = 22;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    const r = 44 + 3.2 * Math.sin(i * 2.7) + 2.4 * Math.cos(i * 5.3) + (i % 7 === 3 ? 4 : 0);
+    pts.push([50 + r * Math.cos(a), 50 + r * Math.sin(a)]);
+  }
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const p = pts[i], q = pts[(i + 1) % n];
+    const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    d += (i === 0 ? `M${m[0].toFixed(1)} ${m[1].toFixed(1)}` : '') + ` Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${((q[0] + pts[(i + 2) % n][0]) / 2).toFixed(1)} ${((q[1] + pts[(i + 2) % n][1]) / 2).toFixed(1)}`;
+  }
+  return d + 'Z';
+})();
+function seal(cls = '', title = "Mr Pike's seal") {
+  return `<span class="wax ${cls}" title="${title}" role="img" aria-label="${title}"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="${SEAL_EDGE}" fill="url(#waxBody)"/>
+    <path d="${SEAL_EDGE}" fill="none" stroke="rgba(60,8,14,.45)" stroke-width="1.2"/>
+    <circle cx="50" cy="50" r="31" fill="url(#waxPress)"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,170,170,.28)" stroke-width="1.6" transform="translate(.7 .9)"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(50,5,10,.5)" stroke-width="1.4" transform="translate(-.6 -.8)"/>
+    <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(60,8,14,.45)" stroke-width="1" stroke-dasharray="1.5 2.6"/>
+    <text x="50.7" y="58.9" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="23" fill="rgba(255,175,175,.35)">AP</text>
+    <text x="49.5" y="57.6" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="23" fill="#6e1520">AP</text>
+    <ellipse cx="35" cy="28" rx="13" ry="6" fill="rgba(255,255,255,.11)" transform="rotate(-30 35 28)"/>
+  </svg></span>`;
+}
 const TODAY = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 function cheque(words, figure, opts = {}) {
   return `<div class="cheque">
@@ -277,7 +306,7 @@ function cheque(words, figure, opts = {}) {
     <div class="line"><span class="lbl">The sum of</span><span class="fill${opts.jam ? ' jam' : ''}">${esc(words)}</span></div>
     <div class="foot">${figure ? `<span class="box">&pound;${esc(figure)}</span>` : '<span></span>'}<span class="signed">${esc(opts.signer || 'J. Grantham')}</span></div>
     ${opts.stamp ? `<span class="stamp${opts.stampOk ? ' ok' : ''}">${opts.stamp}</span>` : ''}
-    ${opts.seal ? `<span class="wax" title="Mr Pike's seal">AP</span>` : ''}
+    ${opts.seal ? `${seal()}` : ''}
   </div>`;
 }
 
@@ -314,7 +343,7 @@ ${cheque('* * * PRINTER ERROR * * *', '312.75', { jam: true, stamp: 'VOID' })}
   <li>Each stage shows you a few cheques to print. Get those right and the <strong>awkward cheques</strong> arrive from the post tray. They are the cases most people forget.</li>
   <li>Your work saves in this browser as you go.</li>
 </ul>
-<div class="sealnote"><span class="wax">AP</span><span><strong>Mr Pike's seal.</strong> Mr Pike never made a mistake, and he left his wax seal behind for anyone who can match him. If every awkward cheque prints correctly <em>the first time</em> the post tray opens, that stage earns his seal. You only get one go at it per stage, so test the tricky numbers yourself before you press Test.</span></div>
+<div class="sealnote">${seal()}<span><strong>Mr Pike's seal.</strong> Mr Pike never made a mistake, and he left his wax seal behind for anyone who can match him. If every awkward cheque prints correctly <em>the first time</em> the post tray opens, that stage earns his seal. You only get one go at it per stage, so test the tricky numbers yourself before you press Test.</span></div>
 <div class="callout rule"><strong>The golden rule: each stage builds on the last, and never changes it.</strong> Once a stage is signed off you shouldn't need to touch it again. Every test also re-runs all the earlier stages, so if you break stage 1 to make stage 3 work, the printer will notice. If a later stage seems to need an earlier function changed, the fix belongs in the new function.</div>
 <p>Before you press Test, test it yourself. Add a few <code>print()</code> lines at the bottom of your code and try the numbers you think might be awkward. The best programmers find their own bugs first.</p>
 `},
@@ -412,7 +441,7 @@ ${egTable(4)}
 ${cheque(Object.keys(S.done).length >= 4 ? 'Four stages signed off' : 'Not yet complete', '', { stamp: Object.keys(S.done).length >= 4 ? 'PAID' : 'PENDING', stampOk: Object.keys(S.done).length >= 4, payee: 'You' })}
 <p>Stages signed off: <strong>${[1,2,3,4,5].filter(n => S.done[n]).map(n => n === 5 ? 'extension' : n).join(', ') || 'none yet'}</strong>.</p>
 <h3>Mr Pike's seals: ${[1,2,3,4,5].filter(n => S.sealed[n]).length} of 5</h3>
-<div class="seals">${[1,2,3,4,5].map(n => `<span class="slot">${S.sealed[n] ? '<span class="wax">AP</span>' : '<span class="empty"></span>'}${n === 5 ? 'Ext' : 'Stage ' + n}</span>`).join('')}</div>
+<div class="seals">${[1,2,3,4,5].map(n => `<span class="slot">${S.sealed[n] ? seal() : '<span class="empty"></span>'}${n === 5 ? 'Ext' : 'Stage ' + n}</span>`).join('')}</div>
 <h3>Think about it</h3>
 <ol>
   <li>Which awkward cheque caught you out? Why didn't you think of it before you tested?</li>
@@ -600,9 +629,9 @@ function testStage() {
     S.tray[n] = true;
     if (now.hidden.every(c => c.ok)) {
       S.sealed[n] = true;
-      sealNews = `<div class="sealnote"><span class="wax">AP</span><span><strong>Mr Pike's seal!</strong> Every awkward cheque printed correctly the first time. Mr Pike would be proud.</span></div>`;
+      sealNews = `<div class="sealnote">${seal()}<span><strong>Mr Pike's seal!</strong> Every awkward cheque printed correctly the first time. Mr Pike would be proud.</span></div>`;
     } else {
-      sealNews = `<div class="sealnote"><span class="wax sm" style="filter:grayscale(1);opacity:.5">AP</span><span>No seal on this stage: the post tray caught you out. Next stage, test the tricky numbers yourself before you press Test, and the seal is yours.</span></div>`;
+      sealNews = `<div class="sealnote">${seal('sm dull', 'No seal this time')}<span>No seal on this stage: the post tray caught you out. Next stage, test the tricky numbers yourself before you press Test, and the seal is yours.</span></div>`;
     }
     save();
   }
@@ -614,15 +643,15 @@ function testStage() {
   if (now.passed && allEarlier) {
     S.done[n] = true; save();
     const words = STAGE_INFO[n - 1].showcase;
-    h += `<div class="summary ok">${n === 5 ? 'Extension' : 'Stage ' + n} signed off. Every cheque printed correctly${r.earlier.length ? ' and nothing earlier broke' : ''}.</div>` +
+    h = `<div class="summary ok" style="margin-top:0">${n === 5 ? 'Extension' : 'Stage ' + n} signed off. Every cheque printed correctly${r.earlier.length ? ' and nothing earlier broke' : ''}.</div>` +
       sealNews +
       cheque(words, STAGE_INFO[n - 1].figure, { stamp: 'SIGNED OFF', stampOk: true, payee: 'Little Ashford Parish Council', seal: !!S.sealed[n] }) +
-      (n < 4 ? `<p>On to stage ${n + 1} when you're ready.</p>` : n === 4 ? `<p>The printer is done. Try the extension if you have time.</p>` : '');
+      (n < 4 ? `<p>On to stage ${n + 1} when you're ready.</p>` : n === 4 ? `<p>The printer is done. Try the extension if you have time.</p>` : '') + h;
     render();
   } else if (!now.missing) {
     const fails = [...now.visible, ...now.hidden].filter(c => !c.ok).length;
     const left = fails ? `${fails} cheque${fails === 1 ? '' : 's'} still misprint${fails === 1 ? 's' : ''}.` : (now.hidden.length ? '' : '');
-    h += `<div class="summary bad">Not signed off yet. ${left} ${!allEarlier ? 'An earlier stage has broken.' : ''}${now.reuse && !now.reuse.ok ? ' Reuse the last stage\'s function.' : ''}</div>` + sealNews;
+    h = `<div class="summary bad" style="margin-top:0">Not signed off yet. ${left} ${!allEarlier ? 'An earlier stage has broken.' : ''}${now.reuse && !now.reuse.ok ? ' Reuse the last stage\'s function.' : ''}</div>` + sealNews + h;
   }
   box.innerHTML = h;
   box.scrollTop = 0;
