@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitBot Mission Control: Year 8</title>
+<meta name="description" content="A 50-minute, work-at-your-own-pace Year 8 BitBot lesson: micro:bit refresher, bug hunt, Bronze to Gold challenges and meeting the robot, with trophies and a certificate.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17324D;--ink:#17212B;--blue:#167D8D;--sky:#4FB3C2;--deep:#0F4B5C;--ice:#EAF4F5;--line:#C8DCE0;--grey:#536372;--gold:#F2B84B;--green:#16A34A;--red:#DC2626;--loops:#00AA00;--music:#E63022;--radio:#E3008C;
+--basic:#1E90FF;--input:#D400D4;--led:#5C2D91;--vars:#DC143C;--logic:#00A4A6;--math:#9400D3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#F4F8F9;line-height:1.55;font-size:17px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+header.hero{background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;padding:28px 18px 24px}
+header.hero .wrap{padding-bottom:0}
+.hero h1{margin:0 0 6px;font-size:2.1rem;line-height:1.15}
+.hero p{margin:0;color:#D6E6FA;max-width:680px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.who label{font-size:.85rem;color:#D6E6FA;display:flex;flex-direction:column;gap:3px}
+.who input{font:inherit;padding:8px 10px;border-radius:8px;border:0;min-width:200px}
+.banner{background:#FFF7DB;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:18px 0 0;display:none}
+.banner.show{display:block}
+.banner b{color:#7A5A00}
+.shelf{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,31,58,.06)}
+.shelf .wrap{display:flex;align-items:center;gap:10px;padding:8px 18px;flex-wrap:wrap}
+.shelf .lbl{font-weight:700;color:var(--navy);font-size:.9rem;margin-right:4px}
+.troph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#EEF2F7;filter:grayscale(1);opacity:.45;position:relative;cursor:help;transition:.3s}
+.troph.got{filter:none;opacity:1;background:#FFF4CC;box-shadow:0 0 0 2px var(--gold)}
+.troph .tip{display:none;position:absolute;top:46px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.78rem;padding:6px 9px;border-radius:7px;width:190px;text-align:center;z-index:30}
+.troph:hover .tip,.troph:focus .tip{display:block}
+.count{margin-left:auto;font-weight:700;color:var(--deep)}
+h2{color:var(--navy);margin:0 0 6px;font-size:1.5rem}
+h3{color:var(--deep);margin:22px 0 6px;font-size:1.12rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 0 var(--line)}
+.mission{border-left:8px solid var(--blue)}
+.mission.done{border-left-color:var(--green)}
+.mhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mnum{background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:.85rem}
+.mission.done .mnum{background:var(--green)}
+.mins{color:var(--grey);font-size:.9rem}
+.tick{margin-left:auto;font-weight:700;color:var(--green);display:none}
+.mission.done .tick{display:inline}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan div{background:var(--ice);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.plan b{display:block;color:var(--navy)}
+.tip-box{background:var(--ice);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn-box{background:#FFF1F1;border:1px solid #F5C2C2;border-radius:12px;padding:12px 16px;margin:12px 0}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:default}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#FBFDFF}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt.right{border-color:var(--green);background:#ECFDF3}
+.opt.wrong{border-color:var(--red);background:#FEF2F2}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:.93rem}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.score{font-weight:700;color:var(--navy);margin-top:10px}
+/* binary bulbs */
+.bulbs{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.bulb{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bulb .pv{font-weight:700;color:var(--deep)}
+.led{width:54px;height:54px;border-radius:12px;background:#2A2F3A;border:3px solid #1A1E26;cursor:pointer;transition:.15s;position:relative}
+.led.on{background:#FF3B30;box-shadow:0 0 18px 4px rgba(255,59,48,.65);border-color:#FF6B60}
+.led:disabled{cursor:default}
+.bulb .bit{font-family:'JetBrains Mono',Consolas,monospace;font-size:1.2rem;font-weight:700}
+.round{font-size:1.1rem;font-weight:600;margin:6px 0}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots span{width:16px;height:16px;border-radius:50%;background:#E2E8F0}
+.dots span.g{background:var(--green)}
+input.num{font:inherit;width:110px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+/* MakeCode style blocks */
+.code{background:#F7F9FC;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-x:auto}
+.stack{display:inline-block;margin:6px 14px 10px 0;vertical-align:top}
+.blk{color:#fff;font-weight:600;font-size:.92rem;padding:7px 12px;border-radius:6px;margin:2px 0;display:inline-block;min-width:150px;white-space:nowrap}
+.blk.ev{border-radius:14px 14px 4px 4px;padding-bottom:4px;display:block}
+.blk .in{margin:5px 0 4px 10px;padding:2px 0}
+.blk .in>.blk{display:block}
+.blk .end{height:10px}
+.slot{display:inline-block;background:#fff;color:var(--ink);border-radius:20px;padding:0 9px;margin:0 3px;font-weight:600}
+.slot.cmp{background:rgba(0,0,0,.18);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.slot.v{background:rgba(255,255,255,.25);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.Basic{background:var(--basic)}.Input{background:var(--input)}.Led{background:var(--led)}.Vars{background:var(--vars)}.Logic{background:var(--logic)}.Math{background:var(--math)}
+.chip{display:inline-block;color:#fff;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;vertical-align:middle}
+.mini{display:inline-grid;grid-template-columns:repeat(5,12px);gap:3px;background:#fff;padding:4px;border-radius:6px;margin:4px 0 2px;vertical-align:middle}
+.mini i{width:12px;height:12px;border-radius:2px;background:#D6DCE6}
+.mini i.on{background:#FF3B30}
+ol.steps{padding-left:22px}
+ol.steps li{margin:8px 0}
+.check-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.extlist{list-style:none;padding-left:4px}
+.extlist li{margin:6px 0}
+.extlist input{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.page{display:none}.page.on{display:block;animation:fadein .25s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px;max-width:1000px;margin:0 auto}
+.step{font:inherit;font-size:.85rem;font-weight:600;border:2px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:4px 12px;cursor:pointer}
+.step:hover{border-color:var(--sky)}
+.step.done{background:#ECFDF3;border-color:var(--green);color:#166534}
+.step.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.pnav .next{margin-left:auto}
+.page.done .pnav .next{background:var(--green)}
+.stretch{border:2px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-top:18px;background:#FFFCF0}
+.stretch h3{margin-top:0;color:#7A5A00}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:.4s;z-index:50;text-align:center;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast .big{font-size:2rem;display:block}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+textarea#summary{width:100%;height:150px;font-family:'JetBrains Mono',Consolas,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:10px}
+.finish-grid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:1.6rem}.led{width:44px;height:44px}.card{padding:18px}}
+
+.Loops{background:var(--loops)}.Music{background:var(--music)}.Radio{background:var(--radio)}
+header.hero{border-top:6px solid var(--gold)}
+.sort{display:grid;gap:8px;margin:12px 0}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#FBFDFF}
+.srow .nm{flex:1 1 230px;font-weight:600}
+.srow .opt{padding:6px 12px}
+.srow .fb{flex-basis:100%;margin-top:2px}
+.proof{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:#FBFDFF}
+.proof h3{margin-top:0}
+.proof label{display:block;margin:10px 0 4px;font-weight:600}
+.proof select{font:inherit;padding:7px 10px;border:2px solid var(--line);border-radius:8px;max-width:100%}
+.rule{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.rule input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px;flex:1 1 220px}
+.norobot{background:#FFF7DB;border:2px solid var(--gold);border-radius:12px;padding:10px 14px;margin:12px 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>🤖 BitBot Mission Control</h1>
+    <p>A 50-minute lesson you work through on your own. Get your micro:bit skills back, find out how a micro:bit becomes a robot's brain, and win trophies as you go. At the end you'll save a certificate to hand in.</p>
+    <div class="who">
+      <label>Your name<input id="nm" autocomplete="off" placeholder="First name and surname"></label>
+      <label>Your form<input id="fm" autocomplete="off" placeholder="e.g. 8H"></label>
+    </div>
+  </div>
+</header>
+
+<div class="shelf" aria-label="Your trophies">
+  <div class="wrap" id="shelf"><span class="lbl">Trophies</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="banner" id="teamsBanner">
+    <b>Did this open inside Teams?</b> MakeCode and the certificate download work best in Edge. Look for <b>Open in browser</b> (or the globe icon) at the top right, or copy this link into Edge.
+    <div style="margin-top:8px"><button class="btn alt" id="copyLink">Copy this page's link</button> <span id="copyLinkMsg"></span></div>
+  </div>
+
+  <section class="card" id="start">
+    <h2>Before you start</h2>
+    <p>In Year 7 you programmed micro:bits. Very soon a micro:bit will be plugged into a <b>BitBot robot</b> and become its brain. Today you'll get your skills back, ready to drive.</p>
+    <div class="plan">
+      <div><b>Mission 1</b>What's on a micro:bit?<br>5 minutes</div>
+      <div><b>Mission 2</b>Fix my program<br>10 minutes</div>
+      <div><b>Mission 3</b>Bronze and Silver challenges<br>13 minutes</div>
+      <div><b>Mission 4</b>Gold challenge<br>8 minutes</div>
+      <div><b>Mission 5</b>Meet the BitBot<br>4 minutes</div>
+      <div><b>Mission 6</b>Final quiz and robot rules<br>8 minutes</div>
+    </div>
+    <div class="norobot"><b>No robots today.</b> Everything runs in the MakeCode <b>simulator</b>: the virtual micro:bit on the left of the MakeCode screen. Click its buttons to test your code.</div>
+    <div class="tip-box"><b>Stuck?</b> 1. Read the "If it doesn't work" list. 2. Ask the person next to you. 3. Still stuck? Move on to the next mission and come back later. You don't need a teacher for any of this.</div>
+    <div class="tip-box"><b>You'll need:</b> MakeCode open in a second tab. Click <b>New Project</b> and give it your name. <button class="btn" id="openMC" style="margin-left:6px">Open MakeCode in a new tab</button></div>
+    <div class="tip-box"><b>Finished early?</b> There's an <b>Extension</b> page after Mission 6 with a Platinum challenge and a PowerPoint task. Do Missions 1 to 6 first.</div>
+  </section>
+
+  <!-- MISSION 1 -->
+  <section class="card mission" id="m1">
+    <div class="mhead"><span class="mnum">Mission 1</span><h2>What's on a micro:bit?</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Is each part an <b>input</b> (it sends information <i>into</i> the micro:bit), an <b>output</b> (the micro:bit uses it to do something), or <b>both</b>? No looking things up! You get one try at each.</p>
+    <div class="sort" id="sort1"></div>
+    <div class="score" id="sort1score"></div>
+  </section>
+
+  <!-- MISSION 2 -->
+  <section class="card mission" id="m2">
+    <div class="mhead"><span class="mnum">Mission 2</span><h2>Fix my program</h2><span class="mins">About 10 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Each program below has a bug. <b>Build it in MakeCode exactly as shown</b>, test it in the simulator, then answer the questions. Then fix it.</p>
+    <div class="tip-box"><b>Quick reminder:</b> <b>on start</b> runs once, when the micro:bit switches on. <b>forever</b> runs again and again. <b>Event</b> blocks, like <b>on button A pressed</b>, wait for something to happen. Block colours tell you which drawer to look in.</div>
+    <h3>Bug 1: goal is "Press A to see a happy face"</h3>
+    <div class="code" id="bug1"></div>
+    <h3>Bug 2: goal is "A heart that keeps beating"</h3>
+    <div class="code" id="bug2"></div>
+    <h3>Bug 3: goal is "Shake to count up: 1, 2, 3..."</h3>
+    <p>Make a variable first: open <span class="chip Vars">Variables</span>, click <b>Make a Variable...</b> and call it <b>count</b>. <b>on shake</b> is in <span class="chip Input">Input</span>. The simulator grows a <b>SHAKE</b> button when you use it.</p>
+    <div class="code" id="bug3"></div>
+    <div class="warn-box"><b>If it doesn't work:</b>
+      <ul style="margin:6px 0 0">
+        <li>Blocks look faded? They must sit <b>inside</b> an event block, or they won't run.</li>
+        <li>Simulator looks stuck? Click the <b>restart</b> button (the circular arrow) underneath it.</li>
+        <li>Can't find <b>show icon</b>? It's in <span class="chip Basic">Basic</span>. Click the picture to choose a different one.</li>
+      </ul>
+    </div>
+    <h3>Questions</h3>
+    <div id="quiz2"></div>
+    <div class="score" id="quiz2score"></div>
+  </section>
+
+  <!-- MISSION 3 -->
+  <section class="card mission" id="m3">
+    <div class="mhead"><span class="mnum">Mission 3</span><h2>Bronze and Silver challenges</h2><span class="mins">About 13 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Each challenge is a job a robot's brain will do. Start a <b>New Project</b> for each one so your programs don't get mixed up.</p>
+
+    <h3>🥉 Bronze: Indicator lights</h3>
+    <p>A robot flashes its lights to show which way it's turning. Your program should:</p>
+    <ul>
+      <li>Press <b>A</b>: show an arrow pointing <b>left</b>.</li>
+      <li>Press <b>B</b>: show an arrow pointing <b>right</b>.</li>
+      <li>Press <b>A and B together</b>: show a <b>cross</b> to mean stop.</li>
+    </ul>
+    <div class="code" id="code3a"></div>
+    <div class="tip-box"><b>Where are the blocks?</b> <b>show arrow</b> is in <span class="chip Basic">Basic</span>: click <b>...more</b> under Basic to see it. <b>West</b> points left and <b>East</b> points right. The cross is <b>show icon</b> with the <b>No</b> picture. For A and B together, drag out another <b>on button A pressed</b> and change <b>A</b> to <b>A+B</b>.</div>
+    <div class="proof" id="proofB"></div>
+
+    <h3>🥈 Silver: Steering wheel</h3>
+    <p>A robot decides which way to go using <b>selection</b>: <b>if</b> this, do that, <b>else</b> do something different. Your program should:</p>
+    <ul>
+      <li>Tilt <b>left</b>: show a left arrow.</li>
+      <li>Tilt <b>right</b>: show a right arrow.</li>
+      <li>Held <b>level</b>: show a small square.</li>
+    </ul>
+    <div class="code" id="code3b"></div>
+    <div class="tip-box"><b>Where are the blocks?</b> <b>if</b> is in <span class="chip Logic">Logic</span>. Click the <b>+</b> at the bottom of the if block to add <b>else if</b> and <b>else</b>. The <b>&lt;</b> and <b>&gt;</b> comparisons are in <span class="chip Logic">Logic</span> too. <b>acceleration (mg) x</b> is in <span class="chip Input">Input</span> under <b>...more</b>. <b>Tilt the simulator</b> by moving your mouse over the virtual micro:bit.</div>
+    <div class="warn-box"><b>If it doesn't work:</b>
+      <ul style="margin:6px 0 0">
+        <li>Arrow never changes? Your if block must be inside <b>forever</b>, not on start.</li>
+        <li>Check the minus sign: left is <b>less than -300</b>, right is <b>more than 300</b>.</li>
+        <li>Check the drop-down on acceleration says <b>x</b>, not y or z.</li>
+      </ul>
+    </div>
+    <div class="proof" id="proofS"></div>
+  </section>
+
+  <!-- MISSION 4 -->
+  <section class="card mission" id="m4">
+    <div class="mhead"><span class="mnum">Mission 4</span><h2>🥇 Gold: Race start countdown</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Robot races start with a countdown. This one uses a <b>variable</b> and a <b>loop</b>. Your program should:</p>
+    <ul>
+      <li>Press <b>A</b> to start.</li>
+      <li>Count down <b>3, 2, 1</b> on the screen.</li>
+      <li>Play a sound.</li>
+      <li>Show an arrow pointing <b>up</b> to mean GO.</li>
+    </ul>
+    <div class="code" id="code4"></div>
+    <div class="tip-box"><b>Where are the blocks?</b> Make a variable called <b>count</b> in <span class="chip Vars">Variables</span> (you may already have one from Bug 3). <b>repeat</b> is in <span class="chip Loops">Loops</span>. <b>play sound ... until done</b> is in <span class="chip Music">Music</span>: pick any sound you like. Up is <b>North</b>.</div>
+    <div class="warn-box"><b>If it doesn't work:</b>
+      <ul style="margin:6px 0 0">
+        <li>Shows 3, 3, 3? Check you used <b>change count by -1</b> (with a minus) inside the repeat.</li>
+        <li>Counts 3, 2, 1, 0? Check the repeat says <b>3 times</b>.</li>
+        <li>No sound? Check the volume on your computer, or use headphones if you're allowed. The program still works without it.</li>
+      </ul>
+    </div>
+    <div class="proof" id="proofG"></div>
+  </section>
+
+  <!-- MISSION 5 -->
+  <section class="card mission" id="m5">
+    <div class="mhead"><span class="mnum">Mission 5</span><h2>Meet the BitBot</h2><span class="mins">About 4 minutes</span><span class="tick">✔ Done</span></div>
+    <p>The BitBot is a robot body. You push a micro:bit into the slot on top. Here are the robot's parts. Is each one an <b>input</b> or an <b>output</b>? One try each.</p>
+    <div class="sort" id="sort5"></div>
+    <div id="quiz5"></div>
+    <div class="score" id="m5score"></div>
+    <div class="tip-box" id="m5reveal" style="display:none"><b>A computer system on wheels.</b> The sensors are <b>inputs</b>. The motors, lights and buzzer are <b>outputs</b>. The micro:bit is the <b>process</b>: it reads the sensors, runs your program to decide what to do, and controls the outputs. Your program is the software.</div>
+  </section>
+
+  <!-- MISSION 6 -->
+  <section class="card mission" id="m6">
+    <div class="mhead"><span class="mnum">Mission 6</span><h2>Final quiz and robot rules</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Eight questions on everything from today. Score 6 or more for the Quiz Champion trophy. One try at each.</p>
+    <div id="quiz6"></div>
+    <div class="score" id="quiz6score"></div>
+    <h3>Write two robot rules</h3>
+    <p>Robots follow rules like this: <i>If the distance sensor sees something closer than 10 cm, then stop and turn right.</i> Write two rules of your own for a BitBot. Use a <b>different input</b> in each rule.</p>
+    <div class="rule"><b>Rule 1: If</b><input id="r1a" placeholder="the line sensors stop seeing the line"><b>then</b><input id="r1b" placeholder="turn until they find it again"></div>
+    <div class="rule"><b>Rule 2: If</b><input id="r2a"><b>then</b><input id="r2b"></div>
+    <button class="btn" id="rulesDone">Save my rules</button>
+    <div class="fb" id="rulesFb"></div>
+  </section>
+
+  <!-- EXTENSION -->
+  <section class="card mission" id="ext" style="border-left-color:var(--gold)">
+    <div class="mhead"><span class="mnum" style="background:var(--gold);color:var(--navy)">Extension</span><h2>Finished early?</h2><span class="mins">If you have time</span></div>
+    <p>Do these in order. Make sure you've finished Missions 1 to 6 first.</p>
+
+    <h3>📡 Platinum: Remote control</h3>
+    <p>Two micro:bits talk by <b>radio</b>. Press <b>A</b> on one and the other shows a left arrow. Press <b>B</b> and it shows a right arrow. Swap the arrows for motor blocks and this would drive a robot!</p>
+    <div class="code" id="codeP"></div>
+    <div class="tip-box"><b>Where are the blocks?</b> Everything is in <span class="chip Radio">Radio</span>, apart from <b>if</b> (<span class="chip Logic">Logic</span>) and <b>show arrow</b> (<span class="chip Basic">Basic</span> ...more). The <b>=</b> comparison is in <span class="chip Logic">Logic</span>: drag <b>receivedNumber</b> into its left side from the radio block. The starter blocks only handle button A: <b>you add button B</b> and an <b>else if</b> for number 2. The simulator shows <b>a second micro:bit</b> as soon as you use radio.</div>
+    <div class="proof" id="proofP"></div>
+
+    <h3>🎤 PowerPoint: Design a robot for a job</h3>
+    <p>Make a PowerPoint of <b>4 to 6 slides</b> pitching a robot that could do a real job, such as a lawnmower robot, a warehouse robot or a robot that finds people in smoke. Save it with your name in the file name and upload it to the Teams assignment with your certificate. Your slides should:</p>
+    <ul class="extlist" data-opt="A">
+      <li><label><input type="checkbox"> say what job the robot does and who it helps</label></li>
+      <li><label><input type="checkbox"> include a table of its inputs, process and outputs</label></li>
+      <li><label><input type="checkbox"> give at least three If..., then... rules it follows</label></li>
+      <li><label><input type="checkbox"> include a flowchart for one rule, using a diamond for the decision</label></li>
+      <li><label><input type="checkbox"> explain one way it could go wrong and how you would test it</label></li>
+    </ul>
+    <div class="tip-box"><b>Make it good:</b> one idea per slide, big text, a picture or diagram on every slide. Draw flowcharts with <b>Insert &gt; Shapes</b>. Use your own words.</div>
+    <button class="btn gold" id="extDone">I've finished my PowerPoint</button>
+    <div class="fb" id="extFb"></div>
+  </section>
+
+  <section class="card" id="finish">
+    <h2>🎓 Hand it in</h2>
+    <p>Make sure your name and form are filled in at the top. Then save your certificate and upload it to the Teams assignment.</p>
+    <div class="finish-grid">
+      <button class="btn gold" id="dlCert">Download my certificate</button>
+      <button class="btn alt" id="copySum">Copy my results instead</button>
+    </div>
+    <div class="fb" id="finMsg"></div>
+    <p style="font-size:.9rem;color:var(--grey)">If the download doesn't work, click <b>Copy my results instead</b> and paste them into the assignment, or take a screenshot with <b>Windows key + Shift + S</b>.</p>
+    <canvas id="certPreview" width="1200" height="800" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px"></canvas>
+    <textarea id="summary" readonly aria-label="Your results as text"></textarea>
+    <div class="tip-box"><b>Next lesson: the robots come out.</b> Test on the floor, never on a desk (robots drive off edges), and pick it up by the body, not the wheels.</div>
+  </section>
+
+  <footer class="small">Your progress is saved in this browser on this computer. Nothing you type is sent anywhere.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+<script>
+(function(){
+"use strict";
+var KEY = "mr-y8-bitbot-mission-control-v1";
+var S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+S.t = S.t || {}; S.q2 = S.q2 || {}; S.q5 = S.q5 || {}; S.q6 = S.q6 || {}; S.s1 = S.s1 || {}; S.s5 = S.s5 || {}; S.pf = S.pf || {};
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Teams / embedded check ---------- */
+var embedded = false;
+try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+if (embedded || /Teams|Electron/i.test(navigator.userAgent)) $("teamsBanner").classList.add("show");
+$("copyLink").onclick = function(){
+  copyText(location.href, function(ok){ $("copyLinkMsg").textContent = ok ? "Copied. Paste it into Edge." : "Copy didn't work. Select the address and copy it."; });
+};
+$("openMC").onclick = function(){ window.open("https://makecode.microbit.org/", "_blank", "noopener"); };
+
+/* ---------- name and form ---------- */
+$("nm").value = S.name || ""; $("fm").value = S.form || "";
+$("nm").oninput = function(){ S.name = this.value.trim(); save(); drawCert(); };
+$("fm").oninput = function(){ S.form = this.value.trim(); save(); drawCert(); };
+
+/* ---------- trophies ---------- */
+var TROPHIES = [
+  ["spot", "🔍", "Parts Spotter", "Finish Mission 1"],
+  ["bug", "🐞", "Bug Squasher", "Finish Fix my program"],
+  ["bronze", "🥉", "Indicator Lights", "Prove your Bronze program works"],
+  ["silver", "🥈", "Steering Wheel", "Prove your Silver program works"],
+  ["gold", "🥇", "Race Starter", "Prove your Gold countdown works"],
+  ["robot", "🤖", "Robot Ready", "Finish Meet the BitBot"],
+  ["champ", "🏅", "Quiz Champion", "Score 6 or more in the final quiz"],
+  ["rules", "📜", "Rule Maker", "Write two robot rules"],
+  ["done", "🚀", "Mission Complete", "Finish Missions 1 to 6"],
+  ["plat", "📡", "Remote Control Legend", "Prove your Platinum remote control works (extension)"],
+  ["ext", "🎤", "Extension Expert", "Finish the extension PowerPoint"]
+];
+var shelf = $("shelf");
+TROPHIES.forEach(function(t){
+  var d = document.createElement("span");
+  d.className = "troph"; d.id = "tr-" + t[0]; d.tabIndex = 0;
+  d.innerHTML = t[1] + '<span class="tip"><b>' + t[2] + "</b><br>" + t[3] + "</span>";
+  shelf.appendChild(d);
+});
+var cnt = document.createElement("span"); cnt.className = "count"; cnt.id = "tcount"; shelf.appendChild(cnt);
+function trophyName(k){ for (var i = 0; i < TROPHIES.length; i++) if (TROPHIES[i][0] === k) return TROPHIES[i]; }
+function drawShelf(){
+  var n = 0;
+  TROPHIES.forEach(function(t){ var got = !!S.t[t[0]]; if (got) n++; $("tr-" + t[0]).classList.toggle("got", got); });
+  $("tcount").textContent = n + " / " + TROPHIES.length;
+}
+function award(k){
+  if (S.t[k]) return;
+  S.t[k] = Date.now(); save(); drawShelf();
+  var t = trophyName(k);
+  toast('<span class="big">' + t[1] + "</span>Trophy won: " + t[2]);
+  confetti();
+  checkComplete();
+}
+var toastTimer;
+function toast(html){
+  var el = $("toast"); el.innerHTML = html; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+
+/* ---------- confetti ---------- */
+var fx = $("fx"), ctx = fx.getContext("2d"), parts = [], running = false;
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; }
+addEventListener("resize", sizeFx); sizeFx();
+function confetti(){
+  var cols = ["#167D8D", "#4FB3C2", "#F2B84B", "#16A34A", "#E66F51", "#17324D"];
+  for (var i = 0; i < 120; i++) parts.push({x: innerWidth / 2, y: innerHeight * 0.35, vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 2, s: 5 + Math.random() * 6, c: cols[i % cols.length], life: 90 + Math.random() * 40});
+  if (!running) { running = true; requestAnimationFrame(step); }
+}
+function step(){
+  ctx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(function(p){ return p.life > 0; });
+  parts.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+  if (parts.length) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+}
+
+/* ---------- multiple-choice quizzes (first option is right; shuffled when shown) ---------- */
+var QUIZ2 = [
+  ["Bug 1: press A on the simulator. What happens?", ["Nothing: the program is listening for button B", "A happy face appears", "The micro:bit restarts", "A sad face appears"], "The event says on button B pressed. Change B to A and it works."],
+  ["Bug 2: why does the heart only beat once?", ["on start only runs once, so the blocks need to go in forever", "The heart pictures are the wrong way round", "The simulator is too slow", "show icon only works with buttons"], "Move both show icon blocks into forever and the heart keeps beating."],
+  ["Bug 3: click SHAKE three times. What does it show each time?", ["1 every time", "1, then 2, then 3", "0 every time", "Nothing at all"], "Every shake sets count back to 0, then adds 1, so it always shows 1."],
+  ["Bug 3: how do you fix it?", ["Move set count to 0 into on start", "Change count by 2 instead of 1", "Delete the show number block", "Change on shake to on button A pressed"], "Setting count once, in on start, lets it keep its value between shakes."]
+];
+var QUIZ5 = [
+  ["So what job does the micro:bit do in the robot?", ["It's the process: it reads the sensors, runs the program and controls the outputs", "It's just a screen for showing pictures", "It's an input, like a button", "It's the battery that powers the motors"], "Without the micro:bit, nothing in the robot decides what to do."]
+];
+var QUIZ6 = [
+  ["Which block runs only once, when the micro:bit switches on?", ["on start", "forever", "on button A pressed", "repeat 3 times"], "on start runs once. forever repeats. Events wait for something to happen."],
+  ["Which block keeps running its blocks again and again?", ["forever", "on start", "on shake", "show number"], "forever repeats for as long as the micro:bit is on."],
+  ["What does an event block like on shake do?", ["Waits for something to happen, then runs its blocks", "Runs once when the micro:bit switches on", "Repeats its blocks for ever", "Stores a number"], "Event blocks sit and wait, then run each time the event happens."],
+  ["Using if and else to choose what to do is called...", ["selection", "sequence", "a variable", "an output"], "Selection is how a robot decides which way to go."],
+  ["In your steering wheel, which reading means the micro:bit is held level?", ["acceleration x close to 0", "acceleration x of -500", "acceleration x of 500", "acceleration x of 1000"], "Level is close to 0. Tilting gives a big negative (left) or positive (right) number."],
+  ["In the BitBot, the micro:bit is the...", ["process", "input", "output", "battery"], "Sensors are inputs, motors, lights and buzzer are outputs, and the micro:bit is the process in the middle."],
+  ["The ultrasonic sensor on the BitBot is...", ["an input that measures distance", "an output that makes a sound", "an output that turns the wheels", "a type of variable"], "It sends out sound too high to hear and times the echo to work out how far away something is."],
+  ["What is a variable?", ["A named place in memory that stores a value that can change", "A block that repeats", "A type of sensor", "A picture on the LEDs"], "Like count in your countdown: it has a name and its value changes."]
+];
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function buildQuiz(box, qs, store, onDone){
+  box.innerHTML = "";
+  qs.forEach(function(q, i){
+    var d = document.createElement("div"); d.className = "q";
+    d.innerHTML = "<p>" + (qs.length > 1 ? (i + 1) + ". " : "") + q[0] + '</p><div class="opts"></div><div class="fb"></div>';
+    var opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+    var order = store["o" + i] || shuffle([0, 1, 2, 3]);
+    store["o" + i] = order;
+    order.forEach(function(k){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = q[1][k]; b.dataset.k = k;
+      b.onclick = function(){ answer(k); };
+      opts.appendChild(b);
+    });
+    function show(k){
+      var bs = opts.querySelectorAll(".opt");
+      for (var j = 0; j < bs.length; j++) {
+        var kk = +bs[j].dataset.k; bs[j].disabled = true;
+        if (kk === 0) bs[j].classList.add("right"); else if (kk === k) bs[j].classList.add("wrong");
+      }
+      fb.className = "fb " + (k === 0 ? "ok" : "no");
+      fb.textContent = (k === 0 ? "✔ Correct. " : "✘ Not quite. ") + q[2];
+    }
+    function answer(k){ if (store["a" + i] !== undefined) return; store["a" + i] = k; save(); show(k); onDone(true); }
+    if (store["a" + i] !== undefined) show(store["a" + i]);
+    box.appendChild(d);
+  });
+  save();
+}
+function quizScore(qs, store){ var s = 0, n = 0; qs.forEach(function(q, i){ if (store["a" + i] !== undefined) { n++; if (store["a" + i] === 0) s++; } }); return {s: s, n: n}; }
+
+/* ---------- sorting (input / output / both) ---------- */
+// [part, right answer, explanation, other answer also accepted]
+var SORT1 = [
+  ["Buttons A and B", "Input", "You press them to send information in."],
+  ["The 5 × 5 LED grid", "Output", "It shows pictures and numbers. Bonus: it can also sense light, so Both is fine too.", "Both"],
+  ["Accelerometer (feels movement and tilt)", "Input", "It senses movement, so information goes in."],
+  ["Speaker", "Output", "The micro:bit uses it to make sounds."],
+  ["Microphone", "Input", "It picks up sound and sends it in."],
+  ["Light sensor", "Input", "It measures light. Fun fact: it's really the LED grid working backwards."],
+  ["Temperature sensor", "Input", "It measures how warm it is."],
+  ["Radio", "Both", "It sends messages out and receives them in."]
+];
+var SORT5 = [
+  ["Two motors that turn the wheels", "Output", "The micro:bit controls them to make the robot move."],
+  ["Coloured lights along the sides", "Output", "The micro:bit turns them on and changes their colour."],
+  ["A buzzer", "Output", "It makes a sound when the program says so."],
+  ["Two line sensors underneath", "Input", "They tell the micro:bit whether they can see a dark line on the floor."],
+  ["Two light sensors at the front", "Input", "They measure how bright it is ahead."],
+  ["An ultrasonic distance sensor", "Input", "It measures how far away things are."]
+];
+function buildSort(box, items, choices, store, onDone){
+  box.innerHTML = "";
+  items.forEach(function(it, i){
+    var row = document.createElement("div"); row.className = "srow";
+    row.innerHTML = '<span class="nm">' + it[0] + '</span>';
+    var btns = [];
+    choices.forEach(function(c){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = c;
+      b.onclick = function(){ if (store["a" + i] !== undefined) return; store["a" + i] = c; save(); show(); onDone(true); };
+      row.appendChild(b); btns.push(b);
+    });
+    var fb = document.createElement("div"); fb.className = "fb"; row.appendChild(fb);
+    function show(){
+      var a = store["a" + i]; if (a === undefined) return;
+      var ok = a === it[1] || a === it[3];
+      btns.forEach(function(b){
+        b.disabled = true;
+        if (b.textContent === it[1]) b.classList.add("right");
+        else if (b.textContent === a) b.classList.add(ok ? "right" : "wrong");
+      });
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.textContent = (ok ? "✔ " : "✘ It's " + it[1].toLowerCase() + ". ") + it[2];
+    }
+    show();
+    box.appendChild(row);
+  });
+}
+function sortScore(items, store){ var s = 0, n = 0; items.forEach(function(it, i){ var a = store["a" + i]; if (a !== undefined) { n++; if (a === it[1] || a === it[3]) s++; } }); return {s: s, n: n}; }
+
+/* ---------- "prove it works" checks: retry allowed ---------- */
+// [question, options, index of right option]
+function buildProof(id, title, qs, onPass){
+  var box = $(id);
+  var h = "<h3>" + title + "</h3><p>Answer these from what your program does in the simulator. You can try again if you get one wrong.</p>";
+  qs.forEach(function(q, i){
+    h += '<label for="' + id + i + '">' + (i + 1) + ". " + q[0] + '</label><select id="' + id + i + '"><option value="">Choose...</option>';
+    q[1].forEach(function(o, k){ h += '<option value="' + k + '">' + o + "</option>"; });
+    h += "</select>";
+  });
+  h += '<div style="margin-top:12px"><button class="btn" id="' + id + 'Go">Check</button></div><div class="fb" id="' + id + 'Fb"></div>';
+  box.innerHTML = h;
+  function lock(){
+    qs.forEach(function(q, i){ var s = $(id + i); s.value = q[2]; s.disabled = true; });
+    $(id + "Go").disabled = true;
+    $(id + "Fb").className = "fb ok"; $(id + "Fb").textContent = "✔ Proved! Your program works.";
+  }
+  $(id + "Go").onclick = function(){
+    var right = 0, blank = 0;
+    qs.forEach(function(q, i){ var v = $(id + i).value; if (v === "") blank++; else if (+v === q[2]) right++; });
+    var fb = $(id + "Fb");
+    if (blank) { fb.className = "fb no"; fb.textContent = "✘ Answer every question first."; return; }
+    if (right === qs.length) { S.pf[id] = true; save(); lock(); onPass(); }
+    else { fb.className = "fb no"; fb.textContent = "✘ " + right + " of " + qs.length + " right. Test your program again in the simulator and check the If it doesn't work list."; }
+  };
+  if (S.pf[id]) lock();
+}
+
+/* ---------- MakeCode block drawings ---------- */
+function slot(t, v){ return '<span class="slot' + (v ? " v" : "") + '">' + t + "</span>"; }
+function cmp(t){ return '<span class="slot cmp">' + t + "</span>"; }
+function B(cat, html){ return '<div class="blk ' + cat + '">' + html + "</div>"; }
+function E(cat, html, inner){ return '<div class="stack"><div class="blk ev ' + cat + '">' + html + '<div class="in">' + inner.join("") + '</div><div class="end"></div></div></div>'; }
+function C(cat, head, inner){ return '<div class="blk ev ' + cat + '" style="border-radius:6px">' + head + '<div class="in">' + inner.join("") + '</div><div class="end"></div></div>'; }
+function IFS(parts){
+  // parts: [[label, inner], ...] e.g. [["if X then", [...]], ["else", [...]]]
+  var h = '<div class="blk ev Logic" style="border-radius:6px">';
+  parts.forEach(function(p){ h += p[0] + '<div class="in">' + p[1].join("") + "</div>"; });
+  return h + '<div class="end"></div></div>';
+}
+var V = function(n){ return slot(n, true); };
+var DOTS = B("Basic", "...");
+var acc = '<span class="slot cmp" style="background:var(--input)">acceleration (mg) ' + slot("x") + "</span>";
+function withAnswer(id, starter, full){
+  var el = $(id);
+  el.innerHTML = '<div><b>Blocks to get you started:</b></div>' + starter +
+    '<div style="margin-top:10px"><button class="btn alt" id="' + id + 'Show">Really stuck? Show me the whole program</button></div><div id="' + id + 'Full" style="display:none;margin-top:10px"><div><b>One program that works</b> (yours can be different if it does the same job):</div>' + full + "</div>";
+  $(id + "Show").onclick = function(){
+    var f = $(id + "Full"), open = f.style.display === "none";
+    f.style.display = open ? "block" : "none";
+    this.textContent = open ? "Hide the whole program" : "Really stuck? Show me the whole program";
+  };
+}
+
+$("bug1").innerHTML = E("Input", "on button " + slot("B") + " pressed", [B("Basic", "show icon " + slot("☺ happy"))]);
+$("bug2").innerHTML = E("Basic", "on start", [B("Basic", "show icon " + slot("♥ heart")), B("Basic", "show icon " + slot("♡ small heart"))]);
+$("bug3").innerHTML = E("Input", "on " + slot("shake"), [B("Vars", "set " + V("count") + " to " + slot("0")), B("Vars", "change " + V("count") + " by " + slot("1")), B("Basic", "show number " + V("count"))]);
+
+withAnswer("code3a",
+  E("Input", "on button " + slot("A") + " pressed", [B("Basic", "show arrow " + slot("West"))]),
+  E("Input", "on button " + slot("A") + " pressed", [B("Basic", "show arrow " + slot("West"))]) +
+  E("Input", "on button " + slot("B") + " pressed", [B("Basic", "show arrow " + slot("East"))]) +
+  E("Input", "on button " + slot("A+B") + " pressed", [B("Basic", "show icon " + slot("✖ No"))]));
+
+withAnswer("code3b",
+  E("Basic", "forever", [IFS([["if " + cmp(acc + " &lt; " + slot("-300")) + " then", [B("Basic", "show arrow " + slot("West"))]], ["else if " + cmp(acc + " &gt; " + slot("300")) + " then", [DOTS]], ["else", [DOTS]]])]),
+  E("Basic", "forever", [IFS([["if " + cmp(acc + " &lt; " + slot("-300")) + " then", [B("Basic", "show arrow " + slot("West"))]], ["else if " + cmp(acc + " &gt; " + slot("300")) + " then", [B("Basic", "show arrow " + slot("East"))]], ["else", [B("Basic", "show icon " + slot("▫ small square"))]]])]));
+
+withAnswer("code4",
+  E("Input", "on button " + slot("A") + " pressed", [B("Vars", "set " + V("count") + " to " + slot("3")), C("Loops", "repeat " + slot("3") + " times", [B("Basic", "show number " + V("count")), B("Vars", "change " + V("count") + " by " + slot("-1"))]), B("Music", "play sound " + slot("...") + " until done"), B("Basic", "show arrow " + slot("..."))]),
+  E("Input", "on button " + slot("A") + " pressed", [B("Vars", "set " + V("count") + " to " + slot("3")), C("Loops", "repeat " + slot("3") + " times", [B("Basic", "show number " + V("count")), B("Vars", "change " + V("count") + " by " + slot("-1"))]), B("Music", "play sound " + slot("giggle") + " until done"), B("Basic", "show arrow " + slot("North"))]));
+
+var rx = function(n){ return cmp(V("receivedNumber") + " = " + slot(n)); };
+withAnswer("codeP",
+  E("Basic", "on start", [B("Radio", "radio set group " + slot("1"))]) +
+  E("Input", "on button " + slot("A") + " pressed", [B("Radio", "radio send number " + slot("1"))]) +
+  E("Radio", "on radio received " + V("receivedNumber"), [IFS([["if " + rx("1") + " then", [B("Basic", "show arrow " + slot("West"))]]])]),
+  E("Basic", "on start", [B("Radio", "radio set group " + slot("1"))]) +
+  E("Input", "on button " + slot("A") + " pressed", [B("Radio", "radio send number " + slot("1"))]) +
+  E("Input", "on button " + slot("B") + " pressed", [B("Radio", "radio send number " + slot("2"))]) +
+  E("Radio", "on radio received " + V("receivedNumber"), [IFS([["if " + rx("1") + " then", [B("Basic", "show arrow " + slot("West"))]], ["else if " + rx("2") + " then", [B("Basic", "show arrow " + slot("East"))]]])]));
+
+/* ---------- mission logic ---------- */
+function done(id){ S["done_" + id] = true; save(); $(id).classList.add("done"); checkComplete(); }
+
+buildSort($("sort1"), SORT1, ["Input", "Output", "Both"], S.s1, function(){
+  var r = sortScore(SORT1, S.s1);
+  $("sort1score").textContent = r.n ? "Score: " + r.s + " / " + SORT1.length + (r.n < SORT1.length ? " so far" : "") : "";
+  if (r.n === SORT1.length) { done("m1"); award("spot"); }
+});
+
+function q2Done(){
+  var r = quizScore(QUIZ2, S.q2);
+  $("quiz2score").textContent = r.n ? "Score: " + r.s + " / " + QUIZ2.length + (r.n < QUIZ2.length ? " so far" : "") + (r.n === QUIZ2.length ? ". Now fix all three bugs in MakeCode and test them." : "") : "";
+  if (r.n === QUIZ2.length) { done("m2"); award("bug"); }
+}
+buildQuiz($("quiz2"), QUIZ2, S.q2, q2Done);
+
+function m3check(){ if (S.pf.proofB && S.pf.proofS) done("m3"); }
+buildProof("proofB", "Prove it: Bronze", [
+  ["When you add on button A+B pressed, what appears under the simulator?", ["A SHAKE button", "An A+B button", "A second micro:bit", "Nothing new"], 1],
+  ["Click A+B on the simulator. What does it show?", ["A left arrow", "A right arrow", "A cross", "A tick"], 2],
+  ["Which way does show arrow West point?", ["Up", "Down", "Left", "Right"], 2]
+], function(){ award("bronze"); m3check(); });
+buildProof("proofS", "Prove it: Silver", [
+  ["Move your mouse to the far right edge of the simulator micro:bit. What does it show?", ["A left arrow", "A right arrow", "A small square", "Nothing"], 1],
+  ["Now move your mouse to the middle of the simulator micro:bit. What does it show?", ["A left arrow", "A right arrow", "A small square", "A cross"], 2],
+  ["Which reading of acceleration (mg) x would make your program show a LEFT arrow?", ["-500", "0", "200", "500"], 0]
+], function(){ award("silver"); m3check(); });
+
+buildProof("proofG", "Prove it: Gold", [
+  ["Press A on the simulator. Which numbers appear, in order?", ["1, 2, 3", "3, 2, 1", "3, 2, 1, 0", "3, 3, 3"], 1],
+  ["When the repeat loop has finished, what value is stored in count?", ["3", "1", "0", "-1"], 2],
+  ["Why does the program use change count by -1?", ["To make the sound play", "To take 1 off count each time round the loop", "To reset count to 0", "To show a minus sign"], 1]
+], function(){ done("m4"); award("gold"); });
+
+function m5Done(){
+  var a = sortScore(SORT5, S.s5), b = quizScore(QUIZ5, S.q5);
+  $("m5score").textContent = (a.n || b.n) ? "Score: " + (a.s + b.s) + " / " + (SORT5.length + QUIZ5.length) + (a.n + b.n < SORT5.length + QUIZ5.length ? " so far" : "") : "";
+  if (a.n === SORT5.length && b.n === QUIZ5.length) { $("m5reveal").style.display = "block"; done("m5"); award("robot"); }
+}
+buildSort($("sort5"), SORT5, ["Input", "Output"], S.s5, m5Done);
+buildQuiz($("quiz5"), QUIZ5, S.q5, m5Done);
+
+function m6check(){ var r = quizScore(QUIZ6, S.q6); if (r.n === QUIZ6.length && S.rules) done("m6"); }
+function q6Done(fresh){
+  var r = quizScore(QUIZ6, S.q6);
+  $("quiz6score").textContent = r.n ? "Score: " + r.s + " / " + QUIZ6.length + (r.n < QUIZ6.length ? " so far" : "") : "";
+  if (r.n === QUIZ6.length) { if (r.s >= 6) award("champ"); else if (fresh) toast("You scored " + r.s + " / 8. Read the explanations: they'll help next lesson."); m6check(); }
+}
+buildQuiz($("quiz6"), QUIZ6, S.q6, function(){ q6Done(true); });
+
+S.rl = S.rl || {};
+["r1a", "r1b", "r2a", "r2b"].forEach(function(k){ $(k).value = S.rl[k] || ""; $(k).oninput = function(){ S.rl[k] = this.value.trim(); save(); }; });
+$("rulesDone").onclick = function(){
+  var fb = $("rulesFb"), ok = ["r1a", "r1b", "r2a", "r2b"].every(function(k){ return (S.rl[k] || "").length >= 4; });
+  if (!ok) { fb.className = "fb no"; fb.textContent = "✘ Fill in both parts of both rules first."; return; }
+  if (S.rl.r1a.toLowerCase() === S.rl.r2a.toLowerCase()) { fb.className = "fb no"; fb.textContent = "✘ Your two rules start the same. Use a different input for rule 2."; return; }
+  S.rules = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Saved. Your rules will be on your certificate results.";
+  award("rules"); m6check(); drawCert();
+};
+if (S.rules) { $("rulesFb").className = "fb ok"; $("rulesFb").textContent = "✔ Saved. You can still change them and save again."; }
+
+buildProof("proofP", "Prove it: Platinum", [
+  ["How many micro:bits does the simulator show once you use radio?", ["1", "2", "3", "4"], 1],
+  ["After adding your button B code, press B on the first micro:bit. What does the second one show?", ["A left arrow", "A right arrow", "A cross", "Nothing"], 1],
+  ["Why do real micro:bits need a radio group number?", ["So pairs near each other don't control each other's micro:bits", "To make the radio louder", "To connect to the internet", "To save the battery"], 0]
+], function(){ award("plat"); });
+
+function checkComplete(){
+  if (S.done_m1 && S.done_m2 && S.done_m3 && S.done_m4 && S.done_m5 && S.done_m6 && !S.t.done) award("done");
+  drawCert();
+}
+
+/* ---------- extension PowerPoint ---------- */
+S.ext_ticks = S.ext_ticks || {};
+var extBoxes = document.querySelectorAll(".extlist input");
+for (var ei = 0; ei < extBoxes.length; ei++) (function(cb, i){
+  cb.checked = !!S.ext_ticks[i];
+  cb.onchange = function(){ S.ext_ticks[i] = cb.checked; save(); };
+})(extBoxes[ei], ei);
+$("extDone").onclick = function(){
+  var fb = $("extFb"), b = document.querySelectorAll(".extlist input"), all = true;
+  for (var j = 0; j < b.length; j++) if (!b[j].checked) all = false;
+  if (!all) { fb.className = "fb no"; fb.textContent = "✘ Tick every box first. If something isn't done yet, go back and add it to your slides."; return; }
+  S.ext = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Great work. Upload your PowerPoint to the Teams assignment along with your certificate.";
+  award("ext"); drawCert();
+};
+
+/* ---------- certificate and summary ---------- */
+function results(){
+  var r6 = quizScore(QUIZ6, S.q6);
+  var got = TROPHIES.filter(function(t){ return S.t[t[0]]; });
+  var ms = ["m1", "m2", "m3", "m4", "m5", "m6"].filter(function(m){ return S["done_" + m]; }).length;
+  return {r6: r6, got: got, ms: ms};
+}
+function drawCert(){
+  var c = $("certPreview"), g = c.getContext("2d"), R = results();
+  g.fillStyle = "#17324D"; g.fillRect(0, 0, 1200, 800);
+  g.fillStyle = "#fff"; roundRect(g, 30, 30, 1140, 740, 28); g.fill();
+  g.strokeStyle = "#F2B84B"; g.lineWidth = 8; roundRect(g, 50, 50, 1100, 700, 22); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#0F4B5C";
+  g.font = "700 30px Lexend, Arial, sans-serif"; g.fillText("BitBot Mission Control", 600, 130);
+  g.fillStyle = "#17324D"; g.font = "700 58px Lexend, Arial, sans-serif"; g.fillText("Certificate of Achievement", 600, 205);
+  g.fillStyle = "#167D8D"; g.font = "700 46px Lexend, Arial, sans-serif"; g.fillText((S.name || "Your name here") + (S.form ? "  (" + S.form + ")" : ""), 600, 290);
+  g.fillStyle = "#17212B"; g.font = "400 26px Lexend, Arial, sans-serif";
+  g.fillText("Missions completed: " + R.ms + " of 6", 600, 360);
+  g.fillText("Final quiz: " + R.r6.s + " / 8     Trophies: " + R.got.length + " of " + TROPHIES.length, 600, 405);
+  g.font = "44px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+  TROPHIES.forEach(function(t, i){ var x = 600 + (i - (TROPHIES.length - 1) / 2) * 88; g.globalAlpha = S.t[t[0]] ? 1 : 0.15; g.fillText(t[1], x, 480); });
+  g.globalAlpha = 1;
+  g.font = "400 18px Lexend, Arial, sans-serif"; g.fillStyle = "#536372";
+  var names = R.got.map(function(t){ return t[2]; }).join(", ");
+  wrapText(g, names || "No trophies yet", 600, 525, 1000, 24);
+  // the pupil's two robot rules, so the teacher sees their thinking in Teams
+  var rl = S.rl || {};
+  g.fillStyle = "#0F4B5C"; g.font = "700 22px Lexend, Arial, sans-serif";
+  g.fillText("My robot rules", 600, 600);
+  g.fillStyle = "#17212B"; g.font = "400 20px Lexend, Arial, sans-serif";
+  if (S.rules) {
+    g.fillText(fit(g, "If " + rl.r1a + ", then " + rl.r1b + ".", 1000), 600, 634);
+    g.fillText(fit(g, "If " + rl.r2a + ", then " + rl.r2b + ".", 1000), 600, 664);
+  } else {
+    g.fillStyle = "#536372"; g.fillText("Not written yet (Mission 6)", 600, 640);
+  }
+  g.fillStyle = "#536372"; g.font = "400 18px Lexend, Arial, sans-serif";
+  g.fillText(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) + "  ·  Year 8 Computer Science", 600, 718);
+  $("summary").value = summaryText();
+}
+function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fit(g, t, max){ if (g.measureText(t).width <= max) return t; while (t.length > 1 && g.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; }
+function wrapText(g, t, x, y, max, lh){ var words = t.split(" "), line = ""; words.forEach(function(w){ var test = line ? line + " " + w : w; if (g.measureText(test).width > max && line) { g.fillText(line, x, y); line = w; y += lh; } else line = test; }); g.fillText(line, x, y); }
+function summaryText(){
+  var R = results(), rl = S.rl || {};
+  return "BitBot Mission Control: Year 8\n" +
+    "Name: " + (S.name || "(not filled in)") + "   Form: " + (S.form || "(not filled in)") + "\n" +
+    "Date: " + new Date().toLocaleDateString("en-GB") + "\n" +
+    "Missions completed: " + R.ms + " of 6\n" +
+    "Final quiz: " + R.r6.s + " / 8\n" +
+    "Trophies (" + R.got.length + " of " + TROPHIES.length + "): " + (R.got.map(function(t){ return t[2]; }).join(", ") || "none yet") + "\n" +
+    (S.rules ? "My robot rules:\n  If " + rl.r1a + ", then " + rl.r1b + ".\n  If " + rl.r2a + ", then " + rl.r2b + ".\n" : "") +
+    (S.ext ? "Extension: Design a robot PowerPoint (uploaded with this)\n" : "");
+}
+function copyText(t, cb){
+  function fallback(){ var ta = $("summary"); var old = ta.value; ta.value = t; ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.value = old; cb(ok); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ cb(true); }, fallback); else fallback();
+}
+function needName(){
+  if (!S.name) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ Fill in your name at the top of the page first."; $("nm").focus(); return true; }
+  return false;
+}
+$("dlCert").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  var c = $("certPreview"), file = "bitbot-certificate-" + (S.name || "pupil").replace(/[^a-z0-9]+/gi, "-") + ".png";
+  try {
+    c.toBlob(function(blob){
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      $("finMsg").className = "fb ok"; $("finMsg").textContent = "✔ Saved as " + file + " (look in your Downloads folder). Upload it (and your extension PowerPoint, if you made one) to the Teams assignment and click Hand in.";
+    });
+  } catch (e) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ The download was blocked. Use Copy my results instead."; }
+};
+$("copySum").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  copyText(summaryText(), function(ok){
+    $("finMsg").className = "fb " + (ok ? "ok" : "no");
+    $("finMsg").textContent = ok ? "✔ Copied. Paste it into the Teams assignment and click Hand in." : "✘ Copy didn't work. Select the text in the box below and press Ctrl + C.";
+  });
+};
+
+/* ---------- restore ---------- */
+["m1", "m2", "m3", "m4", "m5", "m6"].forEach(function(m){ if (S["done_" + m]) $(m).classList.add("done"); });
+if (S.done_m5) $("m5reveal").style.display = "block";
+if (S.ext) $("ext").classList.add("done");
+q2Done(); m5Done(); q6Done(); drawShelf(); drawCert();
+(function(){ var r = sortScore(SORT1, S.s1); if (r.n) $("sort1score").textContent = "Score: " + r.s + " / " + SORT1.length + (r.n < SORT1.length ? " so far" : ""); })();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert);
+
+/* ---------- one page at a time ---------- */
+var PAGES = [["start", "Start"], ["m1", "Mission 1"], ["m2", "Mission 2"], ["m3", "Mission 3"], ["m4", "Mission 4"], ["m5", "Mission 5"], ["m6", "Mission 6"], ["ext", "Extension"], ["finish", "Hand it in"]];
+var stepper = document.createElement("nav"); stepper.className = "stepper"; stepper.setAttribute("aria-label", "Pages");
+document.querySelector(".shelf").appendChild(stepper);
+PAGES.forEach(function(pg, i){
+  var el = $(pg[0]); el.classList.add("page");
+  var b = document.createElement("button"); b.className = "step"; b.id = "step-" + pg[0]; b.textContent = pg[1];
+  b.onclick = function(){ go(i); };
+  stepper.appendChild(b);
+  var nav = document.createElement("div"); nav.className = "pnav";
+  if (i > 0) { var bk = document.createElement("button"); bk.className = "btn alt"; bk.textContent = "← Back"; bk.onclick = function(){ go(i - 1); }; nav.appendChild(bk); }
+  if (i < PAGES.length - 1) {
+    var nx = document.createElement("button"); nx.className = "btn next"; nx.id = "next-" + pg[0];
+    nx.textContent = "Next: " + (PAGES[i + 1][0] === "ext" ? "Extension (if you have time)" : PAGES[i + 1][1]) + " →";
+    nx.onclick = function(){ go(i + 1); }; nav.appendChild(nx);
+  }
+  if (pg[0] === "m6") {
+    var sk = document.createElement("button"); sk.className = "btn gold"; sk.textContent = "Skip to Hand it in"; sk.style.marginLeft = "8px";
+    sk.onclick = function(){ go(PAGES.length - 1); }; nav.appendChild(sk);
+  }
+  el.appendChild(nav);
+});
+function drawSteps(){
+  PAGES.forEach(function(pg, i){
+    var b = $("step-" + pg[0]);
+    b.classList.toggle("cur", i === S.page);
+    b.classList.toggle("done", $(pg[0]).classList.contains("done") && i !== S.page);
+  });
+}
+function go(i){
+  S.page = i; save();
+  PAGES.forEach(function(pg, j){ $(pg[0]).classList.toggle("on", j === i); });
+  if (PAGES[i][0] === "finish") drawCert();
+  drawSteps();
+  window.scrollTo(0, 0);
+}
+var _done = done;
+done = function(id){ _done(id); drawSteps(); };
+go(typeof S.page === "number" && S.page >= 0 && S.page < PAGES.length ? S.page : 0);
+
+})();
+</script>
+</body>
+</html>
