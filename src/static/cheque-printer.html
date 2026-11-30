@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cheque Printer: Year 12 Python Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bank:      #1d4636;
+  --bank-dk:   #12301f;
+  --bank-lt:   #2e6a50;
+  --paper:     #f6f3e8;
+  --paper-mid: #ebe5cf;
+  --paper-dk:  #d6cba3;
+  --mint:      #e6f0e1;
+  --mint-dk:   #b9d1b0;
+  --ink:       #1b1a14;
+  --ink-mid:   #3b392c;
+  --ink-light: #6a664f;
+  --claret:    #8a1f2b;
+  --gold:      #b8912f;
+  --ok:        #2f7a3e;
+  --ok-bg:     #e7f3e6;
+  --bad:       #a2262f;
+  --bad-bg:    #fbe9e7;
+  --hint-bg:   #fdf8dc;
+  --hint-bd:   #c9a92a;
+  --code-bg:   #15201a;
+  --code-fg:   #e3ecd9;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--ink);
+  background: var(--bank);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.07) 0%, transparent 50%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px);
+  min-height: 100vh;
+  padding: 18px 16px 40px;
+}
+.wrap { max-width: 1280px; margin: 0 auto; }
+
+.site-header { text-align: center; padding: 8px 0 4px; }
+.bank-name { font-family: 'Special Elite', cursive; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: .82rem; }
+h1.title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; color: var(--paper); font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 4px 0 2px; }
+.subtitle { font-style: italic; color: rgba(246,243,232,.7); font-size: .9rem; }
+
+.dots { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin: 16px 0 16px; }
+.dot {
+  border: 1.5px solid rgba(246,243,232,.3); background: rgba(0,0,0,.22); color: rgba(246,243,232,.75);
+  font-family: 'Special Elite', cursive; font-size: .78rem; letter-spacing: 1px;
+  padding: 6px 12px; border-radius: 3px; cursor: pointer; transition: all .2s;
+}
+.dot:hover { background: rgba(246,243,232,.15); }
+.dot.active { background: var(--paper); color: var(--bank-dk); border-color: var(--paper); }
+.dot.done::after { content: ' \2713'; color: #8fd49a; }
+.dot.active.done::after { color: var(--ok); }
+
+.layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+@media (min-width: 1060px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bench { position: sticky; top: 14px; }
+}
+
+.card {
+  background: var(--paper); border-radius: 4px;
+  padding: clamp(20px, 4vw, 36px) clamp(18px, 4vw, 38px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 12px 30px rgba(0,0,0,.35);
+}
+.badge { display: inline-block; font-family: 'Special Elite', cursive; font-size: .7rem; letter-spacing: 2.5px; text-transform: uppercase; padding: 3px 10px 2px; border-radius: 2px; margin-bottom: 10px; background: var(--bank); color: var(--paper); }
+.badge.ext { background: var(--claret); }
+.card h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.2; margin-bottom: 4px; }
+.sig { font-family: 'JetBrains Mono', monospace; color: var(--claret); font-size: .9rem; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--paper-dk); }
+.body p { font-size: .95rem; line-height: 1.75; color: var(--ink-mid); margin-bottom: 12px; }
+.body ul, .body ol { margin: 4px 0 14px 22px; color: var(--ink-mid); }
+.body li { font-size: .93rem; line-height: 1.75; margin-bottom: 3px; }
+.body strong { color: var(--ink); }
+.body h3 { font-family: 'Special Elite', cursive; font-weight: normal; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); margin: 20px 0 8px; }
+code { font-family: 'JetBrains Mono', monospace; background: var(--paper-mid); color: var(--claret); padding: 1px 5px; border-radius: 2px; font-size: .84em; }
+pre.cb { background: var(--code-bg); color: var(--code-fg); font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.6; padding: 12px 16px; border-radius: 3px; overflow-x: auto; margin: 10px 0 14px; border-left: 3px solid var(--gold); white-space: pre; }
+pre.cb code { background: none; color: inherit; padding: 0; }
+
+.memo { background: #fffdf4; border: 1px solid var(--paper-dk); border-left: 4px solid var(--claret); padding: 12px 16px; margin: 6px 0 16px; font-size: .9rem; line-height: 1.7; color: var(--ink-mid); position: relative; }
+.memo .from { font-family: 'Special Elite', cursive; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--claret); margin-bottom: 4px; }
+.memo p { margin: 0 0 6px; font-size: .9rem; }
+.memo p:last-child { margin: 0; }
+
+.callout { border-radius: 3px; padding: 11px 15px; margin: 14px 0; font-size: .89rem; line-height: 1.7; }
+.callout.rule { background: var(--mint); border-left: 4px solid var(--bank-lt); color: var(--bank-dk); }
+.callout.warn { background: var(--hint-bg); border-left: 4px solid var(--hint-bd); color: #5a4600; }
+
+table.eg { border-collapse: collapse; width: 100%; margin: 6px 0 14px; font-size: .88rem; }
+table.eg th { font-family: 'Special Elite', cursive; font-weight: normal; letter-spacing: 1px; text-align: left; font-size: .74rem; text-transform: uppercase; color: var(--ink-light); border-bottom: 1px solid var(--paper-dk); padding: 5px 8px; }
+table.eg td { padding: 6px 8px; border-bottom: 1px dashed var(--paper-dk); color: var(--ink-mid); }
+table.eg td:first-child { font-family: 'JetBrains Mono', monospace; font-size: .82rem; white-space: nowrap; }
+
+/* the cheque */
+.cheque {
+  position: relative; margin: 8px 0 18px; padding: 14px 18px 12px; border-radius: 4px;
+  background: var(--mint);
+  background-image:
+    repeating-radial-gradient(circle at 80% 40%, rgba(46,106,80,.07) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(120deg, rgba(46,106,80,.05) 0 1px, transparent 1px 6px);
+  border: 1px solid var(--mint-dk); box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  font-size: .82rem; color: var(--bank-dk); overflow: hidden;
+}
+.cheque .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.cheque .bn { font-family: 'Playfair Display', serif; font-weight: 900; font-size: .95rem; }
+.cheque .date { font-family: 'Special Elite', cursive; }
+.cheque .line { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
+.cheque .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: 1.5px; min-width: 38px; }
+.cheque .fill { flex: 1; border-bottom: 1px solid var(--bank-lt); font-family: 'Special Elite', cursive; font-size: .92rem; color: var(--ink); min-height: 1.4em; padding: 0 4px; }
+.cheque .fill.jam { color: var(--claret); letter-spacing: 2px; }
+.cheque .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.cheque .box { border: 1.5px solid var(--bank); background: #fff; padding: 3px 10px; font-family: 'Special Elite', cursive; font-size: 1rem; color: var(--ink); }
+.cheque .signed { font-family: 'Playfair Display', serif; font-style: italic; color: var(--bank-lt); }
+.cheque .stamp {
+  position: absolute; right: 18px; top: 34px; transform: rotate(-12deg);
+  font-family: 'Special Elite', cursive; font-size: 1.05rem; letter-spacing: 3px;
+  color: var(--claret); border: 3px double var(--claret); padding: 2px 10px; opacity: .8;
+}
+.cheque .stamp.ok { color: var(--ok); border-color: var(--ok); }
+
+.hints { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--paper-dk); }
+.hints h3 { margin-top: 0 !important; }
+.h-btn { background: transparent; border: 1px solid var(--gold); color: var(--ink-mid); padding: 6px 14px; font-family: 'Lora', serif; font-style: italic; font-size: .84rem; cursor: pointer; border-radius: 3px; margin: 0 8px 8px 0; }
+.h-btn:hover:not(:disabled) { background: var(--hint-bg); }
+.h-btn:disabled { background: var(--hint-bg); color: #6b5600; cursor: default; }
+.hint-card { background: var(--hint-bg); border: 1px solid var(--hint-bd); border-radius: 3px; padding: 10px 14px; margin: 6px 0; font-size: .88rem; line-height: 1.65; color: #4d3c00; }
+.hint-card pre.cb { margin: 8px 0 4px; }
+
+.nav { display: flex; justify-content: space-between; margin-top: 22px; }
+.nav button, .btn {
+  font-family: 'Special Elite', cursive; letter-spacing: 1px; font-size: .82rem; text-transform: uppercase;
+  border: none; border-radius: 3px; padding: 9px 18px; cursor: pointer; transition: transform .15s, background .2s;
+}
+.nav button { background: var(--paper-mid); color: var(--ink); }
+.nav button:hover:not(:disabled) { background: var(--paper-dk); }
+.nav button:disabled { opacity: .35; cursor: default; }
+
+/* the workbench */
+.bench { background: var(--bank-dk); border-radius: 4px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.35); color: var(--paper); }
+.bench-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.bench-title { font-family: 'Special Elite', cursive; letter-spacing: 2px; text-transform: uppercase; font-size: .82rem; color: var(--gold); }
+.status { font-size: .78rem; font-style: italic; color: rgba(246,243,232,.7); }
+.editor { display: flex; background: var(--code-bg); border-radius: 3px; border: 1px solid rgba(255,255,255,.1); height: 380px; overflow: hidden; }
+.gutter { font-family: 'JetBrains Mono', monospace; font-size: .82rem; line-height: 1.55; color: rgba(227,236,217,.35); text-align: right; padding: 10px 8px 10px 10px; user-select: none; overflow: hidden; white-space: pre; min-width: 38px; }
+textarea#code {
+  flex: 1; resize: none; border: none; outline: none; background: transparent; color: var(--code-fg);
+  font-family: 'JetBrains Mono', monospace; font-size: .82rem; line-height: 1.55; padding: 10px 12px 10px 4px;
+  white-space: pre; overflow: auto; tab-size: 4; caret-color: var(--gold);
+}
+textarea#code, code, pre.cb, .out, .row .call, .sig, table.eg td { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+.alarm { background: var(--bad); color: #fff; border-radius: 3px; padding: 8px 12px; margin-bottom: 10px; font-weight: 600; }
+.btns { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.btn { background: var(--paper-mid); color: var(--ink); }
+.btn.go { background: var(--gold); color: var(--bank-dk); }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+.btn.small { padding: 9px 12px; font-size: .74rem; }
+.out { background: #0d1611; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.5; padding: 10px 12px; color: var(--code-fg); white-space: pre-wrap; max-height: 140px; overflow: auto; min-height: 40px; }
+.out .err { color: #ff9e9e; }
+.out .muted { color: rgba(227,236,217,.45); font-style: italic; }
+.results { background: var(--paper); color: var(--ink); border-radius: 3px; margin-top: 10px; padding: 12px 14px; font-size: .86rem; line-height: 1.55; max-height: 520px; overflow: auto; }
+.results:empty { display: none; }
+.results h4 { font-family: 'Special Elite', cursive; font-weight: normal; letter-spacing: 1.5px; text-transform: uppercase; font-size: .74rem; color: var(--ink-light); margin: 12px 0 6px; }
+.results h4:first-child { margin-top: 0; }
+.row { display: flex; gap: 8px; padding: 6px 8px; border-radius: 3px; margin-bottom: 5px; }
+.row.ok { background: var(--ok-bg); }
+.row.bad { background: var(--bad-bg); }
+.row .mk { font-weight: bold; width: 16px; flex: none; }
+.row.ok .mk { color: var(--ok); }
+.row.bad .mk { color: var(--bad); }
+.row .call { font-family: 'JetBrains Mono', monospace; font-size: .8rem; }
+.row .detail { font-size: .82rem; color: var(--ink-mid); margin-top: 2px; }
+.row .why { margin-top: 3px; color: var(--bad); }
+.tray { border: 2px dashed var(--paper-dk); border-radius: 4px; padding: 10px 12px; color: var(--ink-light); font-style: italic; display: flex; gap: 10px; align-items: center; }
+.tray .env { font-size: 1.4rem; font-style: normal; letter-spacing: -4px; color: var(--gold); }
+.summary { font-weight: 600; margin-top: 10px; }
+.summary.ok { color: var(--ok); }
+.summary.bad { color: var(--bad); }
+.fallback { background: var(--bad-bg); color: var(--bad); padding: 10px 12px; border-radius: 3px; font-size: .86rem; margin-top: 10px; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="bank-name">Ashford &amp; District Savings Bank</div>
+    <h1 class="title">The Cheque Printer</h1>
+    <div class="subtitle">Year 12 Python Challenge: turn numbers into words</div>
+  </header>
+
+  <nav class="dots" id="dots" aria-label="Stages"></nav>
+
+  <div class="layout">
+    <main class="card" id="card"></main>
+
+    <section class="bench" aria-label="Workbench">
+      <div class="bench-head">
+        <span class="bench-title">Your printer code</span>
+        <span class="status" id="status">Warming up the printer...</span>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter">1</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your Python code"></textarea>
+      </div>
+      <div class="btns">
+        <button class="btn go" id="testBtn" disabled>Test stage 1</button>
+        <button class="btn" id="runBtn" disabled>Run</button>
+        <button class="btn small" id="resetBtn" title="Put the starter code back">Reset</button>
+      </div>
+      <div class="out" id="out"><span class="muted">Output from Run appears here. Ctrl+Enter tests the stage you're on.</span></div>
+      <div class="fallback" id="fallback">Python couldn't load on this computer. Copy your code into IDLE or Thonny and test it with print() instead. The examples on each stage show what it should give.</div>
+      <div class="results" id="results"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const ENGINE = "\"\"\"The Cheque Printer: test engine.\n\nThis exact file is embedded in ks5/cheque-printer.html and runs in Pyodide.\nIt is also imported by test_cheque.py, so the page and the tests share one copy.\n\nEach stage has visible cases (shown from the start) and hidden \"awkward\ncheques\" that only run once every visible case passes. Testing a stage also\nre-runs every earlier stage in full, so a pupil who \"fixes\" stage 3 by\nbreaking stage 1 is told straight away.\n\"\"\"\nimport ast, io, json, sys, traceback, builtins\n\nSTAGES = [\n    {\n        \"fn\": \"under_twenty\", \"uses\": None,\n        \"visible\": [[3, \"three\"], [7, \"seven\"], [12, \"twelve\"]],\n        \"hidden\": [\n            [0, \"zero\", \"Zero is a number too. If your list starts at `one`, every answer is out by one.\"],\n            [11, \"eleven\", \"Eleven and twelve don't follow the -teen pattern, so they need their own words.\"],\n            [13, \"thirteen\", \"Building teens from the units word gives `threeteen`. It's `thirteen`.\"],\n            [15, \"fifteen\", \"Building teens from the units word gives `fiveteen`. It's `fifteen`.\"],\n            [18, \"eighteen\", \"Building teens from the units word gives `eightteen`. It's `eighteen`, with one t.\"],\n            [19, \"nineteen\", \"19 is the top of the range. Check your list really reaches it.\"],\n        ],\n    },\n    {\n        \"fn\": \"under_hundred\", \"uses\": \"under_twenty\",\n        \"visible\": [[42, \"forty-two\"], [67, \"sixty-seven\"], [25, \"twenty-five\"]],\n        \"hidden\": [\n            [40, \"forty\", \"Round tens have no units part: `forty`, not `forty-zero`. And it's `forty`, not `fourty`.\"],\n            [20, \"twenty\", \"Round tens have no units part, so no hyphen and no `zero`.\"],\n            [90, \"ninety\", \"Round tens have no units part, so no hyphen and no `zero`.\"],\n            [80, \"eighty\", \"It's `eighty`, with one t.\"],\n            [15, \"fifteen\", \"Numbers under 20 aren't tens and units. Hand them straight to `under_twenty`.\"],\n            [0, \"zero\", \"Numbers under 20 aren't tens and units. Hand them straight to `under_twenty`.\"],\n            [99, \"ninety-nine\", \"99 is the top of the range. Check your tens list reaches ninety.\"],\n            [51, \"fifty-one\", \"It's `fifty`, not `fivety`.\"],\n        ],\n    },\n    {\n        \"fn\": \"under_thousand\", \"uses\": \"under_hundred\",\n        \"visible\": [[342, \"three hundred and forty-two\"], [715, \"seven hundred and fifteen\"], [864, \"eight hundred and sixty-four\"]],\n        \"hidden\": [\n            [100, \"one hundred\", \"A cheque never says `one hundred and zero`. If the rest is 0, stop after `hundred`.\"],\n            [500, \"five hundred\", \"A cheque never says `and zero`. If the rest is 0, stop after `hundred`.\"],\n            [101, \"one hundred and one\", \"The rest is just 1 here. Does your code still add `and`?\"],\n            [110, \"one hundred and ten\", \"The rest is 10, which is under 20. `under_hundred` already knows that.\"],\n            [99, \"ninety-nine\", \"No hundreds at all, so no `zero hundred and`. Hand it to `under_hundred`.\"],\n            [0, \"zero\", \"No hundreds at all. Hand it to `under_hundred`, which hands it on to `under_twenty`.\"],\n            [999, \"nine hundred and ninety-nine\", \"999 is the top of the range.\"],\n            [120, \"one hundred and twenty\", \"The rest is a round ten. `under_hundred` should already handle that.\"],\n        ],\n    },\n    {\n        \"fn\": \"to_words\", \"uses\": \"under_thousand\",\n        \"visible\": [[2345, \"two thousand three hundred and forty-five\"], [7812, \"seven thousand eight hundred and twelve\"]],\n        \"hidden\": [\n            [1000, \"one thousand\", \"Nothing after the thousands, so stop after `thousand`.\"],\n            [1005, \"one thousand and five\", \"British English says `one thousand and five`. When the rest is under 100, it needs `and`.\"],\n            [3010, \"three thousand and ten\", \"When the rest is under 100, British English adds `and`.\"],\n            [4099, \"four thousand and ninety-nine\", \"When the rest is under 100, British English adds `and`.\"],\n            [2100, \"two thousand one hundred\", \"When the rest has hundreds in it, there's no `and` straight after `thousand`.\"],\n            [999, \"nine hundred and ninety-nine\", \"No thousands at all. Hand it straight to `under_thousand`.\"],\n            [0, \"zero\", \"No thousands at all. Hand it straight to `under_thousand`.\"],\n            [9999, \"nine thousand nine hundred and ninety-nine\", \"9999 is the top of the range.\"],\n        ],\n    },\n    {\n        \"fn\": \"cheque_words\", \"uses\": \"to_words\",\n        \"visible\": [[\"45.20\", \"Forty-five pounds and twenty pence\"], [\"312.75\", \"Three hundred and twelve pounds and seventy-five pence\"]],\n        \"hidden\": [\n            [\"1.00\", \"One pound only\", \"One pound, not one pounds. And with no pence, the cheque ends with `only`.\"],\n            [\"250.00\", \"Two hundred and fifty pounds only\", \"No pence, so no `and zero pence`. End with `only`.\"],\n            [\"0.29\", \"Twenty-nine pence only\", \"If you used `float`, try `print(float(\\\"0.29\\\") * 100)`. Computers can't store most decimals exactly. Split the string on the dot instead.\"],\n            [\"1.15\", \"One pound and fifteen pence\", \"If you used `float`, try `print(float(\\\"1.15\\\") * 100)`. Split the string on the dot instead.\"],\n            [\"12.01\", \"Twelve pounds and one penny\", \"One penny, not one pence.\"],\n            [\"2000.05\", \"Two thousand pounds and five pence\", \"`05` is five pence, not fifty.\"],\n            [\"9999.99\", \"Nine thousand nine hundred and ninety-nine pounds and ninety-nine pence\", \"The biggest cheque the printer takes.\"],\n        ],\n    },\n]\n\nLIMIT = 300000  # lines of pupil code per run before we call it a runaway loop\n\n\nclass TooLong(Exception):\n    pass\n\n\ndef _no_input(*a, **k):\n    raise RuntimeError(\"The printer can't type answers for you. Take input() out and test with print() instead.\")\n\n\ndef _guarded(fn, *args):\n    count = [0]\n\n    def tracer(frame, event, arg):\n        if event == \"line\" and frame.f_code.co_filename == \"\u003cyour code>\":\n            count[0] += 1\n            if count[0] > LIMIT:\n                raise TooLong()\n        return tracer\n\n    old = sys.gettrace()\n    sys.settrace(tracer)\n    try:\n        return fn(*args)\n    finally:\n        sys.settrace(old)\n\n\ndef _friendly(e, tb_lines=True):\n    if isinstance(e, TooLong):\n        return \"Your code was still running after a very long time. Check any `while` loop can actually finish.\"\n    if isinstance(e, RecursionError):\n        return \"A function kept calling itself and never stopped. Check you call the earlier function, not the same one.\"\n    line = None\n    for fr in traceback.extract_tb(e.__traceback__):\n        if fr.filename == \"\u003cyour code>\":\n            line = fr.lineno\n    if isinstance(e, SyntaxError):\n        line = e.lineno\n    where = f\" on line {line}\" if line else \"\"\n    msg = f\"{type(e).__name__}{where}: {e.msg if isinstance(e, SyntaxError) else e}\"\n    if isinstance(e, IndentationError):\n        msg += \" Check the line lines up with the code around it.\"\n    elif isinstance(e, IndexError):\n        msg += \" Your list may be too short, or the number went past the end of it.\"\n    elif isinstance(e, TypeError) and \"concatenate\" in str(e):\n        msg += \" One of the pieces is probably `None`. Did an earlier function `print` instead of `return`?\"\n    elif isinstance(e, NameError):\n        msg += \" Check the spelling, and that the function is defined above where you use it.\"\n    return msg\n\n\ndef _load(code):\n    \"\"\"Run the pupil's file. Returns (namespace, printed output, error message or None).\"\"\"\n    ns = {\"__name__\": \"__main__\", \"input\": _no_input}\n    out = io.StringIO()\n    old = sys.stdout\n    sys.stdout = out\n    try:\n        compiled = compile(code, \"\u003cyour code>\", \"exec\")\n        _guarded(exec, compiled, ns)\n        err = None\n    except BaseException as e:  # noqa: BLE001\n        err = _friendly(e)\n    finally:\n        sys.stdout = old\n    return ns, out.getvalue(), err\n\n\ndef run_code(code):\n    ns, out, err = _load(code)\n    return json.dumps({\"out\": out, \"err\": err})\n\n\ndef _calls(tree, fn, target):\n    for node in ast.walk(tree):\n        if isinstance(node, ast.FunctionDef) and node.name == fn:\n            for sub in ast.walk(node):\n                if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == target:\n                    return True\n    return False\n\n\ndef _show(v):\n    return repr(v) if not isinstance(v, str) else '\"' + v + '\"'\n\n\ndef _case(ns, fn, arg, want, tip=None):\n    f = ns[fn]\n    out = io.StringIO()\n    old = sys.stdout\n    sys.stdout = out\n    try:\n        got = _guarded(f, arg)\n        err = None\n    except BaseException as e:  # noqa: BLE001\n        got, err = None, _friendly(e)\n    finally:\n        sys.stdout = old\n    res = {\"arg\": arg, \"want\": want, \"ok\": got == want and err is None}\n    if res[\"ok\"]:\n        return res\n    if err:\n        res[\"got\"] = \"(crashed)\"\n        res[\"why\"] = err\n    else:\n        res[\"got\"] = _show(got)\n        printed = out.getvalue().strip()\n        if got is None and printed:\n            res[\"why\"] = \"Your function printed something but returned `None`. Use `return`, not `print`, so later functions can use the words.\"\n        elif got is None:\n            res[\"why\"] = \"Your function didn't return anything. Is there a `return` for this case?\"\n        elif not isinstance(got, str):\n            res[\"why\"] = \"The printer needs words in a string, not \" + type(got).__name__ + \".\"\n        elif got.strip() != got:\n            res[\"why\"] = \"Nearly. There's a space at the start or end. Look for a stray space when you join the pieces.\"\n        elif \"  \" in got:\n            res[\"why\"] = \"Nearly. There are two spaces together somewhere.\"\n        elif got.lower() == want.lower():\n            res[\"why\"] = \"Right words, wrong capital letters.\" + (\" Only the very first letter is a capital.\" if fn == \"cheque_words\" else \" Stages 1 to 4 are all lower case.\")\n        elif tip:\n            res[\"why\"] = tip\n    return res\n\n\ndef _stage(ns, tree, i, full):\n    s = STAGES[i]\n    fn = s[\"fn\"]\n    r = {\"stage\": i + 1, \"fn\": fn, \"visible\": [], \"hidden\": [], \"hidden_count\": len(s[\"hidden\"]), \"missing\": False}\n    if not callable(ns.get(fn)):\n        r[\"missing\"] = True\n        return r\n    r[\"visible\"] = [_case(ns, fn, a, w) for a, w in s[\"visible\"]]\n    if full or all(c[\"ok\"] for c in r[\"visible\"]):\n        r[\"hidden\"] = [_case(ns, fn, a, w, t) for a, w, t in s[\"hidden\"]]\n    if s[\"uses\"]:\n        r[\"reuse\"] = {\"needs\": s[\"uses\"], \"ok\": _calls(tree, fn, s[\"uses\"])}\n    r[\"passed\"] = (all(c[\"ok\"] for c in r[\"visible\"]) and len(r[\"hidden\"]) == len(s[\"hidden\"])\n                   and all(c[\"ok\"] for c in r[\"hidden\"]) and r.get(\"reuse\", {\"ok\": True})[\"ok\"])\n    return r\n\n\ndef test_stage(code, n):\n    \"\"\"Test stage n (1 to 5), and re-run every earlier stage in full.\"\"\"\n    ns, out, err = _load(code)\n    res = {\"stage\": n, \"out\": out, \"err\": err}\n    if err:\n        return json.dumps(res)\n    tree = ast.parse(code)\n    res[\"now\"] = _stage(ns, tree, n - 1, False)\n    res[\"earlier\"] = [_stage(ns, tree, i, True) for i in range(n - 1)]\n    return json.dumps(res)\n";
+const STAGE_INFO = [{"fn": "under_twenty", "visible": [[3, "three"], [7, "seven"], [12, "twelve"]], "hidden": 6, "figure": "13.00", "showcase": "Thirteen pounds only"}, {"fn": "under_hundred", "visible": [[42, "forty-two"], [67, "sixty-seven"], [25, "twenty-five"]], "hidden": 8, "figure": "42.00", "showcase": "Forty-two pounds only"}, {"fn": "under_thousand", "visible": [[342, "three hundred and forty-two"], [715, "seven hundred and fifteen"], [864, "eight hundred and sixty-four"]], "hidden": 8, "figure": "342.00", "showcase": "Three hundred and forty-two pounds only"}, {"fn": "to_words", "visible": [[2345, "two thousand three hundred and forty-five"], [7812, "seven thousand eight hundred and twelve"]], "hidden": 8, "figure": "2345.00", "showcase": "Two thousand three hundred and forty-five pounds only"}, {"fn": "cheque_words", "visible": [["45.20", "Forty-five pounds and twenty pence"], ["312.75", "Three hundred and twelve pounds and seventy-five pence"]], "hidden": 7, "figure": "9999.99", "showcase": "Nine thousand nine hundred and ninety-nine pounds and ninety-nine pence"}];
+const KEY = 'mr-cheque-printer-v1';
+const STARTER = `# Ashford & District Savings Bank: cheque printer
+# Add each new function underneath the last one.
+# Never delete an earlier function: every later stage uses it.
+
+
+def under_twenty(n):
+    # Stage 1: return the words for a whole number from 0 to 19
+    pass
+
+
+# Test as you go. Delete or change these lines whenever you like.
+print(under_twenty(7))
+`;
+
+const S = { page: 0, code: STARTER, done: {}, hints: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+
+const TODAY = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function cheque(words, figure, opts = {}) {
+  return `<div class="cheque">
+    <div class="top"><span class="bn">Ashford &amp; District Savings Bank</span><span class="date">${TODAY}</span></div>
+    <div class="line"><span class="lbl">Pay</span><span class="fill">${esc(opts.payee || 'Mrs E. Hartley')}</span></div>
+    <div class="line"><span class="lbl">The sum of</span><span class="fill${opts.jam ? ' jam' : ''}">${esc(words)}</span></div>
+    <div class="foot"><span class="box">&pound;${esc(figure)}</span><span class="signed">${esc(opts.signer || 'J. Grantham')}</span></div>
+    ${opts.stamp ? `<span class="stamp${opts.stampOk ? ' ok' : ''}">${opts.stamp}</span>` : ''}
+  </div>`;
+}
+
+function egTable(i) {
+  const s = STAGE_INFO[i];
+  return `<table class="eg"><tr><th>Call</th><th>Should return</th></tr>` +
+    s.visible.map(([a, w]) => `<tr><td>${esc(s.fn)}(${esc(JSON.stringify(a))})</td><td>"${esc(w)}"</td></tr>`).join('') +
+    `</table>`;
+}
+
+const PAGES = [
+{ tab: 'Start', badge: 'Before you begin', title: 'A printer with no words', sig: 'Ashford & District Savings Bank, Little Ashford',
+  body: () => `
+${cheque('* * * PRINTER ERROR * * *', '312.75', { jam: true, stamp: 'VOID' })}
+<div class="memo"><div class="from">Memo from J. Grantham, branch manager</div>
+<p>Our new cheque printer prints the amount in figures perfectly. The line for the amount in words comes out blank, and a cheque without words is no use to anyone: the words are there so nobody can turn a 1 into a 7 with a biro.</p>
+<p>The supplier says it's a "software matter". You're the software. Please make it print words.</p></div>
+<p>Your job is to write the part of the printer that turns a number into words, the way a person would write it on a cheque. It sounds like a lookup table. It isn't quite.</p>
+<h3>How the challenge works</h3>
+<ul>
+  <li>There are <strong>four stages</strong>, each with its own function, and an <strong>extension</strong> that writes a full cheque in pounds and pence.</li>
+  <li>Write your code on the right. <strong>Run</strong> runs it like normal Python. <strong>Test stage</strong> feeds your function some cheques.</li>
+  <li>Each stage shows you a few cheques to print. Get those right and the <strong>awkward cheques</strong> arrive from the post tray. They are the cases most people forget.</li>
+  <li>Your work saves in this browser as you go.</li>
+</ul>
+<div class="callout rule"><strong>The golden rule: each stage builds on the last, and never changes it.</strong> Once a stage is signed off you shouldn't need to touch it again. Every test also re-runs all the earlier stages, so if you break stage 1 to make stage 3 work, the printer will notice. If a later stage seems to need an earlier function changed, the fix belongs in the new function.</div>
+<p>Before you press Test, test it yourself. Add a few <code>print()</code> lines at the bottom of your code and try the numbers you think might be awkward. The best programmers find their own bugs first.</p>
+`},
+{ tab: 'Stage 1', stage: 1, title: 'Small numbers', sig: 'under_twenty(n)',
+  body: () => `
+${cheque('* * * PRINTER ERROR * * *', '13.00', { jam: true, payee: 'Little Ashford Bakery' })}
+<div class="memo"><div class="from">Memo from J. Grantham</div><p>Start small. The bakery's cheque is for thirteen pounds, and the printer has no idea what thirteen is.</p></div>
+<p>Write a function <code>under_twenty(n)</code> that <strong>returns</strong> the words for any whole number from <strong>0 to 19</strong>, all in lower case.</p>
+${egTable(0)}
+<div class="callout warn">Use <code>return</code>, not <code>print</code>. Every later stage calls this function and needs the words back.</div>
+`,
+  hints: [
+    `You could write twenty <code>if</code> and <code>elif</code> lines, but there is a much neater way. Think of a list where each word sits at the position of the number it stands for.`,
+    `Make a list of all twenty words, starting at zero, outside the function. Then the function only needs one line:<pre class="cb">SMALL = ["zero", "one", "two", "three", ...]
+
+def under_twenty(n):
+    return SMALL[n]</pre>Check your list really has twenty words, and check your spellings. Several of the teens are not quite what you'd guess.`
+  ]
+},
+{ tab: 'Stage 2', stage: 2, title: 'Up to ninety-nine', sig: 'under_hundred(n)',
+  body: () => `
+${cheque('* * * PRINTER ERROR * * *', '42.00', { jam: true, payee: 'Ashford Cricket Club' })}
+<div class="memo"><div class="from">Memo from J. Grantham</div><p>Thank you. Small cheques now print. The cricket club's subs are forty-two pounds, though, and the printer has gone quiet again.</p></div>
+<p>Write a function <code>under_hundred(n)</code> that returns the words for any whole number from <strong>0 to 99</strong>. Two-part numbers have a hyphen, like <code>forty-two</code>.</p>
+${egTable(1)}
+<div class="callout rule"><strong>Build on stage 1.</strong> <code>under_hundred</code> must call <code>under_twenty</code> rather than repeating its words. Anything under 20 can be handed straight over, and so can the units part. The test checks for this.</div>
+`,
+  hints: [
+    `Split the number into tens and units. Python's <code>//</code> and <code>%</code> do this: <code>42 // 10</code> is <code>4</code> and <code>42 % 10</code> is <code>2</code>. You'll need a second list for the tens words.`,
+    `Here's a start. Notice how small numbers are handed to stage 1 untouched.<pre class="cb">TENS = ["", "", "twenty", "thirty", ...]
+
+def under_hundred(n):
+    if n < 20:
+        return under_twenty(n)
+    tens = TENS[n // 10]
+    units = n % 10
+    ...</pre>Now think hard about every value <code>units</code> could have. Is there one where you shouldn't add a hyphen at all?`
+  ]
+},
+{ tab: 'Stage 3', stage: 3, title: 'Hundreds', sig: 'under_thousand(n)',
+  body: () => `
+${cheque('* * * PRINTER ERROR * * *', '342.00', { jam: true, payee: 'St Mary\'s Church Roof Fund' })}
+<div class="memo"><div class="from">Memo from J. Grantham</div><p>Splendid work. The church roof fund has raised three hundred and forty-two pounds. Please note that in this branch we write it <em>with</em> the "and", as is proper.</p></div>
+<p>Write a function <code>under_thousand(n)</code> that returns the words for any whole number from <strong>0 to 999</strong>. British English puts <strong>and</strong> after the hundreds: <code>three hundred and forty-two</code>.</p>
+${egTable(2)}
+<div class="callout rule"><strong>Build on stage 2.</strong> <code>under_thousand</code> must call <code>under_hundred</code> for the last two digits. The digit in front of "hundred" is a small number, so <code>under_twenty</code> can say that.</div>
+<div class="callout warn">If you catch yourself wanting to change <code>under_twenty</code> or <code>under_hundred</code> to make this stage work, stop. They are signed off and the printer will re-test them. Ask what <em>this</em> function should do differently instead.</div>
+`,
+  hints: [
+    `The hundreds digit is <code>n // 100</code> and the rest is <code>n % 100</code>. The rest is a number from 0 to 99, and you already have a function for those.`,
+    `Here's a start:<pre class="cb">def under_thousand(n):
+    if n < 100:
+        return under_hundred(n)
+    words = under_twenty(n // 100) + " hundred"
+    rest = n % 100
+    ...</pre>Before you add <code>" and "</code> and the rest, think about what the rest could be. Say a few of them out loud as they'd appear on a cheque.`
+  ]
+},
+{ tab: 'Stage 4', stage: 4, title: 'Thousands', sig: 'to_words(n)',
+  body: () => `
+${cheque('* * * PRINTER ERROR * * *', '2345.00', { jam: true, payee: 'Ashford Village Hall' })}
+<div class="memo"><div class="from">Memo from J. Grantham</div><p>Nearly there. The village hall needs a new boiler: two thousand three hundred and forty-five pounds. Our cheques go up to &pound;9,999.99, so the printer needs to handle thousands.</p></div>
+<p>Write a function <code>to_words(n)</code> that returns the words for any whole number from <strong>0 to 9999</strong>.</p>
+${egTable(3)}
+<div class="callout rule"><strong>Build on stage 3.</strong> <code>to_words</code> must call <code>under_thousand</code> for the last three digits, and must not change any earlier function.</div>
+<p>This one looks like stage 3 again with a bigger number. Before you test, write these on paper the way you'd say them: <strong>1000</strong>, <strong>1005</strong>, <strong>2100</strong>, <strong>3010</strong>. Did all four follow the same pattern?</p>
+`,
+  hints: [
+    `The thousands digit is <code>n // 1000</code> and the rest is <code>n % 1000</code>. If there are no thousands, <code>under_thousand</code> can do the whole job.`,
+    `Say 2100 and 1005 out loud. "Two thousand one hundred" has no "and" after thousand, but "one thousand and five" does. The difference is whether the rest has any hundreds in it, which is the same as asking whether the rest is under 100. And when the rest is 0, there's nothing to add at all.`
+  ]
+},
+{ tab: 'Extension', stage: 5, ext: true, title: 'Pounds and pence', sig: 'cheque_words(amount)',
+  body: () => `
+${cheque('Three hundred and twelve pounds and seventy-five pence', '312.75', { stamp: 'SPECIMEN', stampOk: true })}
+<div class="memo"><div class="from">Memo from J. Grantham</div><p>Now the real thing. The printer receives each amount as text, exactly as it appears in the figures box, and must write out the whole line.</p></div>
+<p>Write a function <code>cheque_words(amount)</code>. The <code>amount</code> is a <strong>string</strong> like <code>"312.75"</code>, always with exactly two digits after the dot, from <code>"0.01"</code> to <code>"9999.99"</code>.</p>
+${egTable(4)}
+<h3>House style</h3>
+<ul>
+  <li>Only the very first letter is a capital.</li>
+  <li><code>pounds and ... pence</code> when there are both.</li>
+  <li>One <strong>pound</strong>, one <strong>penny</strong>. Everything else is pounds and pence.</li>
+  <li>If there are no pence, leave them out and end with <code>only</code>: <code>Twelve pounds only</code>. The same goes for no pounds: <code>Fifty pence only</code>.</li>
+</ul>
+<div class="callout rule"><strong>Build on stage 4.</strong> <code>cheque_words</code> must call <code>to_words</code>.</div>
+`,
+  hints: [
+    `Strings have a <code>split</code> method. <code>"312.75".split(".")</code> gives <code>["312", "75"]</code>, and <code>int()</code> turns each part into a whole number you can hand to <code>to_words</code>.`,
+    `You might be tempted to use <code>float(amount)</code> and multiply by 100 to get the pence. Try <code>print(float("0.29") * 100)</code> in your code and see what you get. Splitting the string avoids the problem completely. For the capital letter, <code>words[0].upper() + words[1:]</code> does the job.`
+  ]
+},
+{ tab: 'Finish', title: 'Sign-off', sig: 'Looking back, and going further',
+  body: () => `
+${cheque(Object.keys(S.done).length >= 4 ? 'Four stages signed off' : 'Not yet complete', '', { stamp: Object.keys(S.done).length >= 4 ? 'PAID' : 'PENDING', stampOk: Object.keys(S.done).length >= 4, payee: 'You' })}
+<p>Stages signed off: <strong>${[1,2,3,4,5].filter(n => S.done[n]).map(n => n === 5 ? 'extension' : n).join(', ') || 'none yet'}</strong>.</p>
+<h3>Think about it</h3>
+<ol>
+  <li>Which awkward cheque caught you out? Why didn't you think of it before you tested?</li>
+  <li>When a spelling was wrong in <code>under_twenty</code>, how many functions did you have to fix? What would have happened if every stage had its own copy of the words?</li>
+  <li>Why does the extension take the amount as a string rather than a number?</li>
+  <li>Write down a test plan for <code>to_words</code> that you'd trust: which numbers, and why each one?</li>
+</ol>
+<h3>Going further (not tested)</h3>
+<ul>
+  <li>Extend <code>to_words</code> up to 999,999. How much of your code can you reuse?</li>
+  <li>Make <code>cheque_words</code> reject bad input such as <code>"12.5"</code>, <code>"abc"</code> or <code>"10000.00"</code> with a helpful message instead of crashing.</li>
+  <li>Write the reverse: <code>words_to_number("one thousand and five")</code> should return <code>1005</code>.</li>
+  <li>Handle negative numbers with "minus". Would a bank ever want that on a cheque?</li>
+</ul>
+`}
+];
+
+/* ---------- rendering ---------- */
+function stageForPage(i) { const p = PAGES[i]; return p.stage || (i === 0 ? 1 : 5); }
+
+function render() {
+  const p = PAGES[S.page];
+  const dots = document.getElementById('dots');
+  dots.innerHTML = PAGES.map((q, i) => `<button class="dot${i === S.page ? ' active' : ''}${q.stage && S.done[q.stage] ? ' done' : ''}" data-i="${i}"${i === S.page ? ' aria-current="step"' : ''}>${q.tab}</button>`).join('');
+  dots.querySelectorAll('.dot').forEach(b => b.onclick = () => go(+b.dataset.i));
+  const shown = S.hints[S.page] || 0;
+  let hints = '';
+  if (p.hints) {
+    hints = `<div class="hints body"><h3>Need a hand?</h3>` +
+      p.hints.map((h, i) => `<button class="h-btn" data-h="${i + 1}" ${i < shown ? 'disabled' : ''}>${i < shown ? '✓ ' : ''}Hint ${i + 1}${i === 0 ? ': a nudge' : ': more detail'}</button>`).join('') +
+      p.hints.slice(0, shown).map((h, i) => `<div class="hint-card"><strong>Hint ${i + 1}.</strong> ${h}</div>`).join('') + `</div>`;
+  }
+  const badge = p.stage ? (p.ext ? `Extension` : `Stage ${p.stage} of 4`) : p.badge;
+  document.getElementById('card').innerHTML = `
+    <span class="badge${p.ext ? ' ext' : ''}">${badge}</span>
+    <h2>${p.title}</h2>
+    <div class="sig">${esc(p.sig)}</div>
+    <div class="body">${p.body()}</div>
+    ${hints}
+    <div class="nav"><button id="prev" ${S.page === 0 ? 'disabled' : ''}>&larr; Previous</button><button id="next" ${S.page === PAGES.length - 1 ? 'disabled' : ''}>Next &rarr;</button></div>`;
+  document.querySelectorAll('.h-btn').forEach(b => b.onclick = () => { S.hints[S.page] = Math.max(shown, +b.dataset.h); save(); render(); });
+  document.getElementById('prev').onclick = () => go(S.page - 1);
+  document.getElementById('next').onclick = () => go(S.page + 1);
+  const n = stageForPage(S.page);
+  document.getElementById('testBtn').textContent = n === 5 ? 'Test extension' : `Test stage ${n}`;
+}
+function go(i) {
+  if (i < 0 || i >= PAGES.length) return;
+  S.page = i; save(); render();
+  document.getElementById('results').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- editor ---------- */
+const ta = document.getElementById('code');
+const gutter = document.getElementById('gutter');
+function lines() { const n = ta.value.split('\n').length; gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); gutter.scrollTop = ta.scrollTop; }
+ta.value = S.code;
+lines();
+ta.addEventListener('input', () => { S.code = ta.value; save(); lines(); });
+ta.addEventListener('scroll', () => { gutter.scrollTop = ta.scrollTop; });
+function edit(start, end, text, caret) {
+  ta.setRangeText(text, start, end, 'end');
+  if (caret !== undefined) ta.selectionStart = ta.selectionEnd = caret;
+  ta.dispatchEvent(new Event('input'));
+}
+ta.addEventListener('keydown', e => {
+  const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); testStage(); return; }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ls = v.lastIndexOf('\n', s - 1) + 1;
+    if (s === en && !e.shiftKey) { edit(s, en, '    '); return; }
+    const le = v.indexOf('\n', en - (en > s && v[en - 1] === '\n' ? 1 : 0));
+    const block = v.slice(ls, le === -1 ? v.length : le);
+    const out = block.split('\n').map(l => e.shiftKey ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
+    ta.setRangeText(out, ls, le === -1 ? v.length : le, 'select');
+    ta.dispatchEvent(new Event('input'));
+    return;
+  }
+  if (e.key === 'Enter' && s === en) {
+    e.preventDefault();
+    const ls = v.lastIndexOf('\n', s - 1) + 1;
+    const line = v.slice(ls, s);
+    let ind = (line.match(/^ */) || [''])[0];
+    if (/:\s*(#.*)?$/.test(line)) ind += '    ';
+    edit(s, en, '\n' + ind);
+  }
+});
+document.getElementById('resetBtn').onclick = () => {
+  if (ta.value !== STARTER && !confirm('Put the starter code back? Your code will be lost.')) return;
+  ta.value = STARTER; ta.dispatchEvent(new Event('input'));
+};
+
+/* ---------- Python ---------- */
+let py = null;
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+async function loadPython() {
+  try {
+    await new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = PYODIDE + 'pyodide.js'; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+    py = await loadPyodide({ indexURL: PYODIDE });
+    py.FS.writeFile('/home/pyodide/cheque_engine.py', ENGINE);
+    py.runPython('import sys; sys.path.insert(0, "/home/pyodide"); import cheque_engine');
+    document.getElementById('status').textContent = 'Printer ready';
+    document.getElementById('testBtn').disabled = false;
+    document.getElementById('runBtn').disabled = false;
+  } catch (e) {
+    document.getElementById('status').textContent = 'Python not available';
+    document.getElementById('fallback').style.display = 'block';
+  }
+}
+function callEngine(expr) {
+  py.globals.set('pupil_code', ta.value);
+  return JSON.parse(py.runPython(expr));
+}
+
+function showOut(out, err) {
+  const o = document.getElementById('out');
+  o.innerHTML = (out ? esc(out) : '') + (err ? `<span class="err">${fmt(err)}</span>` : '') || '<span class="muted">(nothing printed)</span>';
+}
+
+document.getElementById('runBtn').onclick = () => {
+  if (!py) return;
+  const r = callEngine('cheque_engine.run_code(pupil_code)');
+  showOut(r.out, r.err);
+  document.getElementById('results').innerHTML = '';
+};
+document.getElementById('testBtn').onclick = testStage;
+
+function rowHtml(fn, c) {
+  const call = `${fn}(${esc(JSON.stringify(c.arg))})`;
+  if (c.ok) return `<div class="row ok"><span class="mk">✓</span><div><span class="call">${call}</span> gave "${esc(c.want)}"</div></div>`;
+  return `<div class="row bad"><span class="mk">✗</span><div><span class="call">${call}</span>
+    <div class="detail">Printed: <code>${esc(c.got)}</code><br>Should be: <code>"${esc(c.want)}"</code></div>
+    ${c.why ? `<div class="detail why">${fmt(c.why)}</div>` : ''}</div></div>`;
+}
+
+function testStage() {
+  if (!py) return;
+  const n = stageForPage(S.page);
+  const r = callEngine(`cheque_engine.test_stage(pupil_code, ${n})`);
+  showOut(r.out, r.err);
+  const box = document.getElementById('results');
+  if (r.err) {
+    box.innerHTML = `<h4>The printer jammed</h4><div class="row bad"><span class="mk">✗</span><div>Your code stopped before any cheques could print. Fix the error shown above, then test again.</div></div>`;
+    return;
+  }
+  const now = r.now, info = STAGE_INFO[n - 1];
+  let h = '';
+  if (now.missing) {
+    h += `<h4>${n === 5 ? 'Extension' : 'Stage ' + n}</h4><div class="row bad"><span class="mk">✗</span><div>I can't find a function called <code>${esc(now.fn)}</code>. Check the spelling on your <code>def</code> line, and that it isn't indented inside another function.</div></div>`;
+  } else {
+    h += `<h4>Cheques to print</h4>` + now.visible.map(c => rowHtml(now.fn, c)).join('');
+    if (!now.hidden.length) {
+      h += `<h4>The post tray</h4><div class="tray"><span class="env">✉✉✉</span><span>${info.hidden} awkward cheques are waiting. They arrive once every cheque above prints correctly.</span></div>`;
+    } else {
+      h += `<h4>Awkward cheques from the post tray</h4>` + now.hidden.map(c => rowHtml(now.fn, c)).join('');
+    }
+    if (now.reuse) {
+      h += `<h4>Building on the last stage</h4>` + (now.reuse.ok
+        ? `<div class="row ok"><span class="mk">✓</span><div><code>${esc(now.fn)}</code> uses <code>${esc(now.reuse.needs)}</code></div></div>`
+        : `<div class="row bad"><span class="mk">✗</span><div><code>${esc(now.fn)}</code> should call <code>${esc(now.reuse.needs)}</code> rather than doing its job again. That way a fix in one place fixes every stage.</div></div>`);
+    }
+  }
+  if (r.earlier.length) {
+    h += `<h4>Earlier stages still working?</h4>`;
+    r.earlier.forEach(e => {
+      const label = `Stage ${e.stage}: <code>${esc(e.fn)}</code>`;
+      if (e.passed) { h += `<div class="row ok"><span class="mk">✓</span><div>${label} still prints every cheque</div></div>`; return; }
+      let why;
+      if (e.missing) why = `I can't find <code>${esc(e.fn)}</code> any more. Every later stage needs it, so put it back.`;
+      else {
+        const f = [...e.visible, ...e.hidden].find(c => !c.ok);
+        why = f ? `<code>${esc(e.fn)}(${esc(JSON.stringify(f.arg))})</code> now gives <code>${esc(f.got)}</code> instead of <code>"${esc(f.want)}"</code>.` :
+          `<code>${esc(e.fn)}</code> no longer calls <code>${esc(e.reuse.needs)}</code>.`;
+        why += ` This stage passed before, so something you changed has broken it. If you changed it to make a later stage work, change it back and solve the problem in the new function.`;
+      }
+      h += `<div class="row bad"><span class="mk">✗</span><div>${label}<div class="detail why">${why}</div></div></div>`;
+    });
+  }
+  const allEarlier = r.earlier.every(e => e.passed);
+  if (!allEarlier) {
+    const broken = r.earlier.filter(e => !e.passed).map(e => e.stage === 5 ? 'the extension' : 'stage ' + e.stage).join(' and ');
+    h = `<div class="alarm">Careful: ${broken} has stopped working. Details at the bottom.</div>` + h;
+  }
+  if (now.passed && allEarlier) {
+    S.done[n] = true; save();
+    const words = STAGE_INFO[n - 1].showcase;
+    h += `<div class="summary ok">${n === 5 ? 'Extension' : 'Stage ' + n} signed off. Every cheque printed correctly${r.earlier.length ? ' and nothing earlier broke' : ''}.</div>` +
+      cheque(words, STAGE_INFO[n - 1].figure, { stamp: 'SIGNED OFF', stampOk: true, payee: 'Little Ashford Parish Council' }) +
+      (n < 4 ? `<p>On to stage ${n + 1} when you're ready.</p>` : n === 4 ? `<p>The printer is done. Try the extension if you have time.</p>` : '');
+    render();
+  } else if (!now.missing) {
+    const fails = [...now.visible, ...now.hidden].filter(c => !c.ok).length;
+    const left = fails ? `${fails} cheque${fails === 1 ? '' : 's'} still misprint${fails === 1 ? 's' : ''}.` : (now.hidden.length ? '' : '');
+    h += `<div class="summary bad">Not signed off yet. ${left} ${!allEarlier ? 'An earlier stage has broken.' : ''}${now.reuse && !now.reuse.ok ? ' Reuse the last stage\'s function.' : ''}</div>`;
+  }
+  box.innerHTML = h;
+  box.scrollTop = 0;
+}
+
+render();
+loadPython();
+</script>
+</body>
+</html>
