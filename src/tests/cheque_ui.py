@@ -40,10 +40,14 @@ async def main(base):
         await pg.route("**/*", route)
 
         await pg.goto(base + "ks5/cheque-printer.html")
-        await pg.wait_for_selector("#testBtn:not([disabled])", timeout=60000)
+        await pg.wait_for_selector("#testBtn:not([disabled])", state="attached", timeout=60000)
         check("Python loads and the printer says ready", await pg.text_content("#status") == "Printer ready")
         await pg.screenshot(path=os.path.join(HERE, "cheque_intro.png"), full_page=True)
 
+        check("introduction hides the code panel", not await pg.is_visible(".bench"))
+        check("introduction button says Start stage 1", "Start stage 1" in await pg.text_content("#next"))
+        await pg.click("#next")
+        check("code panel shows on stage 1", await pg.is_visible(".bench"))
         # Starter code runs
         await pg.click("#runBtn")
         check("Run on the starter code prints None", (await pg.text_content("#out")).strip() == "None")
@@ -96,7 +100,7 @@ async def main(base):
         # Progress and code survive a reload
         await pg.fill("#code", GOOD)
         await pg.reload()
-        await pg.wait_for_selector("#testBtn:not([disabled])", timeout=60000)
+        await pg.wait_for_selector("#testBtn:not([disabled])", state="attached", timeout=60000)
         saved = json.loads(await pg.evaluate("localStorage.getItem('mr-cheque-printer-v1')"))
         check("code and progress kept after reload", (await pg.input_value("#code")) == GOOD and saved["done"].get("4"))
 
