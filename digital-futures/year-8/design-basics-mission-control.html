@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Basics Mission Control: Year 8 Digital Futures</title>
-<meta name="description" content="A 60-minute, work-at-your-own-pace Year 8 Digital Futures lesson: the four design principles, then design a digital wellbeing poster in Canva (or PowerPoint), with trophies and a certificate.">
+<meta name="description" content="A 60-minute, work-at-your-own-pace Year 8 Digital Futures lesson: the four design principles, then design a digital wellbeing poster in PowerPoint, get peer feedback and improve it, with trophies and a certificate.">
 <style>
 :root{--navy:#0B2545;--ink:#14213D;--blue:#1D6FB8;--sky:#5FA8E8;--deep:#13457A;--ice:#EEF4FB;--line:#C9D8EA;--grey:#55657A;--gold:#F2B84B;--green:#16A34A;--red:#DC2626}
 *{box-sizing:border-box}
@@ -154,7 +154,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 <header class="hero">
   <div class="wrap">
     <h1>🎨 Design Basics Mission Control</h1>
-    <p>A 60-minute lesson you work through on your own. Learn the four rules that make designs look professional, then design a real poster for a digital wellbeing campaign. Win trophies as you go and save a certificate to hand in.</p>
+    <p>A 60-minute lesson you work through on your own. Learn the four rules that make designs look professional, then design a real poster for a digital wellbeing campaign, get feedback from a classmate and make it even better. Win trophies as you go and save a certificate to hand in.</p>
     <div class="who">
       <label>Your name<input id="nm" autocomplete="off" placeholder="First name and surname"></label>
       <label>Your form<input id="fm" autocomplete="off" placeholder="e.g. 8E"></label>
@@ -169,7 +169,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 <div class="wrap">
 
   <div class="banner" id="teamsBanner">
-    <b>Did this open inside Teams?</b> Canva and the certificate download work best in Edge. Look for <b>Open in browser</b> (or the globe icon) at the top right, or copy this link into Edge.
+    <b>Did this open inside Teams?</b> This page and the certificate download work best in Edge. Look for <b>Open in browser</b> (or the globe icon) at the top right, or copy this link into Edge.
     <div style="margin-top:8px"><button class="btn alt" id="copyLink">Copy this page's link</button> <span id="copyLinkMsg"></span></div>
   </div>
 
@@ -177,22 +177,24 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <h2>Before you start</h2>
     <p><b>Good design isn't about talent. It's about knowing the rules.</b> Today you'll learn them, then use them to design a poster for a school digital wellbeing campaign.</p>
     <div class="plan">
-      <div><b>Mission 1</b>Spot the better poster<br>6 minutes</div>
-      <div><b>Mission 2</b>The rules of design<br>8 minutes</div>
-      <div><b>Mission 3</b>Get set up and plan<br>5 minutes</div>
-      <div><b>Mission 4</b>Design your poster<br>24 minutes</div>
-      <div><b>Mission 5</b>Explain your choices<br>6 minutes</div>
-      <div><b>Mission 6</b>Final quiz<br>4 minutes</div>
+      <div><b>Mission 1</b>Spot the better poster<br>5 minutes</div>
+      <div><b>Mission 2</b>The rules of design<br>7 minutes</div>
+      <div><b>Mission 3</b>Get set up and plan<br>3 minutes</div>
+      <div><b>Mission 4</b>Design your poster<br>19 minutes</div>
+      <div><b>Mission 5</b>Peer feedback<br>5 minutes</div>
+      <div><b>Mission 6</b>Make it better<br>6 minutes</div>
+      <div><b>Mission 7</b>Explain your choices<br>5 minutes</div>
+      <div><b>Mission 8</b>Final quiz<br>3 minutes</div>
       <div><b>Hand it in</b>Certificate and poster<br>5 minutes</div>
     </div>
-    <div class="tip-box"><b>You'll use Canva</b>, a free design website. If Canva won't let you in, you'll use <b>PowerPoint</b> instead. Both work, and nobody loses marks for using PowerPoint. Mission 3 shows you how.</div>
+    <div class="tip-box"><b>You'll use PowerPoint</b> to make your poster: one slide, set to A4 portrait. Mission 3 shows you how.</div>
     <div class="tip-box"><b>Stuck?</b> 1. Read the "If it doesn't work" list. 2. Ask the person next to you. 3. Still stuck? Move on and come back later. You don't need a teacher for any of this.</div>
-    <div class="tip-box"><b>Finished early?</b> There's an <b>Extension</b> page after Mission 6 with a poster makeover challenge and a PowerPoint task. Do Missions 1 to 6 first.</div>
+    <div class="tip-box"><b>Finished early?</b> There's an <b>Extension</b> page after Mission 8 with a notice makeover, a hidden logo challenge and a design detective task. Do Missions 1 to 8 first.</div>
   </section>
 
   <!-- MISSION 1 -->
   <section class="card mission" id="m1">
-    <div class="mhead"><span class="mnum">Mission 1</span><h2>Spot the better poster</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
+    <div class="mhead"><span class="mnum">Mission 1</span><h2>Spot the better poster</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
     <p>Each pair of posters has the same words. One is well designed and one isn't. <b>Click the one you think is better.</b> You get one try at each, and then you'll find out the design rule behind it.</p>
     <div id="hook"></div>
     <div class="score" id="hookScore"></div>
@@ -200,7 +202,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 
   <!-- MISSION 2 -->
   <section class="card mission" id="m2">
-    <div class="mhead"><span class="mnum">Mission 2</span><h2>The rules of design</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <div class="mhead"><span class="mnum">Mission 2</span><h2>The rules of design</h2><span class="mins">About 7 minutes</span><span class="tick">✔ Done</span></div>
     <p>Designers remember four rules. You've just seen them all in Mission 1.</p>
     <div class="pgrid">
       <div class="pcard"><h4>Contrast</h4><p>Make different things look <b>really</b> different: big and small, dark and light. It makes things easy to read and shows what matters most.</p><p class="ask">Ask: can I read it from across the room?</p></div>
@@ -229,27 +231,28 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 
   <!-- MISSION 3 -->
   <section class="card mission" id="m3">
-    <div class="mhead"><span class="mnum">Mission 3</span><h2>Get set up and plan</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <div class="mhead"><span class="mnum">Mission 3</span><h2>Get set up and plan</h2><span class="mins">About 3 minutes</span><span class="tick">✔ Done</span></div>
     <h3>Step 1: Pick your campaign</h3>
     <div class="choice" id="campChoice">
       <label><input type="radio" name="camp" value="Think Before You Post"><b>Think Before You Post</b><br><small>Being safe and kind about what you share online.</small></label>
       <label><input type="radio" name="camp" value="Screen Smart"><b>Screen Smart</b><br><small>Healthy habits with phones, games and screens.</small></label>
     </div>
 
-    <h3>Step 2: Open Canva</h3>
+    <h3>Step 2: Open PowerPoint and make a poster-shaped slide</h3>
     <ol class="steps">
-      <li><button class="btn" id="openCanva">Open Canva in a new tab</button></li>
-      <li>Click <b>Log in</b> (or <b>Sign up</b> if you've never used it), then choose <b>Continue with Microsoft</b> and use your school email and password.</li>
-      <li>If Canva asks what you'll use it for, pick <b>Student</b>.</li>
+      <li>Open <b>PowerPoint</b> from the Start menu and click <b>Blank presentation</b>.</li>
+      <li><b>Design</b> tab, <b>Slide Size</b> (far right), <b>Custom Slide Size</b>. Choose <b>A4 Paper</b> and <b>Portrait</b>, click <b>OK</b>, then <b>Ensure Fit</b>.</li>
+      <li>Delete the two boxes already on the slide. You'll add your own.</li>
+      <li><b>File</b>, <b>Save As</b>, and save it to OneDrive with your name in the file name, e.g. <b>Sam Smith poster</b>.</li>
     </ol>
-    <div class="warn-box"><b>Plan B: if Canva doesn't work after 5 minutes, use PowerPoint.</b> Don't keep fighting it. Open <b>PowerPoint</b> from the Start menu (or at office.com), click <b>Blank presentation</b>, and carry on. The design rules are exactly the same.
+    <div class="warn-box"><b>If it doesn't work:</b>
       <ul style="margin:6px 0 0">
-        <li>Canva asks for a code or a parent's email? That's a sign it won't work today. Go to PowerPoint.</li>
-        <li>Canva page won't load? Check you're in Edge, not inside Teams. Still no? PowerPoint.</li>
+        <li>Can't see Slide Size? Make the PowerPoint window wider: it hides at the right-hand end of the Design tab.</li>
+        <li>Using PowerPoint in the browser (office.com)? The steps are the same, and it saves by itself.</li>
       </ul>
     </div>
-    <label class="field"><span>I'm making my poster in:</span>
-      <select id="tool"><option value="">Choose...</option><option>Canva</option><option>PowerPoint</option></select>
+    <label class="field"><span>Tick when your slide is A4 portrait and saved:</span>
+      <span style="font-weight:400"><input type="checkbox" id="setupOk" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px">My slide is A4 portrait and saved with my name</span>
     </label>
 
     <h3>Step 3: Plan your words</h3>
@@ -266,40 +269,23 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 
   <!-- MISSION 4 -->
   <section class="card mission" id="m4">
-    <div class="mhead"><span class="mnum">Mission 4</span><h2>Design your poster</h2><span class="mins">About 24 minutes</span><span class="tick">✔ Done</span></div>
+    <div class="mhead"><span class="mnum">Mission 4</span><h2>Design your poster</h2><span class="mins">About 19 minutes</span><span class="tick">✔ Done</span></div>
     <p>This is the big one. Make an <b>A4 portrait poster</b> using your plan from Mission 3. Your words are here so you can copy them across:</p>
     <div class="tip-box" id="planEcho"><i>Your plan from Mission 3 will show here.</i></div>
 
-    <div class="tabs" id="toolTabs"><button data-t="Canva">How to in Canva</button><button data-t="PowerPoint">How to in PowerPoint</button></div>
-    <div class="tabpane" id="paneCanva">
+    <div class="tabpane" style="border-radius:12px">
       <ol class="steps">
-        <li>On the Canva home page, click <b>Create</b> (or <b>Create a design</b>), type <b>Poster</b> and choose <b>Poster (Portrait)</b>.</li>
-        <li>Start from blank, or pick a template from the left. <b>If you use a template, you must change it</b> so it follows today's rules: most templates use too many fonts.</li>
-        <li><b>Text</b> (left side) adds headings and body text. <b>Elements</b> adds shapes, icons and pictures. Click anything, then use the bar along the top to change its font, size or colour.</li>
-        <li>Canva shows <b>guide lines</b> when things line up. Use them for alignment.</li>
-        <li>When you've finished: click <b>Share</b> (top right), then <b>Download</b>. Choose <b>PNG</b> and click <b>Download</b>. Then do it again choosing <b>PDF Standard</b>.</li>
-      </ol>
-      <div class="warn-box"><b>If it doesn't work:</b>
-        <ul style="margin:6px 0 0">
-          <li>Items with a <b>crown</b> are paid (Pro). Avoid them, or your download will have a watermark or ask you to pay.</li>
-          <li>Download did nothing? Check your <b>Downloads</b> folder, then try again. Still nothing? Take a screenshot with <b>Windows key + Shift + S</b> and paste it into Word.</li>
-          <li>Lost your design? Canva saves as you go. Go to the Canva home page and look under <b>Recent designs</b>.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tabpane" id="panePowerPoint" style="display:none">
-      <ol class="steps">
-        <li>Make the slide poster shaped: <b>Design</b> tab, <b>Slide Size</b>, <b>Custom Slide Size</b>. Choose <b>A4 Paper</b> and <b>Portrait</b>, click <b>OK</b>, then <b>Ensure Fit</b>.</li>
-        <li>Delete the boxes already on the slide. Add your own with <b>Insert</b>: <b>Text Box</b>, <b>Shapes</b>, <b>Icons</b> or <b>Pictures</b>.</li>
+        <li>Add things with the <b>Insert</b> tab: <b>Text Box</b>, <b>Shapes</b>, <b>Icons</b> and <b>Pictures</b> (<b>Stock Images</b> has free photos and illustrations).</li>
         <li>Background colour: <b>Design</b>, <b>Format Background</b>. Shape colour: click the shape, then <b>Shape Format</b>, <b>Shape Fill</b>.</li>
-        <li>For alignment, select several items, then <b>Shape Format</b>, <b>Align</b>. PowerPoint also shows red guide lines when things line up.</li>
-        <li>When you've finished: <b>File</b>, <b>Save As</b>, and save it with your name in the file name, e.g. <b>Sam Smith poster</b>.</li>
+        <li>Fonts: click a text box, then pick the font and size on the <b>Home</b> tab. Two fonts only!</li>
+        <li>Alignment: select several items, then <b>Shape Format</b>, <b>Align</b>. PowerPoint also shows red guide lines when things line up.</li>
+        <li>Press <b>Ctrl + S</b> every few minutes.</li>
       </ol>
       <div class="warn-box"><b>If it doesn't work:</b>
         <ul style="margin:6px 0 0">
-          <li>Can't find Slide Size? It's at the far right of the <b>Design</b> tab.</li>
           <li>Text box keeps resizing? Drag its corner handles, not the middle ones.</li>
-          <li>Can't save? Save it to <b>OneDrive</b>, or upload the file straight into the Teams assignment.</li>
+          <li>Something is hidden behind a shape? Right-click the shape, <b>Send to Back</b>.</li>
+          <li>Made a mess? <b>Ctrl + Z</b> undoes it.</li>
         </ul>
       </div>
     </div>
@@ -307,7 +293,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <div class="gold-box"><b>Rules for your poster</b>
       <ul style="margin:6px 0 0">
         <li>No photos of yourself, your friends or anyone you know, and no real names. Use icons, shapes and stock pictures.</li>
-        <li><b>AI tools:</b> Canva has AI tools that can make pictures or suggest designs. You can try one, but <b>you</b> make the final choices, and you must say you used it in Mission 5.</li>
+        <li><b>AI tools:</b> PowerPoint's <b>Designer</b> (on the Design tab) can suggest layouts. You can try it, but <b>you</b> make the final choices, and you must say you used it in Mission 7.</li>
       </ul>
     </div>
 
@@ -326,10 +312,40 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <div class="proof" id="check4"></div>
   </section>
 
-  <!-- MISSION 5 -->
+  <!-- MISSION 5: PEER FEEDBACK -->
+  <section class="card mission" id="pf">
+    <div class="mhead"><span class="mnum">Mission 5</span><h2>Peer feedback</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Professional designers always get a second opinion. Pair up with the person next to you and <b>swap seats</b>. Look at your partner's poster on their screen, then fill in this form <b>on their computer</b> about their poster. Then swap back and read what they wrote about yours.</p>
+    <div class="tip-box"><b>Be kind, be specific, be helpful.</b> "It's good" doesn't help anyone. "The headline is too small to read from the back" does. Use the design words.</div>
+    <label class="field"><span>Reviewer's first name (the person giving the feedback)</span><input id="pfName" maxlength="40"></label>
+    <div id="pfRates"></div>
+    <label class="field"><span>What went well (one thing, using a design word)</span><input id="pfWWW" maxlength="200"></label>
+    <label class="field"><span>Even better if (one thing to change, using a design word)</span><input id="pfEBI" maxlength="200"></label>
+    <button class="btn" id="pfDone">Save the feedback</button>
+    <div class="fb" id="pfFb"></div>
+  </section>
+
+  <!-- MISSION 6: MAKE IT BETTER -->
+  <section class="card mission" id="imp">
+    <div class="mhead"><span class="mnum">Mission 6</span><h2>Make it better</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Now act on the feedback. You'll keep your first version so you can show the difference: a <b>before</b> and an <b>after</b>.</p>
+    <div class="tip-box" id="pfEcho"><i>Your partner's feedback from Mission 5 will show here.</i></div>
+    <ol class="steps">
+      <li>In the slide list on the left of PowerPoint, <b>right-click</b> your poster and choose <b>Duplicate Slide</b>.</li>
+      <li><b>Leave slide 1 alone</b>: that's your before. Make your changes on <b>slide 2</b>: that's your after.</li>
+      <li>Fix the Even better if, plus anything rated Nearly or Needs work.</li>
+      <li>Press <b>Ctrl + S</b> to save.</li>
+    </ol>
+    <label class="field"><span>Change 1: what did you change, and which design rule does it help?</span><input id="ch1" maxlength="200" placeholder="I made the headline bigger and darker for more contrast."></label>
+    <label class="field"><span>Change 2</span><input id="ch2" maxlength="200"></label>
+    <button class="btn" id="impDone">Save my changes</button>
+    <div class="fb" id="impFb"></div>
+  </section>
+
+  <!-- MISSION 7 -->
   <section class="card mission" id="m5">
-    <div class="mhead"><span class="mnum">Mission 5</span><h2>Explain your choices</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
-    <p>Professional designers explain why they made each choice. Write <b>three sentences</b> about your poster. Use at least <b>two</b> of these design words: <b>contrast, repetition, alignment, proximity</b>. The sentence starters are there to help.</p>
+    <div class="mhead"><span class="mnum">Mission 7</span><h2>Explain your choices</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <p>Professional designers explain why they made each choice. Write <b>three sentences</b> about your finished poster (your after). Use at least <b>two</b> of these design words: <b>contrast, repetition, alignment, proximity</b>. The sentence starters are there to help.</p>
     <label class="field"><span>Sentence 1</span><textarea id="w1" placeholder="I made my headline stand out by... This uses contrast because..."></textarea></label>
     <label class="field"><span>Sentence 2</span><textarea id="w2" placeholder="I kept my poster consistent by using the same..."></textarea></label>
     <label class="field"><span>Sentence 3</span><textarea id="w3" placeholder="I grouped / lined up... so that..."></textarea></label>
@@ -342,9 +358,9 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <div class="fb" id="writeFb"></div>
   </section>
 
-  <!-- MISSION 6 -->
+  <!-- MISSION 8 -->
   <section class="card mission" id="m6">
-    <div class="mhead"><span class="mnum">Mission 6</span><h2>Final quiz</h2><span class="mins">About 4 minutes</span><span class="tick">✔ Done</span></div>
+    <div class="mhead"><span class="mnum">Mission 8</span><h2>Final quiz</h2><span class="mins">About 3 minutes</span><span class="tick">✔ Done</span></div>
     <p>Six questions on everything from today. Score 5 or more for the Quiz Champion trophy. One try at each.</p>
     <div id="quiz6"></div>
     <div class="score" id="quiz6score"></div>
@@ -353,10 +369,10 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
   <!-- EXTENSION -->
   <section class="card mission" id="ext" style="border-left-color:var(--gold)">
     <div class="mhead"><span class="mnum" style="background:var(--gold);color:var(--navy)">Extension</span><h2>Finished early?</h2><span class="mins">If you have time</span></div>
-    <p>Do these in order. Make sure you've finished Missions 1 to 6 first.</p>
+    <p>Do these in order. Make sure you've finished Missions 1 to 8 first.</p>
 
     <h3>🛠️ Challenge 1: Notice makeover</h3>
-    <p>This notice breaks every rule. Redesign it in Canva or PowerPoint, keeping all the information. Download or save it and upload it to the Teams assignment too.</p>
+    <p>This notice breaks every rule. Redesign it on a new PowerPoint slide (add it to the end of your poster file), keeping all the information.</p>
     <div class="notice" aria-label="A badly designed notice">
       <div style="text-align:right;font-family:'Courier New',monospace;color:#888">chess club!!!</div>
       <div style="font-family:Georgia,serif;color:#c33;margin:10px 0 10px 40px">Everyone welcome, beginners too</div>
@@ -375,8 +391,22 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <button class="btn gold" id="extADone">I've finished my makeover</button>
     <div class="fb" id="extAFb"></div>
 
-    <h3>🔎 Challenge 2: Design detective (PowerPoint)</h3>
-    <p>Find a poster, advert or website banner that you think is well designed (keep it school appropriate). Take a screenshot with <b>Windows key + Shift + S</b> and paste it onto a PowerPoint slide. Save the file with your name in it and upload it to the Teams assignment. Your slide should:</p>
+    <h3>🕵️ Challenge 2: Hidden logos</h3>
+    <p>Lots of famous logos hide a second meaning. Designers do it on purpose so you remember the brand. Open the article and hunt for these:</p>
+    <p><button class="btn alt" id="openLogos">Open the hidden logos article in a new tab</button></p>
+    <div id="logoQuiz"></div>
+    <div class="score" id="logoScore"></div>
+    <p><b>Now design your own.</b> On a new slide, design a logo for your campaign with a hidden meaning: a shape inside a letter, a symbol in the space between things, or a number tucked in. Keep it simple: two colours, one font.</p>
+    <ul class="extlist" data-x="c">
+      <li><label><input type="checkbox"> my logo has the campaign name or initials</label></li>
+      <li><label><input type="checkbox"> it hides a second meaning</label></li>
+      <li><label><input type="checkbox"> I've added a text box explaining the hidden meaning</label></li>
+    </ul>
+    <button class="btn gold" id="extCDone">I've finished my logo</button>
+    <div class="fb" id="extCFb"></div>
+
+    <h3>🔎 Challenge 3: Design detective</h3>
+    <p>Find a poster, advert or website banner that you think is well designed (keep it school appropriate). Take a screenshot with <b>Windows key + Shift + S</b> and paste it onto a new slide at the end of your poster file. Your slide should:</p>
     <ul class="extlist" data-x="b">
       <li><label><input type="checkbox"> show the screenshot, with where you found it</label></li>
       <li><label><input type="checkbox"> have four labels with arrows, one for each rule: contrast, repetition, alignment, proximity</label></li>
@@ -392,7 +422,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     <h2>🎓 Hand it in</h2>
     <p>Make sure your name and form are filled in at the top. Then upload <b>two things</b> to the Teams assignment:</p>
     <ol class="steps">
-      <li><b>Your poster:</b> the PNG and PDF from Canva, or your PowerPoint file.</li>
+      <li><b>Your PowerPoint file:</b> with your before and after slides (and any extension slides).</li>
       <li><b>Your certificate:</b> download it with the button below.</li>
     </ol>
     <p>Then click <b>Hand in</b>.</p>
@@ -402,7 +432,7 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
     </div>
     <div class="fb" id="finMsg"></div>
     <p style="font-size:.9rem;color:var(--grey)">If the download doesn't work, click <b>Copy my results instead</b> and paste them into the assignment, or take a screenshot with <b>Windows key + Shift + S</b>.</p>
-    <canvas id="certPreview" width="1200" height="1000" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px"></canvas>
+    <canvas id="certPreview" width="1200" height="1150" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px"></canvas>
     <textarea id="summary" readonly aria-label="Your results as text"></textarea>
   </section>
 
@@ -414,11 +444,11 @@ footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30p
 <script>
 (function(){
 "use strict";
-var KEY = "mr-y8-df-design-basics-v1";
+var KEY = "mr-y8-df-design-basics-v2";
 var S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-S.t = S.t || {}; S.h = S.h || {}; S.s2 = S.s2 || {}; S.q6 = S.q6 || {}; S.plan = S.plan || {}; S.w = S.w || {}; S.bt = S.bt || {}; S.xt = S.xt || {}; S.dc = S.dc || {};
+S.t = S.t || {}; S.h = S.h || {}; S.s2 = S.s2 || {}; S.q6 = S.q6 || {}; S.plan = S.plan || {}; S.w = S.w || {}; S.bt = S.bt || {}; S.xt = S.xt || {}; S.dc = S.dc || {}; S.pf = S.pf || {}; S.imp = S.imp || {}; S.lq = S.lq || {};
 function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 
@@ -429,7 +459,7 @@ if (embedded || /Teams|Electron/i.test(navigator.userAgent)) $("teamsBanner").cl
 $("copyLink").onclick = function(){
   copyText(location.href, function(ok){ $("copyLinkMsg").textContent = ok ? "Copied. Paste it into Edge." : "Copy didn't work. Select the address and copy it."; });
 };
-$("openCanva").onclick = function(){ window.open("https://www.canva.com/", "_blank", "noopener"); };
+$("openLogos").onclick = function(){ window.open("https://www.thebrandingjournal.com/2023/04/logos-hidden-meanings/", "_blank", "noopener"); };
 
 /* ---------- name and form ---------- */
 $("nm").value = S.name || ""; $("fm").value = S.form || "";
@@ -442,10 +472,13 @@ var TROPHIES = [
   ["rules", "📏", "Rule Keeper", "Finish The rules of design"],
   ["plan", "📝", "Planner", "Save your poster plan"],
   ["poster", "🖼️", "Poster Pro", "Pass the design check on your poster"],
+  ["feedback", "🤝", "Feedback Friend", "Get peer feedback on your poster"],
+  ["better", "✨", "Second Draft", "Make your poster better using the feedback"],
   ["explain", "💬", "Design Explainer", "Explain your design choices"],
   ["champ", "🏅", "Quiz Champion", "Score 5 or more in the final quiz"],
-  ["done", "🚀", "Mission Complete", "Finish Missions 1 to 6"],
+  ["done", "🚀", "Mission Complete", "Finish Missions 1 to 8"],
   ["makeover", "🛠️", "Makeover Master", "Finish the notice makeover (extension)"],
+  ["logo", "🕵️", "Logo Sleuth", "Design a logo with a hidden meaning (extension)"],
   ["detective", "🔎", "Design Detective", "Finish the design detective slide (extension)"]
 ];
 var shelf = $("shelf");
@@ -674,8 +707,8 @@ function drawIdeas(){
     '<div style="margin-top:6px"><b style="font-size:.9rem">Headlines</b><ul class="ideas">' + li(I.heads) + '</ul><b style="font-size:.9rem">Tips</b><ul class="ideas">' + li(I.tips) + '</ul><b style="font-size:.9rem">Calls to action</b><ul class="ideas">' + li(I.cta) + "</ul></div>";
 }
 drawIdeas();
-$("tool").value = S.plan.tool || "";
-$("tool").onchange = function(){ S.plan.tool = this.value; save(); showTool(this.value); drawCert(); };
+$("setupOk").checked = !!S.plan.setup;
+$("setupOk").onchange = function(){ S.plan.setup = this.checked; save(); };
 var PF = {pHead: "head", pT1: "t1", pT2: "t2", pT3: "t3", pCTA: "cta"};
 Object.keys(PF).forEach(function(id){ $(id).value = S.plan[PF[id]] || ""; $(id).oninput = function(){ S.plan[PF[id]] = this.value.trim(); save(); drawEcho(); }; });
 function words(t){ return (t || "").trim().split(/\s+/).filter(Boolean).length; }
@@ -683,7 +716,7 @@ $("planDone").onclick = function(){
   var fb = $("planFb"), p = S.plan;
   function no(m){ fb.className = "fb no"; fb.textContent = "✘ " + m; }
   if (!p.camp) return no("Pick a campaign in Step 1.");
-  if (!p.tool) return no("Choose Canva or PowerPoint in Step 2.");
+  if (!p.setup) return no("Set up your PowerPoint slide in Step 2 and tick the box.");
   if (!p.head) return no("Write a headline.");
   if (words(p.head) > 8) return no("Your headline has " + words(p.head) + " words. Cut it to 8 or fewer: short headlines are easier to read.");
   if (!p.t1 || !p.t2 || !p.t3) return no("Write all three tips.");
@@ -701,16 +734,6 @@ function drawEcho(){
 drawEcho();
 
 /* ---------- Mission 4: tool tabs, build checklist, design check ---------- */
-function showTool(t){
-  t = t === "PowerPoint" ? "PowerPoint" : "Canva";
-  $("paneCanva").style.display = t === "Canva" ? "block" : "none";
-  $("panePowerPoint").style.display = t === "PowerPoint" ? "block" : "none";
-  var bs = document.querySelectorAll("#toolTabs button");
-  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].dataset.t === t);
-}
-var tb = document.querySelectorAll("#toolTabs button");
-for (var ti = 0; ti < tb.length; ti++) tb[ti].onclick = function(){ showTool(this.dataset.t); };
-showTool(S.plan.tool);
 var bBoxes = document.querySelectorAll(".buildlist input");
 for (var bi = 0; bi < bBoxes.length; bi++) (function(cb, i){
   cb.checked = !!S.bt[i];
@@ -725,7 +748,7 @@ var CHECK = [
   ["Where are your three tips?", [["Grouped together in one area", true], ["Spread out all over the poster", false, "Move your tips into one group, with the same style for each (proximity and repetition)."]]],
   ["Do your text boxes line up along an edge or the centre?", [["Yes, they line up", true], ["Some are in random places", false, "Line them up. Use the guide lines that appear when you drag things (alignment)."]]],
   ["Is there space between your content and the edge of the poster?", [["Yes, there's a margin all round", true], ["Some things touch the edge", false, "Move things in from the edges so the poster has room to breathe (whitespace)."]]],
-  ["Have you saved your poster?", [["Yes: downloaded as PNG and PDF from Canva", true], ["Yes: saved my PowerPoint with my name in the file name", true], ["Not yet", false, "Follow the last step in the How to box, then come back."]]]
+  ["Have you saved your poster?", [["Yes: saved with my name in the file name", true], ["Not yet", false, "Press Ctrl + S. If it asks, save to OneDrive with your name in the file name."]]]
 ];
 (function buildCheck(){
   var box = $("check4");
@@ -765,7 +788,53 @@ var CHECK = [
   if (S.checked4) lock();
 })();
 
-/* ---------- Mission 5: explain choices ---------- */
+/* ---------- Mission 5: peer feedback ---------- */
+var RATES = ["Spot on", "Nearly", "Needs work"];
+(function(){
+  var h = "";
+  RULES.forEach(function(r, i){
+    h += '<label class="field"><span>' + r + '</span><select id="pfr' + i + '"><option value="">Choose...</option>';
+    RATES.forEach(function(x){ h += "<option>" + x + "</option>"; });
+    h += "</select></label>";
+  });
+  $("pfRates").innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px">' + h + "</div>";
+  RULES.forEach(function(r, i){ var s = $("pfr" + i); s.value = S.pf["r" + i] || ""; s.onchange = function(){ S.pf["r" + i] = this.value; save(); }; });
+})();
+[["pfName", "name"], ["pfWWW", "www"], ["pfEBI", "ebi"]].forEach(function(f){ $(f[0]).value = S.pf[f[1]] || ""; $(f[0]).oninput = function(){ S.pf[f[1]] = this.value.trim(); save(); }; });
+$("pfDone").onclick = function(){
+  var fb = $("pfFb");
+  function no(m){ fb.className = "fb no"; fb.textContent = "✘ " + m; }
+  if (!S.pf.name) return no("Put the reviewer's first name in.");
+  for (var i = 0; i < RULES.length; i++) if (!S.pf["r" + i]) return no("Rate the poster on " + RULES[i].toLowerCase() + ".");
+  if (words(S.pf.www) < 4) return no("Write a bit more for What went well: say what and why.");
+  if (words(S.pf.ebi) < 4) return no("Write a bit more for Even better if: say what to change.");
+  S.pfDone = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Feedback saved. Swap back to your own seat, read it, then go to Mission 6.";
+  done("pf"); award("feedback"); drawCert();
+};
+if (S.pfDone) { $("pfFb").className = "fb ok"; $("pfFb").textContent = "✔ Feedback saved. You can still change it."; }
+
+/* ---------- Mission 6: make it better ---------- */
+function drawPfEcho(){
+  if (!S.pfDone) { $("pfEcho").innerHTML = "<i>Your partner's feedback from Mission 5 will show here.</i>"; return; }
+  var r = RULES.map(function(x, i){ return x + ": <b>" + esc(S.pf["r" + i]) + "</b>"; }).join(" · ");
+  $("pfEcho").innerHTML = "<b>Feedback from " + esc(S.pf.name) + "</b><br>" + r + "<br>What went well: " + esc(S.pf.www) + "<br><b>Even better if: " + esc(S.pf.ebi) + "</b>";
+}
+drawPfEcho();
+[["ch1", "c1"], ["ch2", "c2"]].forEach(function(f){ $(f[0]).value = S.imp[f[1]] || ""; $(f[0]).oninput = function(){ S.imp[f[1]] = this.value.trim(); save(); }; });
+$("impDone").onclick = function(){
+  var fb = $("impFb");
+  function no(m){ fb.className = "fb no"; fb.textContent = "✘ " + m; }
+  if (words(S.imp.c1) < 5) return no("Describe change 1: what you changed and which rule it helps.");
+  if (words(S.imp.c2) < 5) return no("Describe change 2 as well.");
+  if (S.imp.c1.toLowerCase() === S.imp.c2.toLowerCase()) return no("Your two changes are the same. Make a second, different change.");
+  S.impDone = true; save();
+  fb.className = "fb ok"; fb.textContent = "✔ Saved. Slide 1 is your before, slide 2 is your after.";
+  done("imp"); award("better"); drawCert();
+};
+if (S.impDone) { $("impFb").className = "fb ok"; $("impFb").textContent = "✔ Saved. You can still change it."; }
+
+/* ---------- Mission 7: explain choices ---------- */
 var WF = ["w1", "w2", "w3", "w4", "wAIwhat"];
 WF.forEach(function(k){ $(k).value = S.w[k] || ""; $(k).oninput = function(){ S.w[k] = this.value.trim(); save(); }; });
 $("wAI").value = S.w.ai || "";
@@ -792,14 +861,14 @@ $("writeDone").onclick = function(){
 };
 if (S.wrote) { $("writeFb").className = "fb ok"; $("writeFb").textContent = "✔ Saved. You can still change it and save again."; }
 
-/* ---------- Mission 6: quiz (first option is right; shuffled when shown) ---------- */
+/* ---------- Mission 8: quiz (first option is right; shuffled when shown) ---------- */
 var QUIZ6 = [
   ["What's the most fonts you should use on a poster?", ["Two: one for headings and one for everything else", "One for every line", "As many as possible, to make it fun", "Five"], "Two fonts keeps a design looking consistent. That's repetition."],
   ["In the 60-30-10 rule, what is the 10% colour for?", ["An accent: the small bits you want to pop", "The background", "All of the text", "Nothing: it's left blank"], "60% main colour, 30% second colour, 10% accent for highlights."],
   ["What is whitespace?", ["Empty space that gives a design room to breathe", "Any part of a design that is coloured white", "A mistake where you forgot to add something", "The border printed round a poster"], "Whitespace doesn't have to be white. It's the empty space between and around things."],
   ["Making the most important thing the most noticeable is called...", ["hierarchy", "proximity", "repetition", "alignment"], "Hierarchy usually means a big, bold headline."],
   ["Putting the date, time and place together in one box uses which rule?", ["Proximity", "Contrast", "Repetition", "Alignment"], "Proximity: things that belong together go together."],
-  ["You use a Canva AI tool to make a picture for your poster. What should you do?", ["Make the final choices yourself and say that you used AI", "Pretend you drew it yourself", "Let the AI design the whole poster", "Nothing: AI pictures don't count"], "AI can help, but the design decisions are yours, and being honest about using it matters."]
+  ["PowerPoint's Designer suggests a layout for your poster. What should you do?", ["Make the final choices yourself and say that you used it", "Pretend you designed it all yourself", "Let it design the whole poster", "Nothing: AI suggestions don't count"], "AI can help, but the design decisions are yours, and being honest about using it matters."]
 ];
 function buildQuiz(box, qs, store, onDone){
   box.innerHTML = "";
@@ -858,11 +927,23 @@ function extButton(btn, fbId, list, flag, trophy, msg){
   };
   if (S[flag]) { $(fbId).className = "fb ok"; $(fbId).textContent = "✔ " + msg; }
 }
-extButton("extADone", "extAFb", "a", "extA", "makeover", "Great makeover. Upload it to the Teams assignment with your poster.");
-extButton("extBDone", "extBFb", "b", "extB", "detective", "Nice detective work. Upload your PowerPoint to the Teams assignment too.");
+var LOGOQ = [
+  ["FedEx: what is hidden in the white space between the E and the x?", ["An arrow, for speed and moving forward", "A box, for parcels", "A smiley face", "The number 1"], "The arrow is made from the gap between the letters: a clever use of whitespace."],
+  ["Amazon: what does the orange arrow under the word show?", ["A smile, and that they sell everything from a to z", "A river, like the Amazon", "A delivery van's route", "A price going down"], "The arrow runs from the a to the z, and it doubles as a smile."],
+  ["Baskin-Robbins: what number is hidden in the pink parts of the BR?", ["31, for their 31 flavours", "1, for number one", "50, for their 50th birthday", "7, for seven days a week"], "The pink parts of the B and R make 31: one ice cream flavour for every day of the month."],
+  ["Wendy's: what word did people spot in the frill of Wendy's collar?", ["MOM", "EAT", "YUM", "WOW"], "Wendy's said it wasn't planned, but people loved the idea of home cooking it suggested."]
+];
+buildQuiz($("logoQuiz"), LOGOQ, S.lq, function(){
+  var r = quizScore(LOGOQ, S.lq);
+  $("logoScore").textContent = "Score: " + r.s + " / " + LOGOQ.length + (r.n < LOGOQ.length ? " so far" : "");
+});
+(function(){ var r = quizScore(LOGOQ, S.lq); if (r.n) $("logoScore").textContent = "Score: " + r.s + " / " + LOGOQ.length + (r.n < LOGOQ.length ? " so far" : ""); })();
+extButton("extADone", "extAFb", "a", "extA", "makeover", "Great makeover. It'll be handed in with your poster file.");
+extButton("extCDone", "extCFb", "c", "extC", "logo", "Sneaky! Your logo will be handed in with your poster file.");
+extButton("extBDone", "extBFb", "b", "extB", "detective", "Nice detective work. It'll be handed in with your poster file.");
 
 /* ---------- completion ---------- */
-var MISSIONS = ["m1", "m2", "m3", "m4", "m5", "m6"];
+var MISSIONS = ["m1", "m2", "m3", "m4", "pf", "imp", "m5", "m6"];
 function done(id){ S["done_" + id] = true; save(); $(id).classList.add("done"); checkComplete(); }
 function checkComplete(){
   if (MISSIONS.every(function(m){ return S["done_" + m]; }) && !S.t.done) award("done");
@@ -877,40 +958,44 @@ function results(){
   return {r6: r6, got: got, ms: ms};
 }
 function drawCert(){
-  var c = $("certPreview"), g = c.getContext("2d"), R = results(), W = 1200, H = 1000;
+  var c = $("certPreview"), g = c.getContext("2d"), R = results(), W = 1200, H = 1150;
   g.fillStyle = "#0B2545"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#fff"; roundRect(g, 30, 30, W - 60, H - 60, 28); g.fill();
   g.strokeStyle = "#F2B84B"; g.lineWidth = 8; roundRect(g, 50, 50, W - 100, H - 100, 22); g.stroke();
   g.textAlign = "center"; g.fillStyle = "#13457A";
-  g.font = "700 30px Lexend, Arial, sans-serif"; g.fillText("Design Basics Mission Control", 600, 125);
-  g.fillStyle = "#0B2545"; g.font = "700 56px Lexend, Arial, sans-serif"; g.fillText("Certificate of Achievement", 600, 195);
-  g.fillStyle = "#1D6FB8"; g.font = "700 44px Lexend, Arial, sans-serif"; g.fillText(fit(g, (S.name || "Your name here") + (S.form ? "  (" + S.form + ")" : ""), 1040), 600, 270);
-  g.fillStyle = "#14213D"; g.font = "400 25px Lexend, Arial, sans-serif";
-  g.fillText(fit(g, "Campaign: " + (S.plan.camp || "not chosen") + "     Made in: " + (S.plan.tool || "not chosen"), 1040), 600, 325);
-  g.fillText("Missions completed: " + R.ms + " of 6     Final quiz: " + R.r6.s + " / 6     Trophies: " + R.got.length + " of " + TROPHIES.length, 600, 365);
-  g.font = "44px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
-  TROPHIES.forEach(function(t, i){ var x = 600 + (i - (TROPHIES.length - 1) / 2) * 92; g.globalAlpha = S.t[t[0]] ? 1 : 0.15; g.fillText(t[1], x, 440); });
+  g.font = "700 30px Lexend, Arial, sans-serif"; g.fillText("Design Basics Mission Control", 600, 120);
+  g.fillStyle = "#0B2545"; g.font = "700 54px Lexend, Arial, sans-serif"; g.fillText("Certificate of Achievement", 600, 186);
+  g.fillStyle = "#1D6FB8"; g.font = "700 42px Lexend, Arial, sans-serif"; g.fillText(fit(g, (S.name || "Your name here") + (S.form ? "  (" + S.form + ")" : ""), 1040), 600, 256);
+  g.fillStyle = "#14213D"; g.font = "400 24px Lexend, Arial, sans-serif";
+  g.fillText(fit(g, "Campaign: " + (S.plan.camp || "not chosen"), 1040), 600, 306);
+  g.fillText("Missions completed: " + R.ms + " of 8     Final quiz: " + R.r6.s + " / 6     Trophies: " + R.got.length + " of " + TROPHIES.length, 600, 344);
+  g.font = "40px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+  TROPHIES.forEach(function(t, i){ var x = 600 + (i - (TROPHIES.length - 1) / 2) * 80; g.globalAlpha = S.t[t[0]] ? 1 : 0.15; g.fillText(t[1], x, 412); });
   g.globalAlpha = 1;
-  g.font = "400 18px Lexend, Arial, sans-serif"; g.fillStyle = "#55657A";
-  wrapText(g, R.got.map(function(t){ return t[2]; }).join(", ") || "No trophies yet", 600, 480, 1000, 24);
-  // the pupil's design explanation, so the teacher sees their thinking in Teams
-  g.fillStyle = "#13457A"; g.font = "700 23px Lexend, Arial, sans-serif";
-  g.fillText("My design choices", 600, 560);
+  g.font = "400 17px Lexend, Arial, sans-serif"; g.fillStyle = "#55657A";
+  wrapText(g, R.got.map(function(t){ return t[2]; }).join(", ") || "No trophies yet", 600, 450, 1000, 23);
   g.textAlign = "left";
-  var y = 595;
+  var y = 528;
+  function head(t){ g.fillStyle = "#13457A"; g.font = "700 21px Lexend, Arial, sans-serif"; g.fillText(t, 110, y); y += 30; }
+  function body(t, lines){ g.fillStyle = "#14213D"; g.font = "400 18px Lexend, Arial, sans-serif"; y = wrapLeft(g, t, 110, y, 980, 24, lines) + 4; }
+  function none(t){ g.fillStyle = "#55657A"; g.font = "400 18px Lexend, Arial, sans-serif"; g.fillText(t, 110, y); y += 32; }
+  head("Peer feedback" + (S.pfDone ? " from " + S.pf.name : ""));
+  if (S.pfDone) {
+    body(RULES.map(function(x, i){ return x + ": " + S.pf["r" + i]; }).join("   ·   "), 1);
+    body("What went well: " + S.pf.www, 2);
+    body("Even better if: " + S.pf.ebi, 2);
+  } else none("Not done yet (Mission 5)");
+  y += 8; head("What I changed");
+  if (S.impDone) { body("• " + S.imp.c1, 2); body("• " + S.imp.c2, 2); } else none("Not done yet (Mission 6)");
+  y += 8; head("My design choices");
   if (S.wrote) {
-    g.fillStyle = "#14213D"; g.font = "400 19px Lexend, Arial, sans-serif";
-    ["w1", "w2", "w3"].forEach(function(k){ y = wrapLeft(g, "• " + S.w[k], 110, y, 980, 25, 3) + 8; });
-    g.fillStyle = "#13457A"; g.font = "600 19px Lexend, Arial, sans-serif";
-    y = wrapLeft(g, "Even better if: " + S.w.w4, 110, y + 4, 980, 25, 2) + 4;
-    g.fillStyle = "#55657A"; g.font = "400 17px Lexend, Arial, sans-serif";
-    wrapLeft(g, "AI used: " + (S.w.ai === "Yes" ? "Yes. " + S.w.wAIwhat : "No"), 110, y + 4, 980, 23, 1);
-  } else {
-    g.textAlign = "center"; g.fillStyle = "#55657A"; g.font = "400 20px Lexend, Arial, sans-serif";
-    g.fillText("Not written yet (Mission 5)", 600, 610);
-  }
-  g.textAlign = "center"; g.fillStyle = "#55657A"; g.font = "400 18px Lexend, Arial, sans-serif";
-  g.fillText(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) + "  ·  Year 8 Digital Futures", 600, 918);
+    ["w1", "w2", "w3"].forEach(function(k){ body("• " + S.w[k], 2); });
+    body("Even better if: " + S.w.w4, 2);
+    g.fillStyle = "#55657A"; g.font = "400 16px Lexend, Arial, sans-serif";
+    wrapLeft(g, "AI used: " + (S.w.ai === "Yes" ? "Yes. " + S.w.wAIwhat : "No"), 110, y + 2, 980, 22, 1);
+  } else none("Not written yet (Mission 7)");
+  g.textAlign = "center"; g.fillStyle = "#55657A"; g.font = "400 17px Lexend, Arial, sans-serif";
+  g.fillText(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) + "  ·  Year 8 Digital Futures", 600, 1072);
   $("summary").value = summaryText();
 }
 function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -930,13 +1015,16 @@ function summaryText(){
   return "Design Basics Mission Control: Year 8 Digital Futures\n" +
     "Name: " + (S.name || "(not filled in)") + "   Form: " + (S.form || "(not filled in)") + "\n" +
     "Date: " + new Date().toLocaleDateString("en-GB") + "\n" +
-    "Campaign: " + (S.plan.camp || "(not chosen)") + "   Made in: " + (S.plan.tool || "(not chosen)") + "\n" +
-    "Missions completed: " + R.ms + " of 6\n" +
+    "Campaign: " + (S.plan.camp || "(not chosen)") + "\n" +
+    "Missions completed: " + R.ms + " of 8\n" +
     "Final quiz: " + R.r6.s + " / 6\n" +
     "Trophies (" + R.got.length + " of " + TROPHIES.length + "): " + (R.got.map(function(t){ return t[2]; }).join(", ") || "none yet") + "\n" +
+    (S.pfDone ? "Peer feedback from " + S.pf.name + ": " + RULES.map(function(x, i){ return x + " " + S.pf["r" + i]; }).join(", ") + "\n  What went well: " + S.pf.www + "\n  Even better if: " + S.pf.ebi + "\n" : "") +
+    (S.impDone ? "What I changed:\n  " + S.imp.c1 + "\n  " + S.imp.c2 + "\n" : "") +
     (S.wrote ? "My design choices:\n  " + w.w1 + "\n  " + w.w2 + "\n  " + w.w3 + "\nEven better if: " + w.w4 + "\nAI used: " + (w.ai === "Yes" ? "Yes. " + w.wAIwhat : "No") + "\n" : "") +
-    (S.extA ? "Extension: notice makeover (uploaded with this)\n" : "") +
-    (S.extB ? "Extension: design detective slide (uploaded with this)\n" : "");
+    (S.extA ? "Extension: notice makeover\n" : "") +
+    (S.extC ? "Extension: hidden logo\n" : "") +
+    (S.extB ? "Extension: design detective slide\n" : "");
 }
 function copyText(t, cb){
   function fallback(){ var ta = $("summary"); var old = ta.value; ta.value = t; ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.value = old; cb(ok); }
@@ -954,7 +1042,7 @@ $("dlCert").onclick = function(){
     c.toBlob(function(blob){
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file;
       document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      $("finMsg").className = "fb ok"; $("finMsg").textContent = "✔ Saved as " + file + " (look in your Downloads folder). Upload it with your poster to the Teams assignment and click Hand in.";
+      $("finMsg").className = "fb ok"; $("finMsg").textContent = "✔ Saved as " + file + " (look in your Downloads folder). Upload it with your PowerPoint file to the Teams assignment and click Hand in.";
     });
   } catch (e) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ The download was blocked. Use Copy my results instead."; }
 };
@@ -963,18 +1051,18 @@ $("copySum").onclick = function(){
   drawCert();
   copyText(summaryText(), function(ok){
     $("finMsg").className = "fb " + (ok ? "ok" : "no");
-    $("finMsg").textContent = ok ? "✔ Copied. Paste it into the Teams assignment, upload your poster, and click Hand in." : "✘ Copy didn't work. Select the text in the box below and press Ctrl + C.";
+    $("finMsg").textContent = ok ? "✔ Copied. Paste it into the Teams assignment, upload your PowerPoint file, and click Hand in." : "✘ Copy didn't work. Select the text in the box below and press Ctrl + C.";
   });
 };
 
 /* ---------- restore ---------- */
 MISSIONS.forEach(function(m){ if (S["done_" + m]) $(m).classList.add("done"); });
-if (S.extA || S.extB) $("ext").classList.add("done");
+if (S.extA || S.extB || S.extC) $("ext").classList.add("done");
 hookDone(); s2Done(); q6Done(); drawShelf(); drawCert();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert);
 
 /* ---------- one page at a time ---------- */
-var PAGES = [["start", "Start"], ["m1", "Mission 1"], ["m2", "Mission 2"], ["m3", "Mission 3"], ["m4", "Mission 4"], ["m5", "Mission 5"], ["m6", "Mission 6"], ["ext", "Extension"], ["finish", "Hand it in"]];
+var PAGES = [["start", "Start"], ["m1", "Mission 1"], ["m2", "Mission 2"], ["m3", "Mission 3"], ["m4", "Mission 4"], ["pf", "Mission 5"], ["imp", "Mission 6"], ["m5", "Mission 7"], ["m6", "Mission 8"], ["ext", "Extension"], ["finish", "Hand it in"]];
 var stepper = document.createElement("nav"); stepper.className = "stepper"; stepper.setAttribute("aria-label", "Pages");
 document.querySelector(".shelf").appendChild(stepper);
 PAGES.forEach(function(pg, i){
@@ -1006,7 +1094,8 @@ function go(i){
   S.page = i; save();
   PAGES.forEach(function(pg, j){ $(pg[0]).classList.toggle("on", j === i); });
   if (PAGES[i][0] === "finish") drawCert();
-  if (PAGES[i][0] === "m4") { drawEcho(); showTool(S.plan.tool); }
+  if (PAGES[i][0] === "m4") drawEcho();
+  if (PAGES[i][0] === "imp") drawPfEcho();
   drawSteps();
   window.scrollTo(0, 0);
 }
