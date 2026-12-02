@@ -21,7 +21,7 @@ SECTIONS = {
     "ks3/": ["year-7/", "year-8/", "year-9/"],
     "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html"],
     "ks3/year-8/": ["storage-through-time.html", "bitbot-robot-brain-challenges.html", "bitbot-mission-control.html"],
-    "ks3/year-9/": ["escape-the-dungeon-1.html", "escape-the-dungeon-2.html", "escape-the-dungeon-3.html", "heroes-dictionary.html", "python-rescue.html"],
+    "ks3/year-9/": ["escape-the-dungeon-1.html", "escape-the-dungeon-2.html", "escape-the-dungeon-3.html", "heroes-dictionary.html", "python-rescue.html", "neko-christmas.html"],
     "ks4/": ["pseudocode-playground.html", "neko-cafe.html", "pocket-pet.html", "station-x.html", "crystal-caves.html", "dungeon-architect.html", "../ks5/robot-game-procedural.html", "sorting-visualiser.html", "bitmap-images.html", "gcse-jeopardy.html"],
     "digital-futures/": ["year-8/", "year-9/"],
     "digital-futures/year-8/": ["fact-check-challenge.html", "design-basics-mission-control.html"],
