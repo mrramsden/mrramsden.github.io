@@ -1,5 +1,5 @@
 /* ---------------- state ---------------- */
-const KEY = "nekoChristmasY9.v1";
+const KEY = PAGE.key;
 const fresh = () => ({code: {}, checked: {}, cover: {}, predict: {}, hints: {}, self: {}, name: ""});
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
@@ -43,12 +43,12 @@ function renderBoard(toCert){
   page.innerHTML = "";
   page.appendChild(el(`<section class="hero">
     <div class="herocat">${ART.cat}</div>
-    <div><p class="eyebrow">Year 9 Python</p><h1>Neko Neko Café <span>Christmas Rush</span></h1>
-    <p>It's the busiest week of the year and the cats have their tinsel on. You're the new kitchen crew. Twelve coding jobs across four shifts: Lesson 1 is the morning, Lesson 2 is the afternoon.</p></div>
+    <div><p class="eyebrow">${esc(PAGE.eyebrow)}</p><h1>Neko Neko Café <span>${esc(PAGE.subtitle)}</span></h1>
+    <p>${esc(PAGE.intro)}</p></div>
   </section>`));
   page.appendChild(el(`<div class="howto">
     <div><b>${IC.play} Write and run</b>Type your Python in the box and press Run. Test it with different answers, not just one.</div>
-    <div><b>${IC.check} Check my code</b>When you think it works, press Check my code. I'll test it with my own customers, some of them awkward.</div>
+    <div><b>${IC.check} Check my code</b>${esc(PAGE.checkText)}</div>
     <div><b>${IC.star} Festive extras</b>Pass a job to unlock its festive extra. Stuck? Each job has two hints. Try the first one before the second.</div>
   </div>`));
   page.appendChild(el(`<div class="prog">
@@ -102,7 +102,7 @@ function certificate(nDone, nExt){
       <p>This certifies that</p>
       <p class="certname">${esc(S.name) || "&nbsp;"}</p>
       <p>survived the Christmas Rush, completing all ${CARDS.length} Python jobs<br>and ${nExt} festive extra${nExt === 1 ? "" : "s"}.</p>
-      <p class="certskills">print · input · if, elif and else · for and while loops · lists · subroutines</p>
+      <p class="certskills">${esc(PAGE.certSkills)}</p>
       <p class="certdate">${today}</p>
     </div></section>`);
   const inp = w.querySelector("input");
@@ -203,8 +203,8 @@ function extPanel(c){
 /* ---------------- save and load progress files ---------------- */
 document.getElementById("saveprog").addEventListener("click", () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: "neko-christmas", v: 1, saved: new Date().toISOString(), state: S}, null, 1)], {type: "application/json"}));
-  a.download = "neko-christmas-progress.json"; document.body.appendChild(a); a.click();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: PAGE.app, v: 1, saved: new Date().toISOString(), state: S}, null, 1)], {type: "application/json"}));
+  a.download = PAGE.app + "-progress.json"; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast("Progress saved to your Downloads. Keep it somewhere safe for next lesson.");
 });
@@ -214,7 +214,7 @@ loader.addEventListener("change", () => {
   const f = loader.files[0]; if (!f) return;
   f.text().then(t => {
     const d = JSON.parse(t);
-    if (d.app !== "neko-christmas" || !d.state) throw new Error("wrong file");
+    if (d.app !== PAGE.app || !d.state) throw new Error("wrong file");
     S = Object.assign(fresh(), d.state); save(); route();
     toast("Progress loaded. Welcome back to the kitchen!");
   }).catch(() => toast("That doesn't look like a Neko Neko Café progress file.", true)).finally(() => loader.value = "");

@@ -1,17 +1,38 @@
-"""Builds Neko Neko Cafe: Christmas Rush (Year 9) into ../ks3/year-9/neko-christmas.html
+"""Builds Neko Neko Cafe: Christmas Rush, both editions.
 
-python3 build_xmas.py
-Content and checks live in xmas_content.py; the page code in base/xmas_app.js and base/xmas_art.js.
-Test with: python3 test_xmas.py, then tests/node_xmas.mjs (real Pyodide) and tests/xmas_ui.py (click-through).
+python3 build_xmas.py        builds both
+python3 build_xmas.py 9      Year 9 only  -> ../ks3/year-9/neko-christmas.html  (content: xmas_content.py)
+python3 build_xmas.py 12     Year 12 only -> ../ks5/neko-christmas.html         (content: xmas12_content.py)
+The page code is shared: base/xmas_app.js and base/xmas_art.js, with each edition's wording in VARIANTS below.
+Test with: python3 test_xmas.py [9|12], then tests/node_xmas.mjs [9|12] (real Pyodide) and tests/xmas_ui.py [9|12] (click-through).
 """
-import json, os, sys
+import importlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from xmas_content import CARDS, SHIFTS
 from runner_patch import runner
 
 W = os.path.join(HERE, "base") + "/"
-OUT = os.path.join(HERE, "..", "ks3", "year-9", "neko-christmas.html")
+
+VARIANTS = {
+    "9": {
+        "content": "xmas_content", "out": ("ks3", "year-9", "neko-christmas.html"), "up": "../../",
+        "title": "Neko Neko Café: Christmas Rush (Year 9 Python)",
+        "home": ("./", "Back to the Year 9 resources", "&larr; Year 9"),
+        "page": {"key": "nekoChristmasY9.v1", "app": "neko-christmas", "eyebrow": "Year 9 Python", "subtitle": "Christmas Rush",
+                 "intro": "It's the busiest week of the year and the cats have their tinsel on. You're the new kitchen crew. Twelve coding jobs across four shifts: Lesson 1 is the morning, Lesson 2 is the afternoon.",
+                 "checkText": "When you think it works, press Check my code. I'll test it with my own customers, some of them awkward.",
+                 "certSkills": "print · input · if, elif and else · for and while loops · lists · subroutines"},
+    },
+    "12": {
+        "content": "xmas12_content", "out": ("ks5", "neko-christmas.html"), "up": "../",
+        "title": "Neko Neko Café: Christmas Rush (Year 12 Python)",
+        "home": ("./", "Back to the A Level resources", "&larr; A Level"),
+        "page": {"key": "nekoChristmasY12.v1", "app": "neko-christmas-y12", "eyebrow": "Year 12 Python", "subtitle": "Christmas Rush: Head Office",
+                 "intro": "Christmas week, and the café has been promoted to its own head office. The cats need proper code this time: every job is a function that returns its answer. Twelve jobs across four shifts: Lesson 1 is the morning, Lesson 2 is the afternoon.",
+                 "checkText": "When you think it works, press Check my code. I'll call your function with my own test data, some of it awkward, and tell you exactly what came back.",
+                 "certSkills": "functions · validation · dictionaries · 2D lists · bubble sort · binary search · recursion · ciphers"},
+    },
+}
 
 
 def jsdump(o):
@@ -30,9 +51,6 @@ icons += """
   upload: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 """
-
-# Page data: everything the browser needs, without the Python check code being any shorter
-cards = [{k: v for k, v in c.items()} for c in CARDS]
 
 css = read("v2.css") + r"""
 /* ================= Neko Neko Cafe: Christmas Rush ================= */
@@ -169,13 +187,19 @@ pre.shaded{background:#fff;color:var(--navy);border:1px solid var(--line);font-f
 }
 """
 
-html = f"""<!DOCTYPE html>
+def build(v):
+    V = VARIANTS[v]
+    mod = importlib.import_module(V["content"])
+    CARDS, SHIFTS = mod.CARDS, mod.SHIFTS
+    cards = [dict(c) for c in CARDS]
+    out = os.path.join(HERE, "..", *V["out"])
+    html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neko Neko Café: Christmas Rush (Year 9 Python)</title>
-<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<title>{V["title"]}</title>
+<link rel="stylesheet" href="{V["up"]}assets/fonts/fonts.css">
 <link rel="icon" href="data:,">
 <style>{css}</style>
 </head>
@@ -183,7 +207,7 @@ html = f"""<!DOCTYPE html>
 <header class="top">
   <div class="brand"><span style="display:inline-flex;width:34px;height:34px;background:#FFFDF8;border-radius:50%;padding:2px">__CAT__</span>
     Neko Neko Café <small>Christmas Rush</small></div>
-  <a class="homelink" href="./" title="Back to the Year 9 resources">&larr; Year 9</a>
+  <a class="homelink" href="{V["home"][0]}" title="{V["home"][1]}">{V["home"][2]}</a>
   <div class="filebar">
     <button class="savebtn" id="saveprog" title="Download your progress to keep for next lesson">__SAVE__ Save progress</button>
     <button id="loadprog" title="Carry on from a progress file you saved">__UPLOAD__ Load progress</button>
@@ -193,7 +217,7 @@ html = f"""<!DOCTYPE html>
 <main id="page"></main>
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
-const SHIFTS = {jsdump(SHIFTS)};
+const PAGE = {jsdump(V["page"])};\nconst SHIFTS = {jsdump(SHIFTS)};
 const CARDS = {jsdump(cards)};
 const RUNTIME_PY = {jsdump(runtime)};
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
@@ -207,11 +231,15 @@ route();
 </body>
 </html>
 """
-cat_small = "<svg" + read("xmas_art.js").split("cat: `<svg", 1)[1].split("</svg>`", 1)[0] + "</svg>"
-html = html.replace("__CAT__", cat_small.replace('viewBox="0 0 120 120"', 'viewBox="0 0 120 120" width="30" height="30"'))
-html = html.replace("__SAVE__", '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-html = html.replace("__UPLOAD__", '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-for bad in ["—", "–"]:
-    assert bad not in html.replace(runtime, "").replace(jsdump(runtime), ""), "dash found in page text"
-open(OUT, "w", encoding="utf-8").write(html)
-print("built", OUT, len(html))
+    cat_small = "<svg" + read("xmas_art.js").split("cat: `<svg", 1)[1].split("</svg>`", 1)[0] + "</svg>"
+    html = html.replace("__CAT__", cat_small.replace('viewBox="0 0 120 120"', 'viewBox="0 0 120 120" width="30" height="30"'))
+    html = html.replace("__SAVE__", '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    html = html.replace("__UPLOAD__", '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    for bad in ["—", "–"]:
+        assert bad not in html.replace(runtime, "").replace(jsdump(runtime), ""), "dash found in page text"
+    open(out, "w", encoding="utf-8").write(html)
+    print("built", out, len(html))
+
+
+for v in (sys.argv[1:] or VARIANTS):
+    build(v)
