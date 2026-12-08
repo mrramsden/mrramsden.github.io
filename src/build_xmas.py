@@ -10,6 +10,7 @@ import importlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from runner_patch import runner
+from add_static import XMAS_BACK
 
 W = os.path.join(HERE, "base") + "/"
 
@@ -207,7 +208,7 @@ def build(v):
 <header class="top">
   <div class="brand"><span style="display:inline-flex;width:34px;height:34px;background:#FFFDF8;border-radius:50%;padding:2px">__CAT__</span>
     Neko Neko Café <small>Christmas Rush</small></div>
-  <a class="homelink" href="{V["home"][0]}" title="{V["home"][1]}">{V["home"][2]}</a>
+  <a class="homelink" href="{V["home"][0]}" title="{V["home"][1]}">{V["home"][2]}</a>{XMAS_BACK}
   <div class="filebar">
     <button class="savebtn" id="saveprog" title="Download your progress to keep for next lesson">__SAVE__ Save progress</button>
     <button id="loadprog" title="Carry on from a progress file you saved">__UPLOAD__ Load progress</button>

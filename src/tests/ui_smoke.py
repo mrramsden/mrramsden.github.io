@@ -18,8 +18,9 @@ from solutions4 import GOOD as G4         # noqa: E402
 
 # section page -> the pages its cards should open
 SECTIONS = {
+    "christmas/": ["../ks3/year-7/operation-present-vault.html", "../ks3/year-9/neko-christmas.html", "../ks5/neko-christmas.html"],
     "ks3/": ["year-7/", "year-8/", "year-9/"],
-    "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html"],
+    "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html", "operation-present-vault.html"],
     "ks3/year-8/": ["storage-through-time.html", "bitbot-robot-brain-challenges.html", "bitbot-mission-control.html"],
     "ks3/year-9/": ["escape-the-dungeon-1.html", "escape-the-dungeon-2.html", "escape-the-dungeon-3.html", "heroes-dictionary.html", "python-rescue.html", "neko-christmas.html"],
     "ks4/": ["pseudocode-playground.html", "neko-cafe.html", "pocket-pet.html", "station-x.html", "crystal-caves.html", "dungeon-architect.html", "../ks5/robot-game-procedural.html", "sorting-visualiser.html", "bitmap-images.html", "gcse-jeopardy.html"],
@@ -69,7 +70,7 @@ async def main(base):
 
         await pg.goto(base)
         cards = await pg.locator("a.card").count()
-        print("welcome page cards:", cards); problems += cards != 4
+        print("welcome page cards:", cards); problems += cards != 5
         await pg.screenshot(path=os.path.join(HERE, "smoke_menu.png"), full_page=True)
         for sec, pages in SECTIONS.items():
             # reach each section page the way a pupil would: by clicking its card on the page above

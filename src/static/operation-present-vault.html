@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Present Vault: Year 7 Christmas Mission</title>
+<meta name="claude:search" content="A one-hour, self-guided Christmas escape-room style lesson for Year 7 Computer Science. Pupils solve six micro:bit recap puzzles (input, process and output, flowcharts, binary, variables, sensors, Caesar cipher), collect code letters, unlock a vault, then take a Christmas quiz and save a certificate. Night-sky header with snow, trophies and festive colours.">
+<meta name="description" content="A one-hour Christmas mission for Year 7: six puzzles recap the micro:bit unit, each one gives a code piece, and the pieces unlock the North Pole present vault.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--ink:#1B2A41;--blue:#1F6FD1;--sky:#5AA9F0;--deep:#0B3C7A;--ice:#EAF3FC;--line:#C9DBF0;--grey:#64748B;--gold:#F2B705;--green:#16A34A;--red:#DC2626;
+--holly:#0F7A43;--berry:#C8102E;
+--basic:#1E90FF;--input:#D400D4;--led:#5C2D91;--vars:#DC143C;--logic:#00A4A6;--math:#9400D3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#F5F9FE;line-height:1.55;font-size:17px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+header.hero{background:linear-gradient(135deg,#07152B,var(--deep));color:#fff;padding:28px 18px 24px;position:relative;overflow:hidden}
+header.hero .wrap{padding-bottom:0;position:relative;z-index:2}
+canvas#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero h1{margin:0 0 6px;font-size:2.1rem;line-height:1.15}
+.hero p{margin:0;color:#D6E6FA;max-width:700px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.who label{font-size:.85rem;color:#D6E6FA;display:flex;flex-direction:column;gap:3px}
+.who input{font:inherit;padding:8px 10px;border-radius:8px;border:0;min-width:200px}
+.banner{background:#FFF7DB;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:18px 0 0;display:none}
+.banner.show{display:block}
+.banner b{color:#7A5A00}
+.shelf{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,31,58,.06)}
+.shelf .wrap{display:flex;align-items:center;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.shelf .lbl{font-weight:700;color:var(--navy);font-size:.9rem;margin-right:4px}
+.troph{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#EEF2F7;filter:grayscale(1);opacity:.45;position:relative;cursor:help;transition:.3s}
+.troph.got{filter:none;opacity:1;background:#FFF4CC;box-shadow:0 0 0 2px var(--gold)}
+.troph .tip{display:none;position:absolute;top:44px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.78rem;padding:6px 9px;border-radius:7px;width:190px;text-align:center;z-index:30}
+.troph:hover .tip,.troph:focus .tip{display:block}
+.count{margin-left:auto;font-weight:700;color:var(--deep)}
+h2{color:var(--navy);margin:0 0 6px;font-size:1.5rem}
+h3{color:var(--deep);margin:22px 0 6px;font-size:1.12rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 0 var(--line)}
+.mission{border-left:8px solid var(--berry)}
+.mission.done{border-left-color:var(--green)}
+.mhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mnum{background:var(--berry);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:.85rem}
+.mission.done .mnum{background:var(--green)}
+.mins{color:var(--grey);font-size:.9rem}
+.tick{margin-left:auto;font-weight:700;color:var(--green);display:none}
+.mission.done .tick{display:inline}
+.recap{display:inline-block;background:var(--ice);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan div{background:var(--ice);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.plan b{display:block;color:var(--navy)}
+.story{background:linear-gradient(135deg,#FFF7F7,#F1FBF5);border:2px solid #F3C6CD;border-radius:14px;padding:14px 18px;margin:12px 0}
+.tip-box{background:var(--ice);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn-box{background:#FFF1F1;border:1px solid #F5C2C2;border-radius:12px;padding:12px 16px;margin:12px 0}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.red{background:var(--berry)}
+.btn:disabled{opacity:.5;cursor:default}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#FBFDFF}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt.right{border-color:var(--green);background:#ECFDF3}
+.opt.wrong{border-color:var(--red);background:#FEF2F2}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:.93rem}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.score{font-weight:700;color:var(--navy);margin-top:10px}
+/* sorting (mission 1) */
+.sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#FBFDFF}
+.sort-row .what{flex:1 1 280px;font-weight:600}
+.pick{font:inherit;font-size:.88rem;font-weight:600;border:2px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.pick.sel{background:var(--deep);border-color:var(--deep);color:#fff}
+.sort-row.ok{border-color:var(--green);background:#ECFDF3}
+.sort-row.no{border-color:var(--red);background:#FEF2F2}
+/* gift tag */
+.tag{display:none;align-items:center;gap:16px;background:#FFFBEA;border:2px dashed var(--gold);border-radius:14px;padding:12px 18px;margin-top:18px}
+.tag.show{display:flex}
+.tag .letter{font-size:2.4rem;font-weight:700;color:var(--berry);background:#fff;border:3px solid var(--berry);border-radius:12px;width:64px;height:64px;display:grid;place-items:center;flex:none}
+.tag .pos{font-family:'JetBrains Mono',Consolas,monospace;font-weight:700;color:var(--deep)}
+/* flowcharts */
+.flow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;text-align:center}
+.flow svg{max-width:100%;height:auto}
+/* binary bulbs */
+.bulbs{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.bulb{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bulb .pv{font-weight:700;color:var(--deep)}
+.led{width:54px;height:54px;border-radius:50%;background:#2A2F3A;border:3px solid #1A1E26;cursor:pointer;transition:.15s}
+.bulb:nth-child(5n+1) .led.on{background:#FF3B30;box-shadow:0 0 18px 4px rgba(255,59,48,.6);border-color:#FF6B60}
+.bulb:nth-child(5n+2) .led.on{background:#F2B705;box-shadow:0 0 18px 4px rgba(242,183,5,.6);border-color:#FFD34D}
+.bulb:nth-child(5n+3) .led.on{background:#16A34A;box-shadow:0 0 18px 4px rgba(22,163,74,.6);border-color:#4ADE80}
+.bulb:nth-child(5n+4) .led.on{background:#1F6FD1;box-shadow:0 0 18px 4px rgba(31,111,209,.6);border-color:#5AA9F0}
+.bulb:nth-child(5n+5) .led.on{background:#D400D4;box-shadow:0 0 18px 4px rgba(212,0,212,.55);border-color:#F472F4}
+.led:disabled{cursor:default}
+.bulb .bit{font-family:'JetBrains Mono',Consolas,monospace;font-size:1.2rem;font-weight:700}
+.wire{height:4px;background:#2F5D3A;border-radius:2px;margin:-34px 0 30px;max-width:330px}
+.round{font-size:1.1rem;font-weight:600;margin:6px 0}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots span{width:16px;height:16px;border-radius:50%;background:#E2E8F0}
+.dots span.g{background:var(--green)}
+input.num,input.txt{font:inherit;width:110px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+input.txt{width:260px;text-transform:uppercase}
+.abc{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:10px 0;font-family:'JetBrains Mono',Consolas,monospace;font-size:.85rem}
+.abc span{background:var(--ice);border-radius:6px;text-align:center;padding:3px 0}
+.abc span b{display:block;color:var(--deep)}
+/* MakeCode style blocks */
+.code{background:#F7F9FC;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-x:auto}
+.stack{display:inline-block;margin:6px 14px 10px 0;vertical-align:top}
+.blk{color:#fff;font-weight:600;font-size:.92rem;padding:7px 12px;border-radius:6px;margin:2px 0;display:inline-block;min-width:150px;white-space:nowrap}
+.blk.ev{border-radius:14px 14px 4px 4px;padding-bottom:4px;display:block}
+.blk .in{margin:5px 0 4px 10px;padding:2px 0}
+.blk .in>.blk{display:block}
+.blk .end{height:10px}
+.slot{display:inline-block;background:#fff;color:var(--ink);border-radius:20px;padding:0 9px;margin:0 3px;font-weight:600}
+.slot.cmp{background:rgba(0,0,0,.18);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.slot.v{background:rgba(255,255,255,.25);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.Basic{background:var(--basic)}.Input{background:var(--input)}.Led{background:var(--led)}.Vars{background:var(--vars)}.Logic{background:var(--logic)}.Math{background:var(--math)}
+.chip{display:inline-block;color:#fff;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;vertical-align:middle}
+.mini{display:inline-grid;grid-template-columns:repeat(5,12px);gap:3px;background:#fff;padding:4px;border-radius:6px;margin:4px 0 2px;vertical-align:middle}
+.mini i{width:12px;height:12px;border-radius:2px;background:#D6DCE6}
+.mini i.on{background:#FF3B30}
+ol.steps{padding-left:22px}
+ol.steps li{margin:8px 0}
+.check-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+/* cipher helper */
+.wheel{background:#0B1F3A;color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.wheel .row{display:flex;gap:3px;font-family:'JetBrains Mono',Consolas,monospace;font-weight:700}
+.wheel .row span{width:26px;text-align:center;padding:3px 0;border-radius:5px;flex:none}
+.wheel .row.top span{background:#1E3A5F}
+.wheel .row.bot span{background:var(--berry)}
+.wheel .lab{font-size:.8rem;color:#D6E6FA;margin:6px 0 3px}
+.wheel .ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.wheel .ctl b{font-size:1.3rem;min-width:30px;text-align:center}
+.secret{font-family:'JetBrains Mono',Consolas,monospace;font-size:1.5rem;font-weight:700;letter-spacing:.12em;background:#FFF1F1;border:2px solid #F3C6CD;color:var(--berry);border-radius:12px;padding:10px 16px;display:inline-block;margin:6px 0}
+.suspects{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.suspects div{background:#FBFDFF;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.suspects div b{display:block;font-size:1rem;color:var(--navy)}
+.suspects .face{font-size:1.8rem}
+/* vault */
+.vault{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.door{width:220px;height:240px;border-radius:18px;background:linear-gradient(145deg,#8A96A8,#4B5563);border:6px solid #374151;position:relative;flex:none;overflow:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.15)}
+.door .dial{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(#E5E7EB,#9CA3AF);border:6px solid #374151;transition:transform 1.2s}
+.door .dial:after{content:"";position:absolute;left:50%;top:6px;width:6px;height:22px;margin-left:-3px;background:var(--berry);border-radius:3px}
+.door .inside{position:absolute;inset:0;display:grid;place-items:center;font-size:4.2rem;background:radial-gradient(#FFF4CC,#F2B705);opacity:0;transition:opacity .8s .9s}
+.door.open .dial{transform:rotate(540deg)}
+.door.open .inside{opacity:1}
+.pieces{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pieces span{background:#FFFBEA;border:2px dashed var(--gold);border-radius:10px;padding:6px 10px;font-weight:700}
+.pieces span.miss{background:#F1F5F9;border-color:#CBD5E1;color:var(--grey);font-weight:600}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.slots label{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;color:var(--deep)}
+.slots input{font:inherit;font-size:1.5rem;font-weight:700;width:52px;height:56px;text-align:center;text-transform:uppercase;border:3px solid var(--line);border-radius:10px}
+.morse{font-family:'JetBrains Mono',Consolas,monospace;font-size:1.4rem;font-weight:700;letter-spacing:.08em;background:#0B1F3A;color:#F2B705;border-radius:10px;padding:8px 14px;display:inline-block;margin:6px 0}
+.mtable{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px;font-family:'JetBrains Mono',Consolas,monospace;font-size:.88rem;margin:10px 0}
+.mtable span{background:var(--ice);border-radius:6px;padding:3px 6px}
+.page{display:none}.page.on{display:block;animation:fadein .25s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px;max-width:1000px;margin:0 auto}
+.step{font:inherit;font-size:.82rem;font-weight:600;border:2px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:4px 11px;cursor:pointer}
+.step:hover{border-color:var(--sky)}
+.step.done{background:#ECFDF3;border-color:var(--green);color:#166534}
+.step.cur{background:var(--berry);border-color:var(--berry);color:#fff}
+.step.locked{opacity:.55}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.pnav .next{margin-left:auto}
+.page.done .pnav .next{background:var(--green)}
+.stretch{border:2px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-top:18px;background:#FFFCF0}
+.stretch h3{margin-top:0;color:#7A5A00}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:.4s;z-index:50;text-align:center;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast .big{font-size:2rem;display:block}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+textarea#summary{width:100%;height:150px;font-family:'JetBrains Mono',Consolas,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:10px}
+.finish-grid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lockmsg{background:#F1F5F9;border:2px dashed #CBD5E1;border-radius:12px;padding:16px;color:var(--grey);font-weight:600}
+footer.small{color:var(--grey);font-size:.85rem;text-align:center;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:1.6rem}.led{width:44px;height:44px}.card{padding:18px}.abc{grid-template-columns:repeat(9,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="snow"></canvas>
+  <div class="wrap">
+    <h1>🎄 Operation Present Vault</h1>
+    <p>It's Christmas Eve at the North Pole and the present vault has locked itself. Nobody can get in. Solve six missions to collect the six pieces of the secret code, then crack the vault before Santa takes off.</p>
+    <div class="who">
+      <label>Your name<input id="nm" autocomplete="off" placeholder="First name and surname"></label>
+      <label>Your form<input id="fm" autocomplete="off" placeholder="e.g. 7H"></label>
+    </div>
+  </div>
+</header>
+
+<div class="shelf" aria-label="Your trophies">
+  <div class="wrap" id="shelf"><span class="lbl">Trophies</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="banner" id="teamsBanner">
+    <b>Did this open inside Teams?</b> MakeCode and the certificate download work best in Edge. Look for <b>Open in browser</b> (or the globe icon) at the top right, or copy this link into Edge.
+    <div style="margin-top:8px"><button class="btn alt" id="copyLink">Copy this page's link</button> <span id="copyLinkMsg"></span></div>
+  </div>
+
+  <!-- START -->
+  <section class="card" id="start">
+    <h2>📜 Your briefing</h2>
+    <div class="story">
+      <p style="margin:0"><b>URGENT from Elf HQ:</b> At 6pm the micro:bit that controls the present vault scrambled itself and locked the door. Every present in the world is inside. The vault will only open with a <b>six-letter code</b>. Each of the six missions below hides one letter. Find them all, put them in the right order and the vault will open.</p>
+    </div>
+    <p>Every mission uses something you've learnt in your micro:bit lessons this term: input, process and output, flowcharts, binary, variables, sensors and encryption.</p>
+    <div class="plan">
+      <div><b>Mission 1</b>Workshop boot-up<br>5 minutes</div>
+      <div><b>Mission 2</b>The wonky route<br>6 minutes</div>
+      <div><b>Mission 3</b>Tree lights<br>8 minutes</div>
+      <div><b>Mission 4</b>Present counter (build)<br>15 minutes</div>
+      <div><b>Mission 5</b>Rudolph's nose<br>7 minutes</div>
+      <div><b>Mission 6</b>Intercepted!<br>8 minutes</div>
+      <div><b>The vault</b>Crack the code, then the Christmas quiz<br>10 minutes</div>
+    </div>
+    <div class="tip-box"><b>Stuck?</b> 1. Read the hints on the page. 2. Ask the person next to you. 3. Still stuck? Move on and come back later. Missions can be done in any order.</div>
+    <div class="tip-box"><b>You'll need:</b> MakeCode open in a second tab for Mission 4. You don't need a real micro:bit: the <b>simulator</b> on the left of the MakeCode screen works just like one. <button class="btn" id="openMC" style="margin-left:6px">Open MakeCode in a new tab</button></div>
+  </section>
+
+  <!-- MISSION 1 -->
+  <section class="card mission" id="m1">
+    <div class="mhead"><span class="mnum">Mission 1</span><h2>Workshop boot-up</h2><span class="mins">About 5 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: input, process, output</span>
+    <p>The workshop computer is restarting and has forgotten what everything does. Sort each gadget into <b>Input</b>, <b>Process</b> or <b>Output</b>, then press Check. Fix any red ones and check again.</p>
+    <div id="sort1"></div>
+    <button class="btn" id="m1check">Check</button>
+    <div class="fb" id="m1fb"></div>
+    <div class="tag" id="tag-m1"></div>
+  </section>
+
+  <!-- MISSION 2 -->
+  <section class="card mission" id="m2">
+    <div class="mhead"><span class="mnum">Mission 2</span><h2>The wonky route</h2><span class="mins">About 6 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: flowcharts and bugs</span>
+    <p>Santa's delivery plan was drawn as a flowchart, but the scramble put two bugs in it. Find both.</p>
+    <h3>Bug 1: the wrong shape</h3>
+    <div class="flow" id="flow1"></div>
+    <div id="m2q1"></div>
+    <h3>Bug 2: the wrong way round</h3>
+    <div class="flow" id="flow2"></div>
+    <div id="m2q2"></div>
+    <div class="tag" id="tag-m2"></div>
+  </section>
+
+  <!-- MISSION 3 -->
+  <section class="card mission" id="m3">
+    <div class="mhead"><span class="mnum">Mission 3</span><h2>Tree lights</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: binary</span>
+    <p>The elves send secret messages using the fairy lights on the tree. Each light has a <b>place value</b>: 16, 8, 4, 2 and 1. A light that is on is a binary <b>1</b>. Add up the lights that are on, then turn the number into a letter: <b>A = 1, B = 2, C = 3</b> and so on.</p>
+    <div class="abc" id="abc"></div>
+    <div class="round" id="m3task"></div>
+    <div class="bulbs" id="m3bulbs"></div>
+    <div class="check-row" id="m3input"></div>
+    <div class="fb" id="m3fb"></div>
+    <div>Solve all 6 lights to finish the mission:</div>
+    <div class="dots" id="m3dots"></div>
+    <div class="tag" id="tag-m3"></div>
+  </section>
+
+  <!-- MISSION 4 -->
+  <section class="card mission" id="m4">
+    <div class="mhead"><span class="mnum">Mission 4</span><h2>Present counter</h2><span class="mins">About 15 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: variables</span>
+    <p>Santa's sack counter was wiped. Build a new one in MakeCode. It uses a <b>variable</b> called <b>presents</b> to remember how many presents are in the sack. Button A puts a present in. Button B delivers one.</p>
+    <h3>Step 1: make the variable</h3>
+    <p>Start a <b>New Project</b> called <b>Present Counter</b>. Open <span class="chip Vars">Variables</span>, click <b>Make a Variable...</b> and name it <b>presents</b>.</p>
+    <h3>Step 2: build it</h3>
+    <div class="code" id="code4"></div>
+    <ol class="steps">
+      <li><b>on start</b>: <span class="chip Vars">Variables</span> <b>set presents to 0</b>, then <span class="chip Basic">Basic</span> <b>show number</b> with the round <b>presents</b> block in the gap.</li>
+      <li><b>on button A pressed</b> (from <span class="chip Input">Input</span>): <b>change presents by 1</b>, then <b>show number</b> with <b>presents</b> in the gap.</li>
+      <li><b>on button B pressed</b>: <b>change presents by -1</b> (type the minus sign), then <b>show number</b> with <b>presents</b>.</li>
+      <li>Test it on the simulator by clicking A and B.</li>
+    </ol>
+    <div class="warn-box"><b>If it doesn't work:</b>
+      <ul style="margin:6px 0 0">
+        <li>Always showing 1? You used <b>set presents to 1</b>. Use <b>change</b>.</li>
+        <li>Always showing 0? Check the round <b>presents</b> block is in the show number gap, not the number 0.</li>
+        <li>Blocks faded? They must sit inside an event block.</li>
+        <li>Simulator stuck? Click the restart button (the circular arrow) under it.</li>
+      </ul>
+    </div>
+    <h3>Step 3: prove it works</h3>
+    <div class="check-row"><label>Restart the simulator. Click <b>A ten times</b>, then <b>B four times</b>. What does it show? <input class="num" id="m4a" type="number"></label></div>
+    <div class="check-row"><label>Now click <b>B eight more times</b>. What does it show? <input class="num" id="m4b" type="number"></label></div>
+    <button class="btn" id="m4check">Check my counter</button>
+    <div class="fb" id="m4fb"></div>
+    <div class="tag" id="tag-m4"></div>
+
+    <div class="stretch">
+      <h3>⭐ Stretch: no negative presents</h3>
+      <p>Santa can't deliver presents he hasn't got. Use <b>selection</b> so B only takes one away <b>if presents &gt; 0</b>, and shows a sad face otherwise. <b>if then else</b> and the <b>&gt;</b> comparison are in <span class="chip Logic">Logic</span>.</p>
+      <div class="code" id="code4b"></div>
+      <p><b>Prove it:</b> restart the simulator, click A <b>three</b> times, then B <b>five</b> times. What number is stored in presents now? (Press A once and take 1 away if you're not sure.)</p>
+      <div class="check-row"><input class="num" id="m4s" type="number" aria-label="Presents stored"> <button class="btn gold" id="m4scheck">Check my stretch</button></div>
+      <div class="fb" id="m4sfb"></div>
+    </div>
+  </section>
+
+  <!-- MISSION 5 -->
+  <section class="card mission" id="m5">
+    <div class="mhead"><span class="mnum">Mission 5</span><h2>Rudolph's nose</h2><span class="mins">About 7 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: sensors and selection</span>
+    <p>Rudolph's nose is a micro:bit. It should glow when it gets dark, so Santa can see in fog. Here's its program. The micro:bit's <b>light level</b> goes from <b>0</b> (pitch dark) to <b>255</b> (very bright). Read it carefully, then answer the questions. You can try again if you get one wrong.</p>
+    <div class="code" id="code5"></div>
+    <div id="m5q"></div>
+    <div class="tip-box"><b>Want to see it for real?</b> Build it in MakeCode. When you use <b>light level</b>, the simulator adds a light control you can drag to make it lighter or darker.</div>
+    <div class="tag" id="tag-m5"></div>
+  </section>
+
+  <!-- MISSION 6 -->
+  <section class="card mission" id="m6">
+    <div class="mhead"><span class="mnum">Mission 6</span><h2>Intercepted!</h2><span class="mins">About 8 minutes</span><span class="tick">✔ Done</span></div>
+    <span class="recap">Recap: radio and encryption</span>
+    <p>The elves' radio picked up a message sent just before the vault locked. It's encrypted with a <b>Caesar cipher</b>. Whoever sent it is the one who scrambled the vault.</p>
+    <div class="secret" id="secret"></div>
+    <p><b>The key:</b> each letter was shifted forward by the number of <b>gold rings</b> in The Twelve Days of Christmas. <button class="btn alt" id="keyHint" style="padding:4px 10px;font-size:.85rem">Hint</button> <span id="keyHintTxt"></span></p>
+    <div class="wheel">
+      <div class="lab">Letter in the secret message</div>
+      <div class="row top" id="wTop"></div>
+      <div class="lab">Real letter (shifted back by the key)</div>
+      <div class="row bot" id="wBot"></div>
+      <div class="ctl"><button class="btn alt" id="wMinus" aria-label="Smaller key">−</button><span>Key</span><b id="wKey">0</b><button class="btn alt" id="wPlus" aria-label="Bigger key">+</button></div>
+    </div>
+    <h3>The suspects</h3>
+    <div class="suspects">
+      <div><span class="face">🧝</span><b>Holly the head elf</b>Was wrapping presents all evening.</div>
+      <div><span class="face">⛄</span><b>Frost the snowman</b>Was seen near the vault, looking shifty.</div>
+      <div><span class="face">🐧</span><b>Bitsy the penguin</b>Loves pressing buttons. Any buttons.</div>
+      <div><span class="face">🦌</span><b>Comet the reindeer</b>Was in the stable doing flying practice.</div>
+    </div>
+    <div class="check-row"><label>The decoded message: <input class="txt" id="m6ans" autocomplete="off"></label> <button class="btn" id="m6check">Check</button></div>
+    <div class="fb" id="m6fb"></div>
+    <div id="m6more" style="display:none">
+      <h3>Two quick questions before you get your code piece</h3>
+      <div id="m6q"></div>
+    </div>
+    <div class="tag" id="tag-m6"></div>
+  </section>
+
+  <!-- VAULT -->
+  <section class="card mission" id="vault" style="border-left-color:var(--gold)">
+    <div class="mhead"><span class="mnum" style="background:var(--gold);color:var(--navy)">The vault</span><h2>Crack the code</h2><span class="mins">About 3 minutes</span><span class="tick">✔ Open</span></div>
+    <p>Here are your code pieces. Each one tells you its position <b>in binary</b>. Work out each position, put the letters in the right boxes and turn the dial.</p>
+    <div class="pieces" id="pieces"></div>
+    <div class="vault">
+      <div>
+        <div class="slots" id="slots"></div>
+        <button class="btn red" id="dial">Turn the dial</button>
+        <div class="fb" id="vfb"></div>
+      </div>
+      <div class="door" id="door"><div class="dial"></div><div class="inside">🎁</div></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card mission" id="quiz">
+    <div class="mhead"><span class="mnum">Final round</span><h2>The Christmas quiz</h2><span class="mins">About 7 minutes</span><span class="tick">✔ Done</span></div>
+    <div id="quizLock" class="lockmsg">🔒 Open the vault first. The quiz is inside.</div>
+    <div id="quizBody" style="display:none">
+      <p>The vault is open and Santa's ready to go. Ten questions on everything from this term. Score 8 or more for the Quiz Champion trophy. You get one try at each.</p>
+      <div id="quizBox"></div>
+      <div class="score" id="quizScore"></div>
+    </div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section class="card mission" id="extras" style="border-left-color:var(--gold)">
+    <div class="mhead"><span class="mnum" style="background:var(--gold);color:var(--navy)">Elf extras</span><h2>Morse messages</h2><span class="mins">If you finish early</span><span class="tick">✔ Done</span></div>
+    <p>Before radio, messages were sent in <b>Morse code</b>: short beeps (dots) and long beeps (dashes). A <b>/</b> separates the letters. The North Pole lighthouse is flashing two words. Decode both.</p>
+    <div class="mtable" id="mtable"></div>
+    <div class="morse" id="morse1"></div>
+    <div class="check-row"><input class="txt" id="mo1" autocomplete="off" aria-label="First word"> <button class="btn" id="mo1c">Check</button> <span class="fb" id="mo1fb"></span></div>
+    <div class="morse" id="morse2"></div>
+    <div class="check-row"><input class="txt" id="mo2" autocomplete="off" aria-label="Second word"> <button class="btn" id="mo2c">Check</button> <span class="fb" id="mo2fb"></span></div>
+    <div class="stretch">
+      <h3>🏆 Legend challenge: a Morse micro:bit</h3>
+      <p>Build a program where <b>button A</b> shows a dot, <b>button B</b> shows a dash and <b>A+B</b> clears the screen. Use it to send your name to the person next to you, one letter at a time, and see if they can decode it with the table above.</p>
+    </div>
+  </section>
+
+  <section class="card" id="finish">
+    <h2>🎓 Hand it in</h2>
+    <p>Make sure your name and form are filled in at the top. Then save your certificate and upload it to the Teams assignment.</p>
+    <div class="finish-grid">
+      <button class="btn gold" id="dlCert">Download my certificate</button>
+      <button class="btn alt" id="copySum">Copy my results instead</button>
+    </div>
+    <div class="fb" id="finMsg"></div>
+    <p style="font-size:.9rem;color:var(--grey)">If the download doesn't work, click <b>Copy my results instead</b> and paste them into the assignment, or take a screenshot with <b>Windows key + Shift + S</b>.</p>
+    <canvas id="certPreview" width="1200" height="800" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px"></canvas>
+    <textarea id="summary" readonly aria-label="Your results as text"></textarea>
+  </section>
+
+  <footer class="small">Your progress is saved in this browser on this computer. Nothing you type is sent anywhere.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+"use strict";
+var KEY = "mr-y7-present-vault-v1";
+var S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+S.t = S.t || {}; S.qz = S.qz || {};
+function $(id){ return document.getElementById(id); }
+function norm(s){ return String(s || "").toUpperCase().replace(/[^A-Z]/g, ""); }
+
+/* ---------- Teams / embedded check ---------- */
+var embedded = false;
+try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+if (embedded || /Teams|Electron/i.test(navigator.userAgent)) $("teamsBanner").classList.add("show");
+$("copyLink").onclick = function(){
+  copyText(location.href, function(ok){ $("copyLinkMsg").textContent = ok ? "Copied. Paste it into Edge." : "Copy didn't work. Select the address and copy it."; });
+};
+$("openMC").onclick = function(){ window.open("https://makecode.microbit.org/", "_blank", "noopener"); };
+
+/* ---------- name and form ---------- */
+$("nm").value = S.name || ""; $("fm").value = S.form || "";
+$("nm").oninput = function(){ S.name = this.value.trim(); save(); drawCert(); };
+$("fm").oninput = function(){ S.form = this.value.trim(); save(); drawCert(); };
+
+/* ---------- code pieces ---------- */
+// The vault word is SLEIGH. Each mission gives one letter and its position (1 to 6) in 3-bit binary.
+var WORD = "SLEIGH";
+var PIECES = { m1: 5, m2: 1, m3: 6, m4: 3, m5: 2, m6: 4 }; // position of each mission's letter
+var MISSIONS = ["m1", "m2", "m3", "m4", "m5", "m6"];
+function bin3(n){ return ("000" + n.toString(2)).slice(-3); }
+function showTag(m){
+  var p = PIECES[m], el = $("tag-" + m);
+  el.innerHTML = '<div class="letter">' + WORD[p - 1] + '</div><div><b>Code piece found!</b><br>This letter goes in position <span class="pos">' + bin3(p) + '</span> (that\'s binary). Take it to the vault when you have all six.</div>';
+  el.classList.add("show");
+}
+
+/* ---------- trophies ---------- */
+var TROPHIES = [
+  ["boot", "🎁", "Workshop Wizard", "Finish Mission 1"],
+  ["route", "🗺️", "Route Fixer", "Finish Mission 2"],
+  ["lights", "💡", "Light Reader", "Finish Mission 3"],
+  ["counter", "🔢", "Sack Counter", "Finish Mission 4"],
+  ["stretch", "⭐", "No Negatives", "Finish the Mission 4 stretch"],
+  ["nose", "🦌", "Rudolph Ready", "Finish Mission 5"],
+  ["cipher", "🕵️", "Code Breaker", "Finish Mission 6"],
+  ["vault", "🔓", "Vault Cracker", "Open the vault"],
+  ["champ", "🥇", "Quiz Champion", "Score 8 or more in the Christmas quiz"],
+  ["morse", "📡", "Morse Master", "Decode both Morse words"]
+];
+var shelf = $("shelf");
+TROPHIES.forEach(function(t){
+  var d = document.createElement("span");
+  d.className = "troph"; d.id = "tr-" + t[0]; d.tabIndex = 0;
+  d.innerHTML = t[1] + '<span class="tip"><b>' + t[2] + "</b><br>" + t[3] + "</span>";
+  shelf.appendChild(d);
+});
+var cnt = document.createElement("span"); cnt.className = "count"; cnt.id = "tcount"; shelf.appendChild(cnt);
+function trophy(k){ for (var i = 0; i < TROPHIES.length; i++) if (TROPHIES[i][0] === k) return TROPHIES[i]; }
+function drawShelf(){
+  var n = 0;
+  TROPHIES.forEach(function(t){ var got = !!S.t[t[0]]; if (got) n++; $("tr-" + t[0]).classList.toggle("got", got); });
+  $("tcount").textContent = n + " / " + TROPHIES.length;
+}
+function award(k){
+  if (S.t[k]) return;
+  S.t[k] = Date.now(); save(); drawShelf();
+  var t = trophy(k);
+  toast('<span class="big">' + t[1] + "</span>Trophy won: " + t[2]);
+  confetti(); drawCert();
+}
+var toastTimer;
+function toast(html){
+  var el = $("toast"); el.innerHTML = html; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+var MTROPHY = { m1: "boot", m2: "route", m3: "lights", m4: "counter", m5: "nose", m6: "cipher" };
+function done(id){
+  if (!S["done_" + id]) { S["done_" + id] = true; save(); }
+  $(id).classList.add("done");
+  if (PIECES[id]) showTag(id);
+  if (MTROPHY[id]) award(MTROPHY[id]);
+  drawPieces(); drawSteps(); drawCert();
+}
+
+/* ---------- confetti and snow ---------- */
+var fx = $("fx"), ctx = fx.getContext("2d"), parts = [], running = false;
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; }
+addEventListener("resize", sizeFx); sizeFx();
+function confetti(){
+  var cols = ["#C8102E", "#0F7A43", "#F2B705", "#FFFFFF", "#5AA9F0"];
+  for (var i = 0; i < 120; i++) parts.push({x: innerWidth / 2, y: innerHeight * 0.35, vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 2, s: 5 + Math.random() * 6, c: cols[i % cols.length], life: 90 + Math.random() * 40});
+  if (!running) { running = true; requestAnimationFrame(step); }
+}
+function step(){
+  ctx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(function(p){ return p.life > 0; });
+  parts.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+  if (parts.length) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+}
+(function snow(){
+  var c = $("snow"), g = c.getContext("2d"), flakes = [];
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ c.width = c.offsetWidth; c.height = c.offsetHeight; }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) flakes.push({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: 0.0008 + Math.random() * 0.0016});
+  function draw(){
+    g.clearRect(0, 0, c.width, c.height); g.fillStyle = "rgba(255,255,255,.75)";
+    flakes.forEach(function(f){
+      if (!still) { f.y += f.v; f.x += Math.sin(f.y * 20) * 0.0004; if (f.y > 1) { f.y = 0; f.x = Math.random(); } }
+      g.beginPath(); g.arc(f.x * c.width, f.y * c.height, f.r, 0, 7); g.fill();
+    });
+    if (!still) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------- multiple-choice questions ---------- */
+// The first option is always the right one; options are shuffled when shown.
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+// retry: wrong answers can be tried again (puzzles); otherwise one try (quiz)
+function buildQs(box, qs, store, retry, onDone){
+  box.innerHTML = "";
+  qs.forEach(function(q, i){
+    var d = document.createElement("div"); d.className = "q";
+    d.innerHTML = "<p>" + (qs.length > 1 ? (i + 1) + ". " : "") + q[0] + '</p><div class="opts"></div><div class="fb"></div>';
+    var opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+    var order = store["o" + i] || shuffle(q[1].map(function(x, k){ return k; }));
+    store["o" + i] = order;
+    order.forEach(function(k){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = q[1][k]; b.dataset.k = k;
+      b.onclick = function(){ answer(k, b); };
+      opts.appendChild(b);
+    });
+    function lock(k){
+      var bs = opts.querySelectorAll(".opt");
+      for (var j = 0; j < bs.length; j++) {
+        var kk = +bs[j].dataset.k; bs[j].disabled = true;
+        if (kk === 0) bs[j].classList.add("right"); else if (kk === k) bs[j].classList.add("wrong");
+      }
+      fb.className = "fb " + (k === 0 ? "ok" : "no");
+      fb.textContent = (k === 0 ? "✔ Correct. " : "✘ Not quite. ") + q[2];
+    }
+    function answer(k, b){
+      if (store["a" + i] !== undefined) return;
+      if (retry && k !== 0) {
+        b.classList.add("wrong"); b.disabled = true;
+        fb.className = "fb no"; fb.textContent = "✘ Not that one. " + (q[3] || "Read it again and try another answer.");
+        return;
+      }
+      store["a" + i] = k; save(); lock(k); onDone(true);
+    }
+    if (store["a" + i] !== undefined) lock(store["a" + i]);
+    box.appendChild(d);
+  });
+  save();
+}
+function qsDone(qs, store){ var s = 0, n = 0; qs.forEach(function(q, i){ if (store["a" + i] !== undefined) { n++; if (store["a" + i] === 0) s++; } }); return {s: s, n: n}; }
+
+/* ---------- Mission 1: sort into input, process, output ---------- */
+var SORT = [
+  ["Pressing the button on a light-up Christmas jumper", "Input"],
+  ["The speaker playing Jingle Bells", "Output"],
+  ["Working out how many presents are left in the sack", "Process"],
+  ["The light sensor noticing it's getting dark", "Input"],
+  ["Rudolph's nose LED lighting up", "Output"],
+  ["Deciding whether it's dark enough to switch the tree lights on", "Process"],
+  ["Shaking the snow globe micro:bit (the accelerometer)", "Input"],
+  ["The screen scrolling MERRY CHRISTMAS", "Output"]
+];
+S.sort = S.sort || {};
+var sortBox = $("sort1");
+SORT.forEach(function(it, i){
+  var r = document.createElement("div"); r.className = "sort-row"; r.id = "sr" + i;
+  r.innerHTML = '<span class="what">' + it[0] + "</span>";
+  ["Input", "Process", "Output"].forEach(function(c){
+    var b = document.createElement("button"); b.className = "pick"; b.textContent = c; b.dataset.c = c;
+    b.onclick = function(){ if (S.done_m1) return; S.sort[i] = c; save(); drawSort(); r.classList.remove("ok", "no"); };
+    r.appendChild(b);
+  });
+  sortBox.appendChild(r);
+});
+function drawSort(){
+  SORT.forEach(function(it, i){
+    var bs = $("sr" + i).querySelectorAll(".pick");
+    for (var j = 0; j < bs.length; j++) bs[j].classList.toggle("sel", S.sort[i] === bs[j].dataset.c);
+  });
+}
+function markSort(){
+  var right = 0;
+  SORT.forEach(function(it, i){ var ok = S.sort[i] === it[1]; if (ok) right++; var r = $("sr" + i); r.classList.toggle("ok", ok); r.classList.toggle("no", !ok && !!S.sort[i]); });
+  return right;
+}
+$("m1check").onclick = function(){
+  var fb = $("m1fb");
+  if (Object.keys(S.sort).length < SORT.length) { fb.className = "fb no"; fb.textContent = "✘ Sort every gadget first."; return; }
+  var r = markSort();
+  if (r === SORT.length) { fb.className = "fb ok"; fb.textContent = "✔ All 8 right. Inputs go in, processes work things out, outputs come out for us to see or hear."; done("m1"); }
+  else { fb.className = "fb no"; fb.textContent = "✘ " + r + " of 8 right. Change the red ones. Tip: deciding and working out happen inside the micro:bit, so they're processes."; }
+};
+drawSort();
+if (S.done_m1) markSort();
+
+/* ---------- Mission 2: flowcharts ---------- */
+function esc(t){ return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function txt(x, y, lines, col){ return lines.map(function(l, i){ return '<text x="' + x + '" y="' + (y + (i - (lines.length - 1) / 2) * 17 + 5) + '" text-anchor="middle" font-size="14" font-family="Lexend, Arial" font-weight="600" fill="' + (col || "#1B2A41") + '">' + esc(l) + "</text>"; }).join(""); }
+function term(cx, cy, lines){ return '<rect x="' + (cx - 80) + '" y="' + (cy - 22) + '" width="160" height="44" rx="22" fill="#FDE2E6" stroke="#C8102E" stroke-width="2"/>' + txt(cx, cy, lines); }
+function proc(cx, cy, lines, w){ w = w || 210; return '<rect x="' + (cx - w / 2) + '" y="' + (cy - 24) + '" width="' + w + '" height="48" fill="#EAF3FC" stroke="#1F6FD1" stroke-width="2"/>' + txt(cx, cy, lines); }
+function dec(cx, cy, lines){ return '<polygon points="' + cx + "," + (cy - 46) + " " + (cx + 110) + "," + cy + " " + cx + "," + (cy + 46) + " " + (cx - 110) + "," + cy + '" fill="#FFF7DB" stroke="#B58900" stroke-width="2"/>' + txt(cx, cy, lines); }
+function io(cx, cy, lines){ return '<polygon points="' + (cx - 95) + "," + (cy - 24) + " " + (cx + 115) + "," + (cy - 24) + " " + (cx + 95) + "," + (cy + 24) + " " + (cx - 115) + "," + (cy + 24) + '" fill="#ECFDF3" stroke="#0F7A43" stroke-width="2"/>' + txt(cx, cy, lines); }
+function arrow(pts, label, lx, ly){
+  var d = "M" + pts.map(function(p){ return p[0] + "," + p[1]; }).join(" L");
+  return '<path d="' + d + '" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>' + (label ? '<text x="' + lx + '" y="' + ly + '" font-size="13" font-family="Lexend, Arial" font-weight="700" fill="#0B3C7A">' + label + "</text>" : "");
+}
+var DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>';
+// Flowchart 1: the decision has been drawn as a process box (the bug).
+$("flow1").innerHTML = '<svg viewBox="0 0 560 560" width="560" role="img" aria-label="Flowchart: Start, Load the sleigh, Fly to the next house, Is the chimney clear? drawn as a rectangle, Yes: Deliver the present, No: Use the front door, Play Jingle Bells on the speaker, End">' + DEFS +
+  term(200, 34, ["Start"]) + arrow([[200, 56], [200, 84]]) +
+  proc(200, 108, ["Load the sleigh"]) + arrow([[200, 132], [200, 160]]) +
+  proc(200, 184, ["Fly to the next house"]) + arrow([[200, 208], [200, 236]]) +
+  proc(200, 260, ["Is the chimney clear?"]) +
+  arrow([[200, 284], [200, 334]], "Yes", 208, 314) +
+  arrow([[305, 260], [430, 260], [430, 334]], "No", 350, 252) +
+  proc(200, 358, ["Deliver the present", "down the chimney"]) + proc(430, 358, ["Use the front door"], 190) +
+  arrow([[200, 382], [200, 430]]) + arrow([[430, 382], [430, 406], [230, 406], [230, 430]]) +
+  io(200, 454, ["Play Jingle Bells", "on the speaker"]) + arrow([[200, 478], [200, 504]]) +
+  term(200, 526, ["End"]) + "</svg>";
+// Flowchart 2: Yes and No are the wrong way round on the loop.
+$("flow2").innerHTML = '<svg viewBox="0 0 560 470" width="560" role="img" aria-label="Flowchart: Start, Fly to the next house, Deliver a present, Any presents left? If Yes go to End, if No go back to Fly to the next house">' + DEFS +
+  term(280, 34, ["Start"]) + arrow([[280, 56], [280, 92]]) +
+  proc(280, 116, ["Fly to the next house"]) + arrow([[280, 140], [280, 176]]) +
+  proc(280, 200, ["Deliver a present"]) + arrow([[280, 224], [280, 254]]) +
+  dec(280, 300, ["Any presents", "left?"]) +
+  arrow([[280, 346], [280, 410]], "Yes", 288, 380) +
+  arrow([[170, 300], [70, 300], [70, 116], [170, 116]], "No", 100, 292) +
+  term(280, 432, ["End"]) + "</svg>";
+S.m2a = S.m2a || {}; S.m2b = S.m2b || {};
+var M2Q1 = [["Which box is the wrong shape?", ["Is the chimney clear?", "Fly to the next house", "Play Jingle Bells on the speaker", "Start"], "It's a question with a Yes and a No, so it's a decision. Decisions are diamonds, not rectangles. (Jingle Bells is an output, so its slanted box is right.)", "Look for a box with two arrows coming out of it."]];
+var M2Q2 = [["Santa has 100 presents. What goes wrong with this flowchart?", ["He stops after the first house, even though there are presents left", "He skips the first house", "He never delivers any presents", "Nothing, it works perfectly"], "Yes and No are the wrong way round. When there are presents left he should go back round the loop, not stop. That's a logic error: it runs, but does the wrong thing.", "Follow the arrows: after the first present, are there any left? Which way does that send him?"]];
+function m2check(){ if (S.m2a.a0 === 0 && S.m2b.a0 === 0) done("m2"); }
+buildQs($("m2q1"), M2Q1, S.m2a, true, m2check);
+buildQs($("m2q2"), M2Q2, S.m2b, true, m2check);
+
+/* ---------- binary lights ---------- */
+var PV = [16, 8, 4, 2, 1];
+function ledRow(box){
+  box.innerHTML = "";
+  var state = [0, 0, 0, 0, 0], leds = [], bits = [];
+  PV.forEach(function(v, i){
+    var w = document.createElement("div"); w.className = "bulb";
+    var pv = document.createElement("div"); pv.className = "pv"; pv.textContent = v;
+    var b = document.createElement("button"); b.className = "led"; b.setAttribute("aria-label", "Light worth " + v);
+    var bit = document.createElement("div"); bit.className = "bit"; bit.textContent = "0";
+    b.onclick = function(){ if (row.locked) return; state[i] ^= 1; draw(); };
+    w.appendChild(pv); w.appendChild(b); w.appendChild(bit);
+    box.appendChild(w); leds.push(b); bits.push(bit);
+  });
+  function draw(){ state.forEach(function(s, i){ leds[i].classList.toggle("on", !!s); bits[i].textContent = s; leds[i].setAttribute("aria-pressed", s ? "true" : "false"); }); }
+  var row = {
+    value: function(){ return state.reduce(function(a, s, i){ return a + s * PV[i]; }, 0); },
+    set: function(n){ PV.forEach(function(v, i){ state[i] = (n & v) ? 1 : 0; }); draw(); },
+    lock: function(l){ row.locked = l; leds.forEach(function(b){ b.disabled = l; }); },
+    locked: false
+  };
+  draw();
+  return row;
+}
+function toBin(n){ var s = ""; PV.forEach(function(v){ s += (n & v) ? "1" : "0"; }); return s; }
+
+/* ---------- Mission 3: tree lights ---------- */
+var A_Z = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+$("abc").innerHTML = A_Z.split("").map(function(l, i){ return "<span><b>" + l + "</b>" + (i + 1) + "</span>"; }).join("");
+// Read the message STAR (19, 20, 1, 18), then reply HO (8, 15).
+var M3 = [["read", "S"], ["read", "T"], ["read", "A"], ["read", "R"], ["make", "H"], ["make", "O"]];
+S.m3 = S.m3 || 0;
+var m3row = ledRow($("m3bulbs"));
+function m3dots(){ var h = ""; for (var i = 0; i < M3.length; i++) h += '<span class="' + (i < S.m3 ? "g" : "") + '"></span>'; $("m3dots").innerHTML = h; }
+function m3next(){
+  m3dots();
+  $("m3fb").textContent = ""; $("m3fb").className = "fb";
+  if (S.m3 >= M3.length) {
+    $("m3task").innerHTML = "Message decoded: <b>STAR</b>. You replied <b>HO</b>. Ho ho ho! Play with the lights if you like.";
+    m3row.lock(false); $("m3input").innerHTML = ""; return;
+  }
+  var t = M3[S.m3], n = A_Z.indexOf(t[1]) + 1;
+  if (t[0] === "read") {
+    $("m3task").innerHTML = "Light " + (S.m3 + 1) + " of " + M3.length + ": the tree shows <b>" + toBin(n) + "</b>. Which letter is it?";
+    m3row.set(n); m3row.lock(true);
+    $("m3input").innerHTML = '<input class="num" id="m3ans" maxlength="1" autocomplete="off" aria-label="Letter" style="text-transform:uppercase;width:70px"> <button class="btn" id="m3go">Check</button>';
+    $("m3go").onclick = function(){
+      var v = norm($("m3ans").value);
+      if (v === t[1]) m3right();
+      else if (/^[0-9]+$/.test($("m3ans").value.trim())) m3wrong("Turn your number into a letter using the table. A = 1, B = 2...");
+      else m3wrong("Not quite. Add up the place values of the lights that are on, then find that number in the table.");
+    };
+    $("m3ans").onkeydown = function(e){ if (e.key === "Enter") $("m3go").click(); };
+    $("m3ans").focus();
+  } else {
+    $("m3task").innerHTML = "Light " + (S.m3 + 1) + " of " + M3.length + ": send back the letter <b>" + t[1] + "</b>. Click the lights to make its number.";
+    m3row.set(0); m3row.lock(false);
+    $("m3input").innerHTML = '<button class="btn" id="m3go">Check</button>';
+    $("m3go").onclick = function(){
+      var v = m3row.value();
+      if (v === n) m3right(); else m3wrong("Those lights make " + v + (v >= 1 && v <= 26 ? " (" + A_Z[v - 1] + ")" : "") + ". " + t[1] + " is " + n + ". Start with the biggest place value that fits.");
+    };
+  }
+}
+function m3right(){
+  S.m3++; save();
+  $("m3fb").className = "fb ok"; $("m3fb").textContent = "✔ Correct!";
+  if (S.m3 >= M3.length) done("m3");
+  setTimeout(m3next, 800);
+}
+function m3wrong(msg){ $("m3fb").className = "fb no"; $("m3fb").textContent = "✘ " + msg; }
+m3next();
+
+/* ---------- MakeCode block drawings ---------- */
+function slot(t, v){ return '<span class="slot' + (v ? " v" : "") + '">' + t + "</span>"; }
+function cmp(t){ return '<span class="slot cmp">' + t + "</span>"; }
+function B(cat, html){ return '<div class="blk ' + cat + '">' + html + "</div>"; }
+function E(cat, html, inner){ return '<div class="stack"><div class="blk ev ' + cat + '">' + html + '<div class="in">' + inner.join("") + '</div><div class="end"></div></div></div>'; }
+function IFE(cond, yes, no){ return '<div class="blk ev Logic" style="border-radius:6px">if ' + cond + ' then<div class="in">' + yes.join("") + "</div>else" + '<div class="in">' + no.join("") + '</div><div class="end"></div></div>'; }
+function mini(cells){ var h = '<span class="mini">'; for (var i = 0; i < 25; i++) h += "<i" + (cells.indexOf(i) >= 0 ? ' class="on"' : "") + "></i>"; return h + "</span>"; }
+var V = function(n){ return slot(n, true); };
+
+/* ---------- Mission 4: present counter ---------- */
+$("code4").innerHTML =
+  E("Basic", "on start", [B("Vars", "set " + V("presents") + " to " + slot("0")), B("Basic", "show number " + V("presents"))]) +
+  E("Input", "on button " + slot("A") + " pressed", [B("Vars", "change " + V("presents") + " by " + slot("1")), B("Basic", "show number " + V("presents"))]) +
+  E("Input", "on button " + slot("B") + " pressed", [B("Vars", "change " + V("presents") + " by " + slot("-1")), B("Basic", "show number " + V("presents"))]);
+$("code4b").innerHTML =
+  E("Input", "on button " + slot("B") + " pressed", [
+    IFE(cmp(V("presents") + " &gt; " + slot("0")),
+      [B("Vars", "change " + V("presents") + " by " + slot("-1")), B("Basic", "show number " + V("presents"))],
+      [B("Basic", "show icon " + slot("☹"))])
+  ]);
+$("m4check").onclick = function(){
+  var a = parseInt($("m4a").value, 10), b = parseInt($("m4b").value, 10), fb = $("m4fb");
+  if (a === 6 && b === -2) { fb.className = "fb ok"; fb.textContent = "✔ It works: 10 in, 4 out leaves 6. Then 8 more out gives -2. Negative presents! Fix that in the stretch if you have time."; done("m4"); }
+  else if (a === 6) { fb.className = "fb no"; fb.textContent = "✘ The first one's right. For the second, take 8 away from 6. The micro:bit doesn't stop at 0."; }
+  else if (a === 1 || a === -1) { fb.className = "fb no"; fb.textContent = "✘ Stuck on 1 or -1? You probably used set instead of change."; }
+  else if (a === 0) { fb.className = "fb no"; fb.textContent = "✘ Stuck on 0? Check the round presents block is in the show number gap."; }
+  else { fb.className = "fb no"; fb.textContent = "✘ Not quite. Restart the simulator so it starts from 0, then count your clicks carefully."; }
+};
+$("m4scheck").onclick = function(){
+  var v = parseInt($("m4s").value, 10), fb = $("m4sfb");
+  if (v === 0) { fb.className = "fb ok"; fb.textContent = "✔ 3 in, then B worked 3 times and showed a sad face twice. It stopped at 0. That's selection!"; award("stretch"); }
+  else if (v === -2) { fb.className = "fb no"; fb.textContent = "✘ It went negative, so the if isn't working yet. Check the comparison is presents > 0 and the change block is inside the then part."; }
+  else { fb.className = "fb no"; fb.textContent = "✘ Not quite. Restart the simulator first so presents starts at 0."; }
+};
+
+/* ---------- Mission 5: Rudolph's nose ---------- */
+$("code5").innerHTML =
+  E("Basic", "forever", [IFE(cmp(slot("light level", true) + " &lt; " + slot("100")), [B("Basic", "show leds<br>" + mini([12]))], [B("Basic", "clear screen")])]);
+S.m5 = S.m5 || {};
+var M5Q = [
+  ["It's foggy and the light level is 30. What happens?", ["The nose lights up", "The screen is cleared", "Nothing, the program has stopped", "It shows the number 30"], "30 is less than 100, so the condition is true and the then part runs.", "Is 30 less than 100?"],
+  ["The sun comes out and the light level is 200. What happens?", ["The screen is cleared", "The nose lights up", "It shows the number 200", "The micro:bit turns off"], "200 is not less than 100, so the condition is false and the else part runs.", "Is 200 less than 100?"],
+  ["Tricky one: the light level is exactly 100. What happens?", ["The screen is cleared", "The nose lights up", "Both parts run", "The program crashes"], "100 is not LESS than 100 (it's equal), so the condition is false and the else part runs.", "Less than means smaller. Is 100 smaller than 100?"],
+  ["Why is the if block inside forever?", ["So it keeps checking the light level again and again", "So it only checks once when it starts", "So it runs faster", "Because if blocks can't go anywhere else"], "Forever repeats the check, so the nose reacts as soon as it gets dark.", "What would happen if it only checked once, at the start?"],
+  ["Choosing between two paths depending on a condition is called...", ["selection", "sequence", "a variable", "an output"], "Selection chooses which code runs. Sequence just runs code in order.", "It's the word for using if."]
+];
+buildQs($("m5q"), M5Q, S.m5, true, function(){ if (qsDone(M5Q, S.m5).n === M5Q.length) done("m5"); });
+
+/* ---------- Mission 6: intercepted ---------- */
+var PLAIN = "BITSY THE PENGUIN", KEY6 = 5;
+function caesar(s, k){ return s.replace(/[A-Z]/g, function(c){ return A_Z[(A_Z.indexOf(c) + k + 26) % 26]; }); }
+$("secret").textContent = caesar(PLAIN, KEY6);
+S.wk = S.wk || 0;
+function drawWheel(){
+  $("wKey").textContent = S.wk;
+  $("wTop").innerHTML = A_Z.split("").map(function(l){ return "<span>" + l + "</span>"; }).join("");
+  $("wBot").innerHTML = A_Z.split("").map(function(l){ return "<span>" + caesar(l, -S.wk) + "</span>"; }).join("");
+}
+$("wPlus").onclick = function(){ S.wk = (S.wk + 1) % 26; save(); drawWheel(); };
+$("wMinus").onclick = function(){ S.wk = (S.wk + 25) % 26; save(); drawWheel(); };
+drawWheel();
+$("keyHint").onclick = function(){ $("keyHintTxt").textContent = "On the fifth day of Christmas: five gold rings. So the key is 5."; };
+S.m6q = S.m6q || {};
+var M6Q = [
+  ["Bitsy sent the message on radio group 7. The elves' micro:bit was on group 3. Would they have heard it?", ["No, micro:bits only hear messages on the same radio group", "Yes, micro:bits hear every radio group", "Only if it was sent twice", "Only if button A was pressed"], "A radio group is like a channel. The elves would need to switch to group 7.", "Think of a radio group like a TV channel."],
+  ["Why do people encrypt radio messages?", ["So anyone who intercepts them can't read them without the key", "To make the message travel further", "To make the message shorter", "So the micro:bit uses less battery"], "Radio waves go everywhere, so anyone can catch them. Encryption makes the message meaningless without the key.", "What could happen if someone else catches the message?"]
+];
+function m6unlock(){
+  $("m6more").style.display = "block";
+  buildQs($("m6q"), M6Q, S.m6q, true, function(){ if (qsDone(M6Q, S.m6q).n === M6Q.length) done("m6"); });
+}
+$("m6check").onclick = function(){
+  var v = norm($("m6ans").value), fb = $("m6fb");
+  if (v === norm(PLAIN)) { fb.className = "fb ok"; fb.textContent = "✔ It was Bitsy the penguin! Bitsy pressed every button on the vault's micro:bit. Frost was just looking shifty."; S.m6dec = true; save(); m6unlock(); }
+  else if (v.indexOf("FROST") >= 0) { fb.className = "fb no"; fb.textContent = "✘ Frost looks guilty, but that's not what the message says. Decode it letter by letter."; }
+  else if (v === norm($("secret").textContent)) { fb.className = "fb no"; fb.textContent = "✘ That's still the secret message. Set the key with + and −, then swap each red letter in for the dark blue one above it."; }
+  else { fb.className = "fb no"; fb.textContent = "✘ Not quite. Check the key is 5, then decode every letter, including the last word."; }
+};
+$("m6ans").onkeydown = function(e){ if (e.key === "Enter") $("m6check").click(); };
+if (S.m6dec) { $("m6ans").value = PLAIN; m6unlock(); }
+
+/* ---------- the vault ---------- */
+var slotsBox = $("slots");
+for (var si = 1; si <= 6; si++) {
+  var lab = document.createElement("label");
+  lab.innerHTML = si + '<input maxlength="1" id="vs' + si + '" autocomplete="off" aria-label="Position ' + si + '">';
+  slotsBox.appendChild(lab);
+}
+function drawPieces(){
+  $("pieces").innerHTML = MISSIONS.map(function(m, i){
+    var p = PIECES[m];
+    return S["done_" + m] ? "<span>" + WORD[p - 1] + " goes in " + bin3(p) + "</span>" : '<span class="miss">Mission ' + (i + 1) + ": not found yet</span>";
+  }).join("");
+}
+var vs = []; for (var k = 1; k <= 6; k++) vs.push($("vs" + k));
+vs.forEach(function(inp, i){ inp.oninput = function(){ inp.value = norm(inp.value).slice(0, 1); if (inp.value && vs[i + 1]) vs[i + 1].focus(); }; });
+function openVault(){
+  $("door").classList.add("open"); $("vault").classList.add("done");
+  vs.forEach(function(inp, i){ inp.value = WORD[i]; inp.disabled = true; });
+  $("dial").disabled = true;
+  $("quizLock").style.display = "none"; $("quizBody").style.display = "block";
+}
+$("dial").onclick = function(){
+  var fb = $("vfb"), got = vs.map(function(x){ return x.value; }).join("");
+  var missing = MISSIONS.filter(function(m){ return !S["done_" + m]; }).length;
+  if (missing) { fb.className = "fb no"; fb.textContent = "✘ The dial won't turn. You still need " + missing + " code piece" + (missing > 1 ? "s" : "") + ". Finish every mission first."; return; }
+  if (got.length < 6) { fb.className = "fb no"; fb.textContent = "✘ Fill all six boxes first."; return; }
+  if (got === WORD) {
+    fb.className = "fb ok"; fb.textContent = "✔ SLEIGH! The vault swings open and the presents are safe. Now take the Christmas quiz.";
+    S.vault = true; save(); openVault(); award("vault"); drawSteps();
+  } else { fb.className = "fb no"; fb.textContent = "✘ The dial clicks but nothing happens. Check each binary position again. With three bits the place values are 4, 2 and 1, so 011 is 2 + 1 = 3."; }
+};
+
+/* ---------- the Christmas quiz ---------- */
+var QUIZ = [
+  ["What is 24 (the last day of an advent calendar) in 5-bit binary?", ["11000", "10100", "11100", "01100"], "24 = 16 + 8, so the 16 and 8 lights are on: 11000."],
+  ["What is the binary number 10010 in denary?", ["18", "9", "20", "17"], "16 + 2 = 18."],
+  ["What is the biggest number you can show with 5 lights?", ["31", "32", "25", "16"], "All five on: 16 + 8 + 4 + 2 + 1 = 31."],
+  ["A smart controller for Christmas lights has a tiny computer inside that does one job. This is...", ["an embedded system", "a laptop", "a variable", "a flowchart"], "A small computer built into a bigger device to do one dedicated job is an embedded system."],
+  ["In a flowchart, which shape is used for Start and End?", ["A rounded rectangle", "A diamond", "A rectangle", "A parallelogram"], "Start and End are rounded rectangles. Decisions are diamonds."],
+  ["Your counter does change presents by 1. What does that do?", ["Adds 1 to the number stored in presents", "Sets presents to 1", "Shows 1 on the screen", "Deletes the variable"], "Change adds to what's already stored. Set replaces it."],
+  ["The micro:bit's light sensor can measure any level from 0 to 255. Button A can only be pressed or not pressed. Which is true?", ["The light sensor is analogue and button A is digital", "Both are digital", "Both are analogue", "The light sensor is digital and button A is analogue"], "Digital has two states. Analogue measures across a range."],
+  ["Using a Caesar cipher with a key of 1, what does ELF become?", ["FMG", "DKE", "FLF", "ELG"], "Each letter moves forward one place: E to F, L to M, F to G."],
+  ["What is a variable?", ["A named place in memory that stores a value that can change", "A number that can never change", "A sensor on the micro:bit", "A type of flowchart shape"], "Like presents in your counter: it has a name and its value changes."],
+  ["A program runs but does the wrong thing, like Santa stopping after one house. This is...", ["a logic error", "an input", "an output", "encryption"], "It runs without crashing, but the logic is wrong."]
+];
+function quizDone(fresh){
+  var r = qsDone(QUIZ, S.qz);
+  $("quizScore").textContent = r.n ? "Score: " + r.s + " / " + QUIZ.length + (r.n < QUIZ.length ? " so far" : "") : "";
+  if (r.n === QUIZ.length) {
+    S.done_quiz = true; save(); $("quiz").classList.add("done"); drawSteps();
+    if (r.s >= 8) award("champ");
+    else if (fresh) toast("You scored " + r.s + " / 10. Read the explanations: they'll help in your summer exam.");
+    drawCert();
+  }
+}
+buildQs($("quizBox"), QUIZ, S.qz, false, function(){ quizDone(true); });
+
+/* ---------- Morse extras ---------- */
+var MORSE = {A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--.."};
+$("mtable").innerHTML = A_Z.split("").map(function(l){ return "<span><b>" + l + "</b> " + MORSE[l].replace(/\./g, "•").replace(/-/g, "−") + "</span>"; }).join("");
+function toMorse(w){ return w.split("").map(function(l){ return MORSE[l].replace(/\./g, "•").replace(/-/g, "−"); }).join("  /  "); }
+var MW = ["MERRY", "SNOW"];
+$("morse1").textContent = toMorse(MW[0]); $("morse2").textContent = toMorse(MW[1]);
+S.mo = S.mo || {};
+function moCheck(i){
+  var v = norm($("mo" + (i + 1)).value), fb = $("mo" + (i + 1) + "fb");
+  if (v === MW[i]) { fb.className = "fb ok"; fb.textContent = "✔ Correct!"; S.mo[i] = true; save(); }
+  else { fb.className = "fb no"; fb.textContent = "✘ Not quite. Decode one letter at a time using the table."; }
+  if (S.mo[0] && S.mo[1]) { $("extras").classList.add("done"); award("morse"); drawSteps(); }
+}
+$("mo1c").onclick = function(){ moCheck(0); }; $("mo2c").onclick = function(){ moCheck(1); };
+if (S.mo[0]) $("mo1").value = MW[0]; if (S.mo[1]) $("mo2").value = MW[1];
+if (S.mo[0] && S.mo[1]) $("extras").classList.add("done");
+
+/* ---------- certificate and summary ---------- */
+function results(){
+  var r = qsDone(QUIZ, S.qz);
+  var got = TROPHIES.filter(function(t){ return S.t[t[0]]; });
+  var ms = MISSIONS.filter(function(m){ return S["done_" + m]; }).length;
+  return {r: r, got: got, ms: ms};
+}
+function drawCert(){
+  var c = $("certPreview"), g = c.getContext("2d"), R = results();
+  g.fillStyle = "#07152B"; g.fillRect(0, 0, 1200, 800);
+  g.fillStyle = "rgba(255,255,255,.7)";
+  for (var i = 0; i < 60; i++) { g.beginPath(); g.arc((i * 197) % 1200, (i * 113) % 800, 1.5 + (i % 3), 0, 7); g.fill(); }
+  g.fillStyle = "#fff"; roundRect(g, 40, 40, 1120, 720, 28); g.fill();
+  g.strokeStyle = "#C8102E"; g.lineWidth = 8; roundRect(g, 58, 58, 1084, 684, 22); g.stroke();
+  g.strokeStyle = "#0F7A43"; g.lineWidth = 3; roundRect(g, 72, 72, 1056, 656, 18); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#C8102E";
+  g.font = "700 30px Lexend, Arial, sans-serif"; g.fillText("Operation Present Vault", 600, 140);
+  g.fillStyle = "#0B1F3A"; g.font = "700 56px Lexend, Arial, sans-serif"; g.fillText(S.vault ? "Chief Elf Engineer" : "Elf Engineer in Training", 600, 212);
+  g.fillStyle = "#0B3C7A"; g.font = "700 44px Lexend, Arial, sans-serif"; g.fillText((S.name || "Your name here") + (S.form ? "  (" + S.form + ")" : ""), 600, 292);
+  g.fillStyle = "#1B2A41"; g.font = "400 26px Lexend, Arial, sans-serif";
+  g.fillText("Missions completed: " + R.ms + " of 6     Vault: " + (S.vault ? "OPENED" : "still locked"), 600, 362);
+  g.fillText("Christmas quiz: " + R.r.s + " / 10     Trophies: " + R.got.length + " of " + TROPHIES.length, 600, 406);
+  g.font = "44px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+  TROPHIES.forEach(function(t, i){ var x = 600 + (i - (TROPHIES.length - 1) / 2) * 92; g.globalAlpha = S.t[t[0]] ? 1 : 0.15; g.fillText(t[1], x, 500); });
+  g.globalAlpha = 1;
+  g.font = "400 20px Lexend, Arial, sans-serif"; g.fillStyle = "#64748B";
+  wrapText(g, R.got.map(function(t){ return t[2]; }).join(", ") || "No trophies yet", 600, 562, 1000, 28);
+  g.fillText(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) + "  ·  Year 7 Computer Science", 600, 690);
+  $("summary").value = summaryText();
+}
+function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function wrapText(g, t, x, y, max, lh){ var words = t.split(" "), line = ""; words.forEach(function(w){ var test = line ? line + " " + w : w; if (g.measureText(test).width > max && line) { g.fillText(line, x, y); line = w; y += lh; } else line = test; }); g.fillText(line, x, y); }
+function summaryText(){
+  var R = results();
+  return "Operation Present Vault: Year 7 Christmas Mission\n" +
+    "Name: " + (S.name || "(not filled in)") + "   Form: " + (S.form || "(not filled in)") + "\n" +
+    "Date: " + new Date().toLocaleDateString("en-GB") + "\n" +
+    "Missions completed: " + R.ms + " of 6\n" +
+    "Vault: " + (S.vault ? "opened" : "still locked") + "\n" +
+    "Christmas quiz: " + R.r.s + " / 10\n" +
+    "Trophies (" + R.got.length + " of " + TROPHIES.length + "): " + (R.got.map(function(t){ return t[2]; }).join(", ") || "none yet") + "\n";
+}
+function copyText(t, cb){
+  function fallback(){ var ta = $("summary"); var old = ta.value; ta.value = t; ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.value = old; cb(ok); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ cb(true); }, fallback); else fallback();
+}
+function needName(){
+  if (!S.name) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ Fill in your name at the top of the page first."; $("nm").focus(); return true; }
+  return false;
+}
+$("dlCert").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  var c = $("certPreview"), file = "present-vault-certificate-" + (S.name || "pupil").replace(/[^a-z0-9]+/gi, "-") + ".png";
+  try {
+    c.toBlob(function(blob){
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      $("finMsg").className = "fb ok"; $("finMsg").textContent = "✔ Saved as " + file + " (look in your Downloads folder). Upload it to the Teams assignment and click Hand in.";
+    });
+  } catch (e) { $("finMsg").className = "fb no"; $("finMsg").textContent = "✘ The download was blocked. Use Copy my results instead."; }
+};
+$("copySum").onclick = function(){
+  if (needName()) return;
+  drawCert();
+  copyText(summaryText(), function(ok){
+    $("finMsg").className = "fb " + (ok ? "ok" : "no");
+    $("finMsg").textContent = ok ? "✔ Copied. Paste it into the Teams assignment and click Hand in." : "✘ Copy didn't work. Select the text in the box below and press Ctrl + C.";
+  });
+};
+
+/* ---------- one page at a time ---------- */
+var PAGES = [["start", "Briefing"], ["m1", "1"], ["m2", "2"], ["m3", "3"], ["m4", "4"], ["m5", "5"], ["m6", "6"], ["vault", "🔒 Vault"], ["quiz", "Quiz"], ["extras", "Extras"], ["finish", "Hand it in"]];
+var LONG = {m1: "Mission 1", m2: "Mission 2", m3: "Mission 3", m4: "Mission 4", m5: "Mission 5", m6: "Mission 6", vault: "The vault", quiz: "The Christmas quiz", extras: "Elf extras (if you have time)", finish: "Hand it in"};
+var stepper = document.createElement("nav"); stepper.className = "stepper"; stepper.setAttribute("aria-label", "Pages");
+document.querySelector(".shelf").appendChild(stepper);
+PAGES.forEach(function(pg, i){
+  var el = $(pg[0]); el.classList.add("page");
+  var b = document.createElement("button"); b.className = "step"; b.id = "step-" + pg[0];
+  b.textContent = /^m\d$/.test(pg[0]) ? "Mission " + pg[1] : pg[1];
+  b.onclick = function(){ go(i); };
+  stepper.appendChild(b);
+  var nav = document.createElement("div"); nav.className = "pnav";
+  if (i > 0) { var bk = document.createElement("button"); bk.className = "btn alt"; bk.textContent = "← Back"; bk.onclick = function(){ go(i - 1); }; nav.appendChild(bk); }
+  if (i < PAGES.length - 1) {
+    var nx = document.createElement("button"); nx.className = "btn next"; nx.id = "next-" + pg[0];
+    nx.textContent = "Next: " + LONG[PAGES[i + 1][0]] + " →";
+    nx.onclick = function(){ go(i + 1); }; nav.appendChild(nx);
+  }
+  el.appendChild(nav);
+});
+function drawSteps(){
+  PAGES.forEach(function(pg, i){
+    var b = $("step-" + pg[0]); if (!b) return;
+    b.classList.toggle("cur", i === S.page);
+    b.classList.toggle("done", $(pg[0]).classList.contains("done") && i !== S.page);
+  });
+  var vb = $("step-vault"); if (vb) vb.textContent = S.vault ? "🔓 Vault" : "🔒 Vault";
+}
+function go(i){
+  S.page = i; save();
+  PAGES.forEach(function(pg, j){ $(pg[0]).classList.toggle("on", j === i); });
+  if (PAGES[i][0] === "finish") drawCert();
+  drawSteps();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- restore ---------- */
+MISSIONS.forEach(function(m){ if (S["done_" + m]) { $(m).classList.add("done"); showTag(m); } });
+if (S.vault) openVault();
+drawPieces(); drawShelf(); quizDone(false); drawCert();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCert);
+go(typeof S.page === "number" && S.page >= 0 && S.page < PAGES.length ? S.page : 0);
+
+})();
+</script>
+</body>
+</html>
