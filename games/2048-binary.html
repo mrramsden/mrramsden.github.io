@@ -84,7 +84,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .cells,.layer{position:absolute;inset:8px}
 .cell,.tile{position:absolute;width:25%;height:25%;padding:clamp(4px,1.1%,7px)}
 .cell::after{content:"";display:block;height:100%;background:var(--cell);border-radius:10px}
-.tile{container-type:inline-size;transform:translate(calc(var(--c)*100%),calc(var(--r)*100%));transition:transform 180ms cubic-bezier(.25,.8,.35,1);z-index:2}
+.tile{container-type:inline-size;transform:translate(calc(var(--c)*100%),calc(var(--r)*100%));transition:transform 150ms ease-in-out;z-index:2}
+@media (prefers-reduced-motion:reduce){.tile{transition:transform 150ms ease-in-out!important}}
 .tile.gone{z-index:1}
 .face{position:relative;height:100%;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;box-shadow:inset 0 0 0 6.5cqi var(--bc),inset 0 -3px 0 rgba(0,0,0,.12)}
 .face span{display:block;font-size:var(--fs);white-space:pre}
@@ -92,8 +93,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .showbase .face.bin{padding-right:22%}
 .face i{display:none;position:absolute;right:11%;bottom:9%;font-style:normal;font-size:15cqi;font-weight:800;line-height:1;opacity:.85;font-stretch:100%}
 .showbase .face i{display:block}
-.new .face{animation:appear 170ms 170ms backwards}
-.merged .face{animation:pop 210ms 170ms backwards}
+.new .face{animation:appear 170ms 140ms backwards}
+.merged .face{animation:pop 210ms 140ms backwards}
 @keyframes appear{from{opacity:0;transform:scale(.3)}}
 @keyframes pop{0%{transform:scale(.2)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
 .over{position:absolute;inset:0;z-index:5;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:10px}
@@ -211,7 +212,7 @@ function create(t,cls){
   el.appendChild(document.createElement('div'));
   els.set(t.id,el);place(t);paint(el,t);layer.appendChild(el);
 }
-function retire(t){const el=els.get(t.id);if(!el)return;el.classList.add('gone');els.delete(t.id);setTimeout(()=>el.remove(),200)}
+function retire(t){const el=els.get(t.id);if(!el)return;el.classList.add('gone');els.delete(t.id);setTimeout(()=>el.remove(),160)}
 function renderAll(){layer.innerHTML='';els=new Map();tiles.forEach(t=>create(t))}
 
 function empties(){const used=new Set(tiles.map(t=>t.r*4+t.c)),e=[];for(let i=0;i<16;i++)if(!used.has(i))e.push(i);return e}
