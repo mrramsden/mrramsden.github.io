@@ -147,7 +147,7 @@ async def main(base):
         await pg.screenshot(path=os.path.join(HERE, "xmas12_phone.png"), full_page=False)
 
         await pg.click("a.homelink"); await pg.wait_for_load_state("load")
-        check(pg.url == base + "ks5/", "A Level link goes back to the KS5 page")
+        check(pg.url == base + "ks5/programming/", "A Level Programming link goes back to the A Level Programming page")
         check(not errs, "no page errors " + str(errs))
         await br.close()
     print("problems:", problems)

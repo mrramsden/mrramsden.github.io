@@ -1,0 +1,226 @@
+{
+ "ks4/pseudocode-playground.html": {
+  "c": "var(--green)",
+  "icon": "code",
+  "t": "Pseudocode playground",
+  "d": "Write OCR Exam Reference Language, run it, step through it line by line and see the same program in Python. Includes a trace table trainer.",
+  "go": "Open the playground &rarr;"
+ },
+ "ks4/neko-cafe.html": {
+  "c": "var(--amber)",
+  "icon": "board",
+  "t": "Neko Neko Café",
+  "d": "Twelve small tasks in a cat café kitchen: printing, input, if, lists, loops and a first go at files.",
+  "go": "Open the café &rarr;"
+ },
+ "ks4/pocket-pet.html": {
+  "c": "var(--green)",
+  "icon": "board",
+  "t": "The Pocket Pet Project",
+  "d": "Raise a virtual pet stored in a list: subroutines, parameters, return values, a menu loop and saving to a file.",
+  "go": "Hatch your pet &rarr;"
+ },
+ "ks4/station-x.html": {
+  "c": "var(--teal)",
+  "icon": "board",
+  "t": "Station X",
+  "d": "A Bletchley-style cypher board: strings, loops and lists, ending with cracking a real Caesar intercept.",
+  "go": "Open Station X &rarr;"
+ },
+ "ks4/crystal-caves.html": {
+  "c": "var(--teal)",
+  "icon": "board",
+  "t": "Crystal Caves",
+  "d": "Explore a cave stored as a 2D list: move, collect crystals, dodge traps and enemies. Bronze, Silver and Gold cards for every task.",
+  "go": "Enter the caves &rarr;"
+ },
+ "ks4/dungeon-architect.html": {
+  "c": "var(--purple)",
+  "icon": "board",
+  "t": "The Dungeon Architect",
+  "d": "Build a revision dungeon one chamber at a time: subroutines, a reusable question engine, rewards and a saved high score.",
+  "go": "Start building &rarr;"
+ },
+ "ks5/robot-game-procedural.html@ks4": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "The Robot Game (stretch)",
+  "d": "Rescue the prince from fifteen rooms of killer robots using subroutines, parameters and return values.",
+  "go": "Start the mission &rarr;"
+ },
+ "ks4/sorting-visualiser.html": {
+  "c": "var(--blue)",
+  "icon": "board",
+  "t": "Sorting visualiser",
+  "d": "Watch bubble, insertion and merge sort (and a few extras) sort the same bars, and compare how many comparisons and swaps each one makes.",
+  "go": "Open the visualiser &rarr;"
+ },
+ "ks4/bitmap-images.html": {
+  "c": "var(--teal)",
+  "icon": "bitmap",
+  "t": "Bitmap images",
+  "d": "Pixels, resolution, colour depth, file size calculations and compression, ending with an end-of-unit practice assessment.",
+  "go": "Start the unit &rarr;"
+ },
+ "ks4/gcse-jeopardy.html": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "Revision Jeopardy",
+  "d": "Pick a topic and play in teams: the CPU, translators, memory and storage, and Boolean logic.",
+  "go": "Play Jeopardy &rarr;"
+ },
+ "ks5/algorithms-lab.html": {
+  "c": "var(--purple)",
+  "icon": "flask",
+  "t": "Algorithms lab",
+  "d": "Searching, sorting, shortest path, data structures, traversals and Big O, with a quiz.",
+  "go": "Open the lab &rarr;"
+ },
+ "ks5/merge-sort-recursion.html": {
+  "c": "var(--teal)",
+  "icon": "bars",
+  "t": "Merge sort: the recursion",
+  "d": "Watch the call stack grow and shrink, and compare the real order with the textbook picture.",
+  "go": "Step through it &rarr;"
+ },
+ "ks5/dijkstra-table-method.html": {
+  "c": "var(--blue)",
+  "icon": "graph",
+  "t": "Dijkstra's algorithm",
+  "d": "The table method, one row at a time, with two graphs to try yourself.",
+  "go": "Practise Dijkstra &rarr;"
+ },
+ "ks5/a-star-table-method.html": {
+  "c": "var(--orange)",
+  "icon": "graph",
+  "t": "The A* algorithm",
+  "d": "The table method with a heuristic, one row at a time, with two graphs to try yourself.",
+  "go": "Practise A* &rarr;"
+ },
+ "ks4/sorting-visualiser.html@ks5": {
+  "c": "var(--blue)",
+  "icon": "board",
+  "t": "Sorting visualiser",
+  "d": "Watch bubble, insertion, merge and quick sort run side by side with their Big O, plus a few extras to compare.",
+  "go": "Open the visualiser &rarr;"
+ },
+ "ks5/boolean-algebra-slips.html": {
+  "c": "var(--green)",
+  "icon": "logic",
+  "t": "Common slips in Boolean algebra",
+  "d": "A step checker for your working, truth tables, words to logic, K-maps and adders.",
+  "go": "Fix the slips &rarr;"
+ },
+ "ks4/pseudocode-playground.html@ks5": {
+  "c": "var(--deep)",
+  "icon": "code",
+  "t": "Pseudocode playground",
+  "d": "Write OCR Exam Reference Language, run it, step through it line by line and see the same program in Python.",
+  "go": "Open the playground &rarr;"
+ },
+ "ks5/robot-game-procedural.html": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "The Robot Game: procedural",
+  "d": "Fifteen rooms, killer robots and a prince to rescue, built from subroutines with parameters and return values.",
+  "go": "Start the mission &rarr;"
+ },
+ "ks5/robot-game-oop.html": {
+  "c": "var(--purple)",
+  "icon": "board",
+  "t": "The Robot Game: object-oriented",
+  "d": "The same mission rebuilt with Robot, Princess and Game classes.",
+  "go": "Start the mission &rarr;"
+ },
+ "ks5/shelter-project.html": {
+  "c": "var(--teal)",
+  "icon": "board",
+  "t": "The Shelter Project",
+  "d": "Run an animal shelter with a Pet class: attributes, methods, a list of objects and a Dragon subclass that inherits from Pet.",
+  "go": "Open the shelter &rarr;"
+ },
+ "ks5/ashwood-manor.html": {
+  "c": "var(--green)",
+  "icon": "board",
+  "t": "Ashwood Manor",
+  "d": "Map a haunted manor as an adjacency matrix, find dead ends, then use breadth-first search to find the shortest way out.",
+  "go": "Enter the manor &rarr;"
+ },
+ "ks4/crystal-caves.html@ks5": {
+  "c": "var(--blue)",
+  "icon": "board",
+  "t": "Crystal Caves",
+  "d": "A 2D-list cave game in nine tasks. Switch to KS5 mode to unlock the dictionary and object-oriented Gold cards.",
+  "go": "Enter the caves &rarr;"
+ },
+ "ks5/noticeboard.html": {
+  "c": "var(--amber)",
+  "icon": "board",
+  "t": "Little Ashford Noticeboard",
+  "d": "Filter a village noticeboard with lists, string searching and functions until a hidden message appears.",
+  "go": "Read the notices &rarr;"
+ },
+ "ks5/cheque-printer.html": {
+  "c": "var(--green)",
+  "icon": "board",
+  "t": "The Cheque Printer",
+  "d": "Make a bank's cheque printer write amounts in words. Simple, until the awkward cheques arrive. Each stage builds on the last without breaking it.",
+  "go": "Print a cheque &rarr;"
+ },
+ "ks5/neko-christmas.html": {
+  "c": "var(--purple)",
+  "icon": "board",
+  "t": "Neko Neko Café: Christmas Rush",
+  "d": "Twelve festive jobs over two lessons, all functions checked with awkward test data: validation, dictionaries, 2D lists, bubble sort, binary search, recursion and a Secret Santa cipher. Runs real Python in the page.",
+  "go": "Start your shift &rarr;"
+ },
+ "ks5/alevel-jeopardy.html": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "Revision Jeopardy",
+  "d": "Pick a topic and play in teams: object-oriented programming, data structures, databases and computational thinking.",
+  "go": "Play Jeopardy &rarr;"
+ },
+ "ks3/year-8/storage-through-time.html": {
+  "c": "var(--purple)",
+  "icon": "storage",
+  "t": "Storage Through Time",
+  "d": "Research eleven storage devices, then play Which holds more? and Pick the storage.",
+  "go": "Start researching &rarr;"
+ },
+ "ks3/year-8/bitbot-robot-brain-challenges.html": {
+  "c": "var(--teal)",
+  "icon": "robot",
+  "t": "Robot Brain Challenges",
+  "d": "Lesson 1: four micro:bit challenges in MakeCode, from indicator lights to a radio remote control.",
+  "go": "Start the challenges &rarr;"
+ },
+ "ks3/year-8/bitbot-mission-control.html": {
+  "c": "var(--teal)",
+  "icon": "robot",
+  "t": "BitBot Mission Control",
+  "d": "Lesson 1 to work through on your own: micro:bit refresher, bug hunt, Bronze to Gold builds and meet the robot, with trophies and a certificate.",
+  "go": "Start the missions &rarr;"
+ },
+ "games/2048-binary.html": {
+  "c": "var(--blue)",
+  "icon": "tiles",
+  "t": "2048: Binary Edition",
+  "d": "The sliding tile puzzle, played in decimal, binary, hex or a random mix. Spot that 1000 0000 in binary is 80 in hex before you merge.",
+  "go": "Play 2048 &rarr;"
+ },
+ "ks4/gcse-jeopardy.html@games": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "Revision Jeopardy: GCSE",
+  "d": "Pick a topic and play in teams: the CPU, translators, memory and storage, and Boolean logic.",
+  "go": "Play Jeopardy &rarr;"
+ },
+ "ks5/alevel-jeopardy.html@games": {
+  "c": "var(--orange)",
+  "icon": "board",
+  "t": "Revision Jeopardy: A Level",
+  "d": "Pick a topic and play in teams: object-oriented programming, data structures, databases and computational thinking.",
+  "go": "Play Jeopardy &rarr;"
+ }
+}

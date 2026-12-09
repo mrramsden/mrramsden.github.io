@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 Binary Edition</title>
+<style>
+/* VOICE: playful classroom game, tidy and confident, nothing childish.
+   IDEA: the classic 2048 board, re-lettered so every tile can be read in base 10, 2 or 16, or a mix.
+   PICTURE: the board itself, large, with a side panel that explains each merge.
+   COLOUR and TYPE: blue value ramp; each base owns a border colour (violet 10, green 2, amber 16); Archivo, narrowed for binary.
+   LAYOUT: modest title and scores, mode switch, board left and learning panel right, stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fc,#0a1525);--ink:light-dark(#0f2747,#e4edfa);--soft:light-dark(#4a6283,#9fb3cf);--card:light-dark(#fff,#112137);--line:light-dark(#d6e2f0,#1f3352);--board:light-dark(#bcd0e8,#16273f);--cell:light-dark(#d7e4f3,#1d3150);--acc:light-dark(#1e5fae,#6fa8ec);--accink:light-dark(#fff,#08172b);--dec:#8b3dff;--bin:#18a957;--hex:#f59e0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 48px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.top h1{margin:0;font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:var(--soft)}
+.scores{display:flex;gap:10px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px;text-align:center;min-width:92px}
+.score small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.score b{font-size:24px;font-variant-numeric:tabular-nums}
+</style>
+<header class="top">
+  <div>
+    <h1>2048</h1>
+    <p>Binary edition. Same game, three ways to read the numbers.</p>
+  </div>
+  <div class="scores">
+    <div class="score"><small>Score</small><b id="score">0</b></div>
+    <div class="score"><small>Best</small><b id="best">0</b></div>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:repeat(6,auto);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{position:relative;border:0;background:none;color:var(--ink);padding:0 14px 6px;min-height:44px;border-radius:9px;font-weight:700;white-space:nowrap}
+.seg button::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:5px;border-radius:3px;background:var(--stripe)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.act{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 16px;border-radius:12px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn[aria-pressed] b{font-weight:800;color:var(--acc)}
+@media(max-width:980px){.act{margin-left:0}}
+@media(max-width:600px){.seg{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.seg button{padding:0 4px 6px}.act{width:100%}.act .btn{flex:1;padding:0 8px}#basebtn{flex-basis:100%}}
+</style>
+<div class="bar">
+  <div class="seg" role="radiogroup" aria-label="Number system">
+    <button role="radio" data-m="dec" aria-checked="true" style="--stripe:var(--dec)">Decimal</button>
+    <button role="radio" data-m="bin" aria-checked="false" style="--stripe:var(--bin)">Binary</button>
+    <button role="radio" data-m="hex" aria-checked="false" style="--stripe:var(--hex)">Hex</button>
+    <button role="radio" data-m="db" aria-checked="false" style="--stripe:linear-gradient(90deg,var(--dec) 50%,var(--bin) 50%)">Dec &amp; Bin</button>
+    <button role="radio" data-m="dh" aria-checked="false" style="--stripe:linear-gradient(90deg,var(--dec) 50%,var(--hex) 50%)">Dec &amp; Hex</button>
+    <button role="radio" data-m="all" aria-checked="false" style="--stripe:linear-gradient(90deg,var(--dec) 33.3%,var(--bin) 33.3% 66.6%,var(--hex) 66.6%)">All</button>
+  </div>
+  <div class="act">
+    <button class="btn" id="basebtn" aria-pressed="true">Base numbers <b id="baseon">on</b></button>
+    <button class="btn" id="undo" disabled>Undo</button>
+    <button class="btn main" id="new">New game</button>
+  </div>
+</div>
+
+<style>
+.main-grid{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.main-grid{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}}
+.board{position:relative;width:100%;max-width:500px;aspect-ratio:1;background:var(--board);border-radius:16px;touch-action:none;user-select:none;box-shadow:0 10px 30px -14px rgba(15,39,71,.45)}
+.cells,.layer{position:absolute;inset:8px}
+.cell,.tile{position:absolute;width:25%;height:25%;padding:clamp(4px,1.1%,7px)}
+.cell::after{content:"";display:block;height:100%;background:var(--cell);border-radius:10px}
+.tile{container-type:inline-size;transform:translate(calc(var(--c)*100%),calc(var(--r)*100%));transition:transform 180ms cubic-bezier(.25,.8,.35,1);z-index:2}
+.tile.gone{z-index:1}
+.face{position:relative;height:100%;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;box-shadow:inset 0 0 0 6.5cqi var(--bc),inset 0 -3px 0 rgba(0,0,0,.12)}
+.face span{display:block;font-size:var(--fs);white-space:pre}
+.face.bin{align-items:flex-end;padding-right:12%;font-stretch:75%;font-weight:700}
+.showbase .face.bin{padding-right:22%}
+.face i{display:none;position:absolute;right:11%;bottom:9%;font-style:normal;font-size:15cqi;font-weight:800;line-height:1;opacity:.85;font-stretch:100%}
+.showbase .face i{display:block}
+.new .face{animation:appear 170ms 170ms backwards}
+.merged .face{animation:pop 210ms 170ms backwards}
+@keyframes appear{from{opacity:0;transform:scale(.3)}}
+@keyframes pop{0%{transform:scale(.2)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+.over{position:absolute;inset:0;z-index:5;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:10px}
+.over.show{display:flex}
+.over h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05}
+.over p{margin:0;color:var(--soft);max-width:30ch}
+.over .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+</style>
+<div class="main-grid">
+  <div class="board showbase" id="board" aria-label="Game board. Use the arrow keys to move the tiles.">
+    <div class="cells" id="cells"></div>
+    <div class="layer" id="layer"></div>
+    <div class="over" id="over">
+      <h2 id="oh"></h2>
+      <p id="op"></p>
+      <div class="row" id="orow"></div>
+    </div>
+  </div>
+
+<style>
+.panel{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.big{font-size:clamp(20px,2.6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35}
+.num{white-space:nowrap;border-bottom:4px solid var(--bc);padding-bottom:1px}
+.num.bin{font-stretch:80%}
+.num sub{font-size:.55em;margin-left:1px}
+.nosub .num sub{display:none}
+.note{margin:6px 0 0;color:var(--soft);font-size:15px}
+.tot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.tot dt{color:var(--soft);font-size:14px;padding-top:3px;border-left:5px solid var(--bc);padding-left:8px}
+.tot dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;overflow-wrap:anywhere}
+.tot dd.b{font-stretch:80%}
+.keys{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.key li{display:flex;align-items:center;gap:6px}
+.key li::before{content:"";width:18px;height:12px;border-radius:3px;border:4px solid var(--bc)}
+</style>
+  <aside class="panel">
+    <div class="card">
+      <h3>Last merge</h3>
+      <div class="big" id="merge">Slide the tiles to make your first merge.</div>
+      <p class="note" id="mnote"></p>
+    </div>
+    <div class="card">
+      <h3>Everything on the board adds up to</h3>
+      <dl class="tot">
+        <dt style="--bc:var(--dec)">Decimal</dt><dd id="tdec">0</dd>
+        <dt style="--bc:var(--bin)">Binary</dt><dd class="b" id="tbin">0</dd>
+        <dt style="--bc:var(--hex)">Hex</dt><dd id="thex">0</dd>
+      </dl>
+      <p class="note" id="tnote"></p>
+    </div>
+    <div class="card">
+      <h3>How to play</h3>
+      <ul class="keys">
+        <li>Arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> slide every tile. Swipe on a tablet or phone.</li>
+        <li>Two tiles with the same value merge into one worth double, even if they are shown in different bases.</li>
+        <li>In the mixed modes, each new tile picks its base at random.</li>
+        <li><kbd>1</kbd> to <kbd>6</kbd> switch modes at any point. Binary tiles show four bits per line, and each line is one hex digit.</li>
+      </ul>
+      <ul class="key" aria-label="Border colours">
+        <li style="--bc:var(--dec)">Decimal, base 10</li>
+        <li style="--bc:var(--bin)">Binary, base 2</li>
+        <li style="--bc:var(--hex)">Hex, base 16</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const layer=$('#layer'),cellsEl=$('#cells'),board=$('#board');
+const PAL={2:['#e7f0fb','#10305a'],4:['#cfe1f6','#10305a'],8:['#a8cbf0','#10305a'],16:['#7cb0e8','#fff'],32:['#4f93dd','#fff'],64:['#2b76cc','#fff'],128:['#1e5fae','#fff'],256:['#174c8f','#fff'],512:['#113c74','#fff'],1024:['#0b2c59','#fff'],2048:['#e8505b','#fff']};
+const palFor=v=>PAL[v]||['#2d3748','#fff'];
+const MODES={dec:['dec'],bin:['bin'],hex:['hex'],db:['dec','bin'],dh:['dec','hex'],all:['dec','bin','hex']};
+const ORDER=['dec','bin','hex','db','dh','all'];
+const RADIX={dec:10,bin:2,hex:16};
+const BNAME={dec:'decimal',bin:'binary',hex:'hex'};
+const NOTES={
+  dec:'Every tile is a power of 2. Switch to binary to see the pattern.',
+  bin:'Adding a number to itself doubles it. In binary that shifts every bit one place left, with a 0 on the end.',
+  hex:'Powers of 2 in hex are always 1, 2, 4 or 8 followed by zeros, so tiles never show letters. Letters can turn up in the board total.',
+  mix:'Tiles merge when their values match, whatever base they are shown in. The new tile picks a base at random.'};
+const KEY='binary2048-v1';
+let tiles=[],score=0,best=0,mode='dec',won=false,uid=0,undoSnap=null,els=new Map(),lastMerge=null,showBase=true;
+
+for(let r=0;r<4;r++)for(let c=0;c<4;c++)cellsEl.insertAdjacentHTML('beforeend',`<div class="cell" style="transform:translate(${c*100}%,${r*100}%)"></div>`);
+
+const pick=()=>{const a=MODES[mode];return a[Math.floor(Math.random()*a.length)]};
+function nibbles(v){const b=v.toString(2),n=[];for(let i=b.length;i>0;i-=4)n.unshift(b.slice(Math.max(0,i-4),i));return n}
+function binText(v){return nibbles(v).join(' ')}
+function fmtPlain(v,b){return b==='bin'?binText(v):b==='hex'?v.toString(16).toUpperCase():String(v)}
+function sizeFor(len){return len<=2?42:len<=3?34:len<=4?26:21}
+const BIN_FS=[0,32,27,22,18];
+function numHTML(v,b){return `<span class="num ${b}" style="--bc:var(--${b})">${fmtPlain(v,b)}<sub>${RADIX[b]}</sub></span>`}
+function paint(el,t){
+  const f=el.firstChild,[bg,fg]=palFor(t.v),b=t.b;
+  f.className='face'+(b==='bin'?' bin':'');
+  f.style.background=bg;f.style.color=fg;f.style.setProperty('--bc',`var(--${b})`);
+  let html,fs;
+  if(b==='bin'){const n=nibbles(t.v);html=n.map(l=>`<span>${l}</span>`).join('');fs=BIN_FS[Math.min(n.length,4)]}
+  else{const s=fmtPlain(t.v,b);html=`<span>${s}</span>`;fs=sizeFor(s.length)}
+  f.style.setProperty('--fs',fs+'cqi');
+  f.innerHTML=html+`<i>${RADIX[b]}</i>`;
+  el.setAttribute('aria-label',`${t.v}, shown in ${BNAME[b]}`);
+}
+function place(t){const el=els.get(t.id);if(el){el.style.setProperty('--r',t.r);el.style.setProperty('--c',t.c)}}
+function create(t,cls){
+  const el=document.createElement('div');
+  el.className='tile'+(cls?' '+cls:'');
+  el.appendChild(document.createElement('div'));
+  els.set(t.id,el);place(t);paint(el,t);layer.appendChild(el);
+}
+function retire(t){const el=els.get(t.id);if(!el)return;el.classList.add('gone');els.delete(t.id);setTimeout(()=>el.remove(),200)}
+function renderAll(){layer.innerHTML='';els=new Map();tiles.forEach(t=>create(t))}
+
+function empties(){const used=new Set(tiles.map(t=>t.r*4+t.c)),e=[];for(let i=0;i<16;i++)if(!used.has(i))e.push(i);return e}
+function spawn(){const e=empties();if(!e.length)return;const i=e[Math.floor(Math.random()*e.length)];const t={id:++uid,v:Math.random()<.9?2:4,r:Math.floor(i/4),c:i%4,b:pick()};tiles.push(t);create(t,'new')}
+function lineCell(d,i,j){return d==='left'?[i,j]:d==='right'?[i,3-j]:d==='up'?[j,i]:[3-j,i]}
+function canMove(){
+  if(tiles.length<16)return true;
+  const g=[...Array(4)].map(()=>Array(4).fill(0));tiles.forEach(t=>g[t.r][t.c]=t.v);
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(c<3&&g[r][c]===g[r][c+1])return true;if(r<3&&g[r][c]===g[r+1][c])return true}
+  return false;
+}
+function plainTiles(){return tiles.map(t=>({v:t.v,r:t.r,c:t.c,b:t.b}))}
+function snapshot(){return {tiles:plainTiles(),score,won,lastMerge}}
+
+function move(d){
+  if($('#over').classList.contains('show'))return;
+  const g=[...Array(4)].map(()=>Array(4).fill(null));tiles.forEach(t=>g[t.r][t.c]=t);
+  const out=[];let moved=false,gained=0,top=null;
+  for(let i=0;i<4;i++){
+    const pos=[0,1,2,3].map(j=>lineCell(d,i,j)),line=[];
+    for(const [pr,pc] of pos){
+      const t=g[pr][pc];if(!t)continue;
+      const last=line[line.length-1];
+      if(last&&!last.m&&last.v===t.v){
+        const nt={id:++uid,v:t.v*2,r:last.r,c:last.c,b:pick()};
+        if(!top||nt.v>top.v)top={v:nt.v,a:last.t.b,b:t.b,c:nt.b};
+        last.m=true;last.src=[last.t,t];last.t=nt;last.v=nt.v;
+        moved=true;gained+=nt.v;
+      }else{
+        const [r,c]=pos[line.length];
+        if(t.r!==r||t.c!==c)moved=true;
+        line.push({t,v:t.v,m:false,r,c});
+      }
+    }
+    out.push(...line);
+  }
+  if(!moved)return;
+  undoSnap=snapshot();
+  const next=[];
+  for(const o of out){
+    if(o.m){o.src.forEach(s=>{s.r=o.r;s.c=o.c;place(s);retire(s)});next.push(o.t);create(o.t,'merged')}
+    else{o.t.r=o.r;o.t.c=o.c;place(o.t);next.push(o.t)}
+  }
+  tiles=next;score+=gained;if(top)lastMerge=top;
+  spawn();
+  if(score>best)best=score;
+  update();
+  if(!won&&tiles.some(t=>t.v===2048)){won=true;showOver('You made 2048!','That is 1000 0000 0000 in binary and 800 in hex. Keep going for 4096?',[['Keep going',hideOver,true],['New game',newGame]]);}
+  else if(!canMove())showOver('No moves left',`You scored ${score}. Undo your last move or start again.`,[['Undo',doUndo],['New game',newGame,true]]);
+  save();
+}
+
+function update(){
+  $('#score').textContent=score;$('#best').textContent=best;
+  $('#undo').disabled=!undoSnap;
+  board.classList.toggle('showbase',showBase);
+  document.body.classList.toggle('nosub',!showBase);
+  $('#basebtn').setAttribute('aria-pressed',showBase);$('#baseon').textContent=showBase?'on':'off';
+  const m=$('#merge');
+  if(lastMerge&&lastMerge.v){const h=lastMerge.v/2;m.innerHTML=`${numHTML(h,lastMerge.a)} + ${numHTML(h,lastMerge.b)} = ${numHTML(lastMerge.v,lastMerge.c)}`}
+  else m.textContent='Slide the tiles to make your first merge.';
+  $('#mnote').textContent=MODES[mode].length>1?NOTES.mix:NOTES[mode];
+  const sum=tiles.reduce((s,t)=>s+t.v,0);
+  $('#tdec').textContent=sum;$('#tbin').textContent=binText(sum);$('#thex').textContent=sum.toString(16).toUpperCase();
+  const ones=sum.toString(2).split('').filter(x=>x==='1').length;
+  $('#tnote').textContent=`${tiles.length} tiles on the board. The total needs ${sum.toString(2).length} bits, and ${ones} of them ${ones===1?'is a 1':'are 1s'}.`;
+}
+function setMode(m){
+  mode=m;const allowed=MODES[m];
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));
+  tiles.forEach(t=>{
+    if(allowed.length===1)t.b=allowed[0];
+    else if(!allowed.includes(t.b))t.b=pick();
+    const el=els.get(t.id);if(el)paint(el,t);
+  });
+  update();save();
+}
+function showOver(h,p,btns){
+  $('#oh').textContent=h;$('#op').textContent=p;
+  const row=$('#orow');row.innerHTML='';
+  btns.forEach(([label,fn,main])=>{const b=document.createElement('button');b.className='btn'+(main?' main':'');b.textContent=label;b.addEventListener('click',fn);row.appendChild(b)});
+  $('#over').classList.add('show');
+}
+function hideOver(){$('#over').classList.remove('show')}
+function newGame(){tiles=[];score=0;won=false;undoSnap=null;lastMerge=null;hideOver();renderAll();spawn();spawn();update();save()}
+function doUndo(){
+  if(!undoSnap)return;
+  tiles=undoSnap.tiles.map(t=>({id:++uid,...t}));score=undoSnap.score;won=undoSnap.won;lastMerge=undoSnap.lastMerge;undoSnap=null;
+  hideOver();renderAll();update();save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({tiles:plainTiles(),score,best,mode,won,lastMerge,showBase}))}catch(e){}}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!s)return false;
+    best=+s.best||0;mode=ORDER.includes(s.mode)?s.mode:'dec';
+    if(typeof s.showBase==='boolean')showBase=s.showBase;
+    if(!Array.isArray(s.tiles)||!s.tiles.length)return false;
+    tiles=s.tiles.filter(t=>Number.isInteger(t.v)&&t.r>=0&&t.r<4&&t.c>=0&&t.c<4).map(t=>({id:++uid,v:t.v,r:t.r,c:t.c,b:RADIX[t.b]?t.b:'dec'}));
+    score=+s.score||0;won=!!s.won;
+    lastMerge=s.lastMerge&&typeof s.lastMerge==='object'&&RADIX[s.lastMerge.a]&&RADIX[s.lastMerge.b]&&RADIX[s.lastMerge.c]?{v:+s.lastMerge.v,a:s.lastMerge.a,b:s.lastMerge.b,c:s.lastMerge.c}:null;
+    return tiles.length>0;
+  }catch(e){return false}
+}
+
+const KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',A:'left',D:'right',W:'up',S:'down'};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const n=+e.key;if(n>=1&&n<=6)return setMode(ORDER[n-1]);
+  const d=KEYMAP[e.key];if(!d)return;
+  e.preventDefault();move(d);
+});
+let sx=null,sy=null;
+board.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY});
+board.addEventListener('pointerup',e=>{
+  if(sx===null)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;
+  move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('#basebtn').addEventListener('click',()=>{showBase=!showBase;update();save()});
+$('#new').addEventListener('click',newGame);
+$('#undo').addEventListener('click',doUndo);
+
+if(load()){renderAll();setMode(mode);if(!canMove())showOver('No moves left',`You scored ${score}. Start a new game to try again.`,[['New game',newGame,true]])}
+else{setMode(mode);newGame()}
+}
+</script>
+</body>
+</html>

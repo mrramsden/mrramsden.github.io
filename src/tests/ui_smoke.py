@@ -19,15 +19,23 @@ from solutions4 import GOOD as G4         # noqa: E402
 # section page -> the pages its cards should open
 SECTIONS = {
     "christmas/": ["../ks3/year-7/operation-present-vault.html", "../ks3/year-9/neko-christmas.html", "../ks5/neko-christmas.html"],
+    "games/": ["2048-binary.html", "../ks4/gcse-jeopardy.html", "../ks5/alevel-jeopardy.html", "../ks3/year-8/storage-through-time.html"],
     "ks3/": ["year-7/", "year-8/", "year-9/"],
     "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html", "operation-present-vault.html"],
     "ks3/year-8/": ["storage-through-time.html", "bitbot-robot-brain-challenges.html", "bitbot-mission-control.html"],
     "ks3/year-9/": ["escape-the-dungeon-1.html", "escape-the-dungeon-2.html", "escape-the-dungeon-3.html", "heroes-dictionary.html", "python-rescue.html", "neko-christmas.html"],
-    "ks4/": ["pseudocode-playground.html", "neko-cafe.html", "pocket-pet.html", "station-x.html", "crystal-caves.html", "dungeon-architect.html", "../ks5/robot-game-procedural.html", "sorting-visualiser.html", "bitmap-images.html", "gcse-jeopardy.html"],
     "digital-futures/": ["year-8/", "year-9/"],
     "digital-futures/year-8/": ["fact-check-challenge.html", "design-basics-mission-control.html"],
     "digital-futures/year-9/": ["ai-and-society-missions.html"],
-    "ks5/": ["algorithms-lab.html", "merge-sort-recursion.html", "dijkstra-table-method.html", "a-star-table-method.html", "../ks4/sorting-visualiser.html", "boolean-algebra-slips.html", "../ks4/pseudocode-playground.html", "robot-game-procedural.html", "robot-game-oop.html", "shelter-project.html", "ashwood-manor.html", "../ks4/crystal-caves.html", "noticeboard.html", "cheque-printer.html", "neko-christmas.html", "alevel-jeopardy.html"],
+    "ks4/": ["programming/", "theory/", "revision/"],
+    "ks4/programming/": ["../pseudocode-playground.html", "../neko-cafe.html", "../pocket-pet.html", "../station-x.html", "../crystal-caves.html", "../dungeon-architect.html", "../../ks5/robot-game-procedural.html"],
+    "ks4/theory/": ["../sorting-visualiser.html", "../bitmap-images.html"],
+    "ks4/revision/": ["../gcse-jeopardy.html", "../../games/2048-binary.html"],
+    "ks5/": ["algorithms/", "programming/", "theory/", "revision/"],
+    "ks5/algorithms/": ["../algorithms-lab.html", "../merge-sort-recursion.html", "../dijkstra-table-method.html", "../a-star-table-method.html", "../../ks4/sorting-visualiser.html"],
+    "ks5/programming/": ["../../ks4/pseudocode-playground.html", "../robot-game-procedural.html", "../robot-game-oop.html", "../shelter-project.html", "../ashwood-manor.html", "../../ks4/crystal-caves.html", "../noticeboard.html", "../cheque-printer.html", "../neko-christmas.html"],
+    "ks5/theory/": ["../boolean-algebra-slips.html"],
+    "ks5/revision/": ["../alevel-jeopardy.html", "../../games/2048-binary.html"],
 }
 MOVED = ["escape-the-dungeon-1", "escape-the-dungeon-2", "escape-the-dungeon-3", "python-rescue"]
 # KS3 pages that moved into year folders (Nov 2026): old ks3/ address -> new home
@@ -70,7 +78,7 @@ async def main(base):
 
         await pg.goto(base)
         cards = await pg.locator("a.card").count()
-        print("welcome page cards:", cards); problems += cards != 5
+        print("welcome page cards:", cards); problems += cards != 6
         await pg.screenshot(path=os.path.join(HERE, "smoke_menu.png"), full_page=True)
         for sec, pages in SECTIONS.items():
             # reach each section page the way a pupil would: by clicking its card on the page above

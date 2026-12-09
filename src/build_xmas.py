@@ -27,7 +27,7 @@ VARIANTS = {
     "12": {
         "content": "xmas12_content", "out": ("ks5", "neko-christmas.html"), "up": "../",
         "title": "Neko Neko Café: Christmas Rush (Year 12 Python)",
-        "home": ("./", "Back to the A Level resources", "&larr; A Level"),
+        "home": ("programming/", "Back to A Level Programming", "&larr; A Level Programming"),
         "page": {"key": "nekoChristmasY12.v1", "app": "neko-christmas-y12", "eyebrow": "Year 12 Python", "subtitle": "Christmas Rush: Head Office",
                  "intro": "Christmas week, and the café has been promoted to its own head office. The cats need proper code this time: every job is a function that returns its answer. Twelve jobs across four shifts: Lesson 1 is the morning, Lesson 2 is the afternoon.",
                  "checkText": "When you think it works, press Check my code. I'll call your function with my own test data, some of it awkward, and tell you exactly what came back.",

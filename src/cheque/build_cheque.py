@@ -31,4 +31,4 @@ assert "__ENGINE__" not in page and "__STAGES__" not in page
 assert "—" not in page, "em dash in page"
 out = os.path.join(HERE, "..", "static", "cheque-printer.html")
 open(out, "w", encoding="utf-8").write(page)
-subprocess.run([sys.executable, os.path.join(HERE, "..", "add_static.py"), out, "ks5", "cheque-printer.html"], check=True)
+subprocess.run([sys.executable, os.path.join(HERE, "..", "add_static.py"), out, "ks5", "cheque-printer.html", "--back", "programming"], check=True)
