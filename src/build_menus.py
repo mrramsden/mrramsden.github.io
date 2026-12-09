@@ -84,7 +84,6 @@ PAGES = {
 GAMES = ("Games", "Games that practise Computer Science, for all year groups.", [
     ("Number games", "Binary and hex practice. Good for any year.", ["games/2048-binary.html"]),
     ("Revision games", "Team games for revising together in class.", ["ks4/gcse-jeopardy.html@games", "ks5/alevel-jeopardy.html@games"]),
-    ("How computers work", "Year 8 and up.", ["ks3/year-8/storage-through-time.html"]),
 ])
 
 BRAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
