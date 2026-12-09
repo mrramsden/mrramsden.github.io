@@ -19,10 +19,10 @@ from solutions4 import GOOD as G4         # noqa: E402
 # section page -> the pages its cards should open
 SECTIONS = {
     "christmas/": ["../ks3/year-7/operation-present-vault.html", "../ks3/year-9/neko-christmas.html", "../ks5/neko-christmas.html"],
-    "games/": ["2048-binary.html", "../ks4/gcse-jeopardy.html", "../ks5/alevel-jeopardy.html"],
+    "games/": ["watts-and-bots.html", "2048-binary.html", "../ks4/gcse-jeopardy.html", "../ks5/alevel-jeopardy.html"],
     "ks3/": ["year-7/", "year-8/", "year-9/"],
     "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html", "operation-present-vault.html"],
-    "ks3/year-8/": ["storage-through-time.html", "bitbot-robot-brain-challenges.html", "bitbot-mission-control.html"],
+    "ks3/year-8/": ["storage-through-time.html", "bitbot-robot-brain-challenges.html", "bitbot-mission-control.html", "../../games/watts-and-bots.html"],
     "ks3/year-9/": ["escape-the-dungeon-1.html", "escape-the-dungeon-2.html", "escape-the-dungeon-3.html", "heroes-dictionary.html", "python-rescue.html", "neko-christmas.html"],
     "digital-futures/": ["year-8/", "year-9/"],
     "digital-futures/year-8/": ["fact-check-challenge.html", "design-basics-mission-control.html"],

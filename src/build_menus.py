@@ -82,6 +82,7 @@ PAGES = {
 }
 
 GAMES = ("Games", "Games that practise Computer Science, for all year groups.", [
+    ("Programming puzzles", "Plan, trace and debug a program to solve each level.", ["games/watts-and-bots.html"]),
     ("Number games", "Binary and hex practice. Good for any year.", ["games/2048-binary.html"]),
     ("Revision games", "Team games for revising together in class.", ["ks4/gcse-jeopardy.html@games", "ks5/alevel-jeopardy.html@games"]),
 ])

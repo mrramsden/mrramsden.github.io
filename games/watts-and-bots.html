@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watts and Bots</title>
+<style>
+/* VOICE: playful puzzle game for Years 7 and 8, warm and plain, never babyish.
+   IDEA: an energy-saving robot switches off everything the family left on. Pupils program it with blocks.
+   PICTURE: a room at night seen from above, warm lamp glows, the robot moving tile by tile.
+   COLOUR and TYPE: navy night room, amber light, cyan for code; Chakra Petch headings, Lexend body, JetBrains Mono code.
+   LAYOUT: room on the left, program on the right, stacked on narrow screens. */
+:root{--bg:#0b1630;--panel:#13224a;--panel2:#0e1a3a;--line:#2f4a80;--ink:#e8f0ff;--soft:#a9bbdd;--cyan:#4cc9f0;--amber:#f5a524;--move:#2563eb;--act:#f5a524;--gold:#f2c14e;--silver:#c8d1dc;--bronze:#c98a4b;--good:#22c55e;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:1240px;margin:0 auto;padding:12px max(3vw,12px) 40px}
+.screen[hidden]{display:none!important}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.btn:hover{border-color:var(--cyan)}
+.btn.go{background:var(--good);border-color:var(--good);color:#06240f;font-weight:700}
+.btn.step{background:var(--cyan);border-color:var(--cyan);color:#06213a;font-weight:700}
+.btn.big{min-height:56px;font-size:19px;padding:0 32px;border-radius:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* home */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 0 8px}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:700;letter-spacing:.01em}
+.hero h1 span{color:var(--amber)}
+.beta{display:inline-block;padding:3px 10px;border-radius:7px;background:var(--amber);color:#0b1630;font:700 14px/1.4 Lexend,sans-serif;letter-spacing:.08em}
+.beta.sm{font-size:11px;padding:1px 7px;vertical-align:2px}
+.tag{font-family:'Chakra Petch',sans-serif;font-size:20px;color:var(--cyan)}
+.story{max-width:640px;color:var(--soft);margin:4px 0 0}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+@media (max-width:760px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.botcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:18px;background:var(--panel);border:3px solid #1c3260;text-align:center}
+.botcard[aria-pressed=true]{border-color:var(--cyan)}
+.botcard .pic{width:132px;height:132px;border-radius:14px;background:#1a2e5c;display:grid;place-items:center}
+.botcard b{font-family:'Chakra Petch',sans-serif;font-size:24px}
+.botcard small{color:var(--soft);font-size:14px;line-height:1.4}
+.botcard .chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--soft)}
+.botcard[aria-pressed=true] .chip{background:var(--cyan);color:#06213a}
+.homeactions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.reset{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;margin-top:22px}
+
+/* level select */
+.selhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.selhead h1{font-size:clamp(30px,4vw,40px)}
+.selhead p{margin:4px 0 0;color:var(--soft)}
+.tally{display:flex;gap:8px}
+.tally span{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:99px;padding:6px 14px;font-weight:700}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lvcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:16px;background:var(--panel);border:2px solid #1c3260;text-align:left;min-height:132px}
+.lvcard:hover:not([disabled]){border-color:var(--cyan)}
+.lvcard .n{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.lvcard b{font-family:'Chakra Petch',sans-serif;font-size:21px;line-height:1.2}
+.lvcard .m{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.lvcard[disabled]{opacity:.5}
+.soon{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--panel2);border:1px dashed var(--line);color:var(--soft)}
+
+/* play */
+.playhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 14px}
+.playhead .t{flex:1}
+.playhead small{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.playhead h1{font-size:clamp(22px,3vw,28px)}
+.play{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.play{grid-template-columns:1fr}}
+.goal{background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:12px;color:var(--soft);font-size:15px}
+.goal b{color:var(--ink)}
+.room{position:relative;margin:0 auto;padding:14px;border-radius:18px;background:#1b2640;box-shadow:inset 0 0 0 4px #24345a}
+.grid{display:grid;gap:4px;position:relative}
+.tile{position:relative;border-radius:6px;background:#2a3a5e;background-image:repeating-linear-gradient(90deg,transparent 0 23%,rgba(0,0,0,.14) 23% 24%);overflow:visible}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.glow{position:absolute;inset:-60%;z-index:2;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.45),rgba(255,206,110,0) 62%);pointer-events:none;transition:opacity .6s}
+.off .glow{opacity:0}
+.fanblades{transform-origin:50% 50%;transform-box:fill-box;animation:spin .5s linear infinite}
+.off .fanblades{animation:spindown 1.4s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spindown{from{transform:rotate(0)}to{transform:rotate(200deg)}}
+.tvscreen{transition:opacity .2s}
+.tvon{animation:flicker 1.8s steps(2) infinite}
+@keyframes flicker{50%{opacity:.82}}
+.off .tvscreen{opacity:0}
+.tvline{opacity:0}
+.off .tvline{animation:tvoff .6s ease-out forwards}
+@keyframes tvoff{0%{opacity:1;transform:scaleX(1)}70%{opacity:1;transform:scaleX(.05)}100%{opacity:0;transform:scaleX(0)}}
+.tvline{transform-box:fill-box;transform-origin:50% 50%}
+.bulb{transition:fill .5s}
+.botpos{position:absolute;left:0;top:0;transition:transform var(--spd,.35s) ease-in-out;pointer-events:none;z-index:5}
+.botspin{width:100%;height:100%;transition:transform var(--spd,.35s) ease-in-out}
+.botspin svg{width:100%;height:100%;display:block}
+.bump .botspin{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-6% 0}40%,80%{translate:6% 0}}
+.hop .botspin{animation:hop .5s ease-out 2}
+@keyframes hop{50%{scale:1.18}}
+.bubble{position:absolute;left:50%;top:-34%;translate:-50% 0;background:#fff;color:#0b1630;font-weight:800;font-family:'Chakra Petch',sans-serif;border-radius:50%;width:34%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(14px,2.2vw,22px);opacity:0;scale:.4;transition:opacity .2s,scale .2s}
+.bubble.show{opacity:1;scale:1}
+.spark{position:absolute;left:56%;top:6%;width:30%;opacity:0}
+.spark.show{animation:zap .6s ease-out}
+@keyframes zap{0%{opacity:0;scale:.5}30%{opacity:1;scale:1.1}100%{opacity:0;scale:1}}
+.status{min-height:52px;margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);font-size:15px}
+.status.bad{background:#3a1d2a;color:#ffd6d6}
+.status.win{background:#123a2a;color:#c8f7da}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border-radius:16px;padding:14px 16px}
+.card h2{font-size:15px;font-family:Lexend,sans-serif;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card h2 span{font-weight:400;color:var(--soft);font-size:14px}
+.medals{display:flex;flex-wrap:wrap;gap:8px}
+.medals span{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--panel2);font-size:14px}
+.palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.blk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:0;font-weight:600;text-align:left;width:100%}
+.blk.F,.blk.L,.blk.R{background:var(--move);color:#fff}
+.blk.P{background:var(--act);color:#0b1630}
+.blk svg{width:20px;height:20px;flex:none}
+.prog{display:flex;flex-direction:column;gap:6px;max-height:max(220px,calc(100vh - 430px));overflow-y:auto;padding:2px 4px 2px 0}
+.row{display:flex;align-items:center;gap:8px}
+.ln{width:22px;flex:none;text-align:right;font:500 13px 'JetBrains Mono',monospace;color:var(--soft)}
+.row .blk{flex:1;position:relative}
+.row.sel .blk{box-shadow:0 0 0 3px #fff}
+.row.now .blk{outline:3px solid var(--cyan);outline-offset:2px}
+.row.err .blk{outline:3px solid var(--bad);outline-offset:2px}
+.huh{position:absolute;right:8px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;background:#fff;color:#0b1630;font-weight:800;display:grid;place-items:center;font-size:14px}
+.del{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--soft);font-size:20px;line-height:1}
+.empty{flex:1;height:34px;border-radius:10px;border:2px dashed var(--line)}
+.insert{height:4px;border-radius:2px;background:var(--cyan);margin:-1px 0 -1px 30px}
+.tip{font-size:13px;color:var(--soft);margin:8px 0 0}
+.py{background:var(--panel2);border:1px solid var(--line)}
+.code{font:500 15px/1.6 'JetBrains Mono',monospace;max-height:220px;overflow:auto}
+.code div{display:flex;border-radius:4px;padding-right:6px}
+.code i{font-style:normal;width:30px;flex:none;color:var(--soft)}
+.code .hl{background:#1c3260}
+.code .kw{color:#c4b5fd}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.speed{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--soft)}
+.speed select{font:inherit;min-height:40px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:0 8px}
+.full{animation:pulse .5s 2}
+@keyframes pulse{50%{color:var(--bad)}}
+
+/* finish */
+.overlay{position:fixed;inset:0;background:rgba(5,10,25,.72);display:grid;place-items:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.donebox{background:var(--panel);border-radius:20px;padding:28px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:2px solid var(--line)}
+.donebox h2{font-size:32px}
+.donebox .big{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Chakra Petch',sans-serif;color:#0b1630;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.donebox p{margin:0;color:var(--soft)}
+.donebox .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<nav class="mr-back" style="font:600 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:8px 16px;max-width:1200px;margin:0 auto"><a href="./" style="color:#1F6FB2;text-decoration:none">&larr; Games</a></nav><script>(function(){try{var r=document.referrer;if(!r||r.indexOf(location.origin)!==0)return;var p=new URL(r).pathname.replace(/index\.html$/,''),M={"/ks3/":"Key Stage 3","/ks3/year-7/":"Year 7","/ks3/year-8/":"Year 8","/ks3/year-9/":"Year 9","/ks4/":"Key Stage 4","/ks5/":"Key Stage 5","/digital-futures/year-8/":"Year 8 Digital Futures","/digital-futures/year-9/":"Year 9 Digital Futures","/games/":"Games","/ks4/programming/":"GCSE Programming","/ks4/theory/":"GCSE Theory","/ks4/revision/":"GCSE Revision and games","/ks5/algorithms/":"A Level Algorithms","/ks5/programming/":"A Level Programming","/ks5/theory/":"A Level Theory","/ks5/revision/":"A Level Revision and games","/christmas/":"Christmas"},k;for(k in M){if(p.slice(-k.length)===k){var a=document.querySelector('.mr-back a, a.homelink');if(a){a.href=p;a.innerHTML='&larr; '+M[k];}return;}}}catch(e){}})();</script>
+<div class="wrap">
+
+<section class="screen" id="home">
+  <div class="hero">
+    <h1>Watts <span>and</span> Bots</h1>
+    <div class="beta">IN BETA</div>
+    <div class="tag">Watts a bot to do?</div>
+    <p class="story" style="font-size:14px;margin:0">This game is new, so you might find a bug. If something looks wrong, tell Mr Ramsden which level and what happened.</p>
+    <p class="story">The family have gone out and left everything switched on. Program your robot to roll round the house and power off every lamp, fan and TV, using as few blocks as you can.</p>
+  </div>
+  <h2 style="text-align:center;font-size:22px;margin-top:10px">Choose your robot</h2>
+  <div class="pick" id="pick"></div>
+  <div class="homeactions"><button class="btn go big" id="start">Start</button></div>
+  <div style="text-align:center"><button class="reset" id="resetAll">Reset my progress</button></div>
+</section>
+
+<section class="screen" id="select" hidden>
+  <div class="selhead">
+    <div><h1>World 1: Power Down</h1><p>Forward, turn and power off. Get the order exactly right.</p></div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="levels" id="levels"></div>
+  <div class="soon">More worlds are on the way: loops, your own blocks, crates to push, switches and doors.</div>
+  <p style="margin-top:16px"><button class="btn" id="toHome">Change robot</button></p>
+</section>
+
+<section class="screen" id="play" hidden>
+  <div class="playhead">
+    <div class="t"><small id="lvNum">Level 1</small> <span class="beta sm">IN BETA</span><h1 id="lvName">Level</h1></div>
+    <button class="btn" id="hintBtn">Hint</button>
+    <button class="btn" id="toLevels">Levels</button>
+  </div>
+  <div class="play">
+    <div>
+      <div class="goal" id="goal"></div>
+      <div class="room" id="room"><div class="grid" id="grid"></div></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="side">
+      <div class="card"><div class="medals" id="targets"></div></div>
+      <div class="card">
+        <h2>Blocks <span>Tap to add</span></h2>
+        <div class="palette" id="palette"></div>
+      </div>
+      <div class="controls">
+        <button class="btn go" id="run">Run</button>
+        <button class="btn step" id="step">Step</button>
+        <button class="btn" id="reset">Reset</button>
+        <button class="btn" id="clear">Clear</button>
+        <label class="speed">Speed <select id="speed"><option value="650">Slow</option><option value="380" selected>Normal</option><option value="170">Fast</option></select></label>
+      <div class="card">
+        <h2>Program <span id="slots">0 of 6</span></h2>
+        <div class="prog" id="prog" aria-label="Your program"></div>
+        <p class="tip">Tap a block in your program to add new blocks after it. Tap it again to add at the end.</p>
+      </div>
+      <div class="card py">
+        <h2>Python <span><button class="btn" id="pyToggle" style="min-height:32px;padding:0 10px;font-size:13px">Hide</button></span></h2>
+        <div class="code" id="code"></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="overlay" id="done" hidden>
+  <div class="donebox" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <h2 id="doneTitle">Level complete!</h2>
+    <div class="big" id="doneMedal">GOLD</div>
+    <p id="doneMsg"></p>
+    <div class="acts"><button class="btn" id="again">Try again</button><button class="btn go" id="next">Next level</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='watts-and-bots-v1';
+var DIRS=[[0,1],[1,0],[0,-1],[-1,0]]; // E S W N
+var FACE={E:0,S:1,W:2,N:3};
+
+// Levels. Rows top to bottom: . floor, # furniture, L lamp, F fan, T TV, R robot start.
+// Every par was found by a breadth-first search over all programs and checked by running it.
+var LEVELS=[
+ {name:'Hello, Lamp',rows:['R.L..'],face:'E',par:3,slots:6,
+  goal:'Drive onto the lamp, then use <b>Power off</b>. The robot has to be standing on something to switch it off.',
+  hint:'Count the tiles between the robot and the lamp. Then add Power off.'},
+ {name:'Two in a Row',rows:['R.L.F'],face:'E',par:6,slots:8,
+  goal:'A lamp <b>and</b> a fan this time. Switch both off.',
+  hint:'Do the lamp first. Then do exactly the same again for the fan.'},
+ {name:'Round the Corner',rows:['..L','...','R..'],face:'E',par:6,slots:8,
+  goal:'New blocks: <b>Turn left</b> and <b>Turn right</b>. Turning spins the robot on the spot.',
+  hint:'Turning does not move the robot. It only changes which way it faces.'},
+ {name:'Behind You',rows:['....','T.R.','....'],face:'E',par:5,slots:8,
+  goal:'The TV is behind the robot. Turn it round to face the other way.',
+  hint:'How many quarter turns does it take to face the opposite way?'},
+ {name:'Behind the Sofa',rows:['R..#','.##.','...T'],face:'E',par:8,slots:10,
+  goal:'Furniture blocks the way. If the robot drives into it, it bumps and stops.',
+  hint:'The short way is blocked. Go down first, then along.'},
+ {name:'Down the Stairs',rows:['R##','..#','#.L'],face:'S',par:8,slots:10,
+  goal:'The robot is facing down the screen. Its left is not the same as your left!',
+  hint:'Imagine you are the robot, facing down. Which way is your left now?'},
+ {name:'Which First?',rows:['..L..','#...#','..R.F','#...#','.....'],face:'N',par:11,slots:14,
+  goal:'Two things to switch off. Both orders work, but one needs fewer blocks.',
+  hint:'Try planning it both ways. Which one avoids an extra turn?'},
+ {name:'Everything Off',rows:['L..T','.#..','R...','..#F'],face:'N',par:13,slots:16,
+  goal:'Three things left on. Plan the whole route before you add a block.',
+  hint:'Start with the lamp. Then think about which is closer: the TV or the fan.'}
+];
+
+var OPS={
+ F:{label:'Forward',py:'forward()'},
+ L:{label:'Turn left',py:'turn_left()'},
+ R:{label:'Turn right',py:'turn_right()'},
+ P:{label:'Power off',py:'power_off()'}
+};
+var ICON={
+ F:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor"/></svg>',
+ L:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 9.5 9 15v-3.5h5a4 4 0 014 4V20h3v-4.5a7 7 0 00-7-7H9z" fill="currentColor"/></svg>',
+ R:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 5.5-6 5.5v-3.5h-5a4 4 0 00-4 4V20H3v-4.5a7 7 0 017-7h5z" fill="currentColor"/></svg>',
+ P:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v10h-2z" fill="currentColor"/><path d="M7.05 5.6l1.4 1.42a7 7 0 107.1 0l1.4-1.42A9 9 0 117.05 5.6z" fill="currentColor"/></svg>'
+};
+
+// ---------- robots (seen from above, facing right) ----------
+var BOTS={
+ rover:{name:'Pip',blurb:'Small, round and curious. Never misses a thing.',svg:'<rect x="14" y="4" width="28" height="10" rx="5" fill="#2B3A55"/><rect x="14" y="50" width="28" height="10" rx="5" fill="#2B3A55"/><circle cx="28" cy="32" r="20" fill="#F5A524"/><circle cx="26" cy="32" r="11" fill="#FFD27A"/><circle cx="11" cy="32" r="3.5" fill="#FF6B6B"/><circle cx="42" cy="32" r="8" fill="#0B1630"/><circle cx="44" cy="32" r="3.5" fill="#7FE7FF"/><circle cx="45.5" cy="29.5" r="1.3" fill="#fff"/>'},
+ beetle:{name:'Scuttle',blurb:'Six legs and two headlights. Loves a dark room.',svg:'<g stroke="#2B3A55" stroke-width="3" stroke-linecap="round"><line x1="20" y1="18" x2="14" y2="7"/><line x1="30" y1="16" x2="30" y2="5"/><line x1="40" y1="18" x2="46" y2="7"/><line x1="20" y1="46" x2="14" y2="57"/><line x1="30" y1="48" x2="30" y2="59"/><line x1="40" y1="46" x2="46" y2="57"/></g><ellipse cx="30" cy="32" rx="20" ry="17" fill="#2EC4B6"/><line x1="10" y1="32" x2="44" y2="32" stroke="#0B1630" stroke-width="2"/><circle cx="22" cy="24" r="3" fill="#1A8F84"/><circle cx="32" cy="41" r="3" fill="#1A8F84"/><circle cx="50" cy="32" r="9" fill="#1F2F52"/><circle cx="54" cy="27" r="3" fill="#FFE58A"/><circle cx="54" cy="37" r="3" fill="#FFE58A"/>'},
+ drone:{name:'Hova',blurb:'Hums along on four rotors. Never touches the floor.',svg:'<g stroke="#2B3A55" stroke-width="4" stroke-linecap="round"><line x1="32" y1="32" x2="14" y2="14"/><line x1="32" y1="32" x2="50" y2="14"/><line x1="32" y1="32" x2="14" y2="50"/><line x1="32" y1="32" x2="50" y2="50"/></g><g fill="#9FB3D9" fill-opacity=".3" stroke="#9FB3D9" stroke-width="2"><circle cx="14" cy="14" r="9"/><circle cx="50" cy="14" r="9"/><circle cx="14" cy="50" r="9"/><circle cx="50" cy="50" r="9"/></g><rect x="20" y="21" width="24" height="22" rx="9" fill="#A78BFA"/><rect x="43" y="25" width="6" height="14" rx="3" fill="#7FE7FF"/><path d="M50 26L58 32 50 38z" fill="#7FE7FF"/><circle cx="37" cy="28" r="2.2" fill="#0B1630"/><circle cx="37" cy="36" r="2.2" fill="#0B1630"/>'},
+ crab:{name:'Nipper',blurb:'Big claws, big goggles. Happiest when busy.',svg:'<g stroke="#C2410C" stroke-width="3" stroke-linecap="round"><line x1="18" y1="16" x2="12" y2="8"/><line x1="26" y1="14" x2="22" y2="5"/><line x1="18" y1="48" x2="12" y2="56"/><line x1="26" y1="50" x2="22" y2="59"/><line x1="38" y1="20" x2="48" y2="13"/><line x1="38" y1="44" x2="48" y2="51"/></g><path d="M52 5a6 6 0 104.2 10.3L52 11l6-2.6A6 6 0 0052 5z" fill="#FF7A59"/><path d="M52 47a6 6 0 104.2 10.3L52 53l6-2.6A6 6 0 0052 47z" fill="#FF7A59"/><ellipse cx="28" cy="32" rx="16" ry="18" fill="#FF7A59"/><circle cx="40" cy="26" r="4.5" fill="#fff"/><circle cx="41.5" cy="26" r="2" fill="#0B1630"/><circle cx="40" cy="38" r="4.5" fill="#fff"/><circle cx="41.5" cy="38" r="2" fill="#0B1630"/>'}
+};
+function botSvg(kind){return '<svg viewBox="0 0 64 64" role="img" aria-label="'+BOTS[kind].name+' the robot">'+BOTS[kind].svg+'</svg>';}
+
+// ---------- room objects ----------
+function lampSvg(){return '<div class="glow"></div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#3b2f22"/><circle cx="32" cy="32" r="17" fill="#f4e4c1" class="bulb shade"/><circle cx="32" cy="32" r="7" class="bulb" fill="#ffd257"/><circle cx="32" cy="32" r="2.5" fill="#6b5a40"/></svg>';}
+function fanSvg(){return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#24324f" stroke="#8fa3c7" stroke-width="2"/><g class="fanblades"><path d="M32 32C30 20 34 12 40 13c4 1 2 12-8 19z" fill="#c9d6ee"/><path d="M32 32c11 4 15 12 11 16-3 3-11-4-11-16z" fill="#c9d6ee"/><path d="M32 32c-9 7-18 6-18 1 0-4 10-6 18-1z" fill="#c9d6ee"/></g><circle cx="32" cy="32" r="5" fill="#4cc9f0"/><g stroke="#8fa3c7" stroke-width="1" opacity=".5"><line x1="10" y1="32" x2="54" y2="32"/><line x1="32" y1="10" x2="32" y2="54"/></g></svg>';}
+function tvSvg(){return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="50" width="20" height="5" rx="2" fill="#3b2f22"/><rect x="8" y="14" width="48" height="34" rx="4" fill="#111827"/><rect x="11" y="17" width="42" height="28" rx="2" fill="#05070d"/><g class="tvscreen"><rect class="tvon" x="11" y="17" width="42" height="28" rx="2" fill="#3d7bd9"/><circle cx="22" cy="27" r="5" fill="#ffd257"/><path d="M11 45l12-12 8 7 9-10 13 15z" fill="#22c55e"/></g><rect class="tvline" x="11" y="30" width="42" height="2" fill="#fff"/></svg>';}
+function furnSvg(r,c){
+  var k=(r*7+c*3)%3;
+  if(k===0)return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="44" rx="10" fill="#7a5238"/><rect x="4" y="10" width="56" height="13" rx="6" fill="#8e6244"/><rect x="10" y="26" width="21" height="24" rx="5" fill="#a5734f"/><rect x="33" y="26" width="21" height="24" rx="5" fill="#a5734f"/></svg>';
+  if(k===1)return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="6" fill="#8a6a45"/><rect x="12" y="12" width="40" height="40" rx="4" fill="#9b7a50"/><circle cx="32" cy="32" r="8" fill="#e8f0ff" opacity=".85"/><circle cx="32" cy="32" r="4" fill="#b08a5a"/></svg>';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="#6b4a33"/><g fill="#3fa55a"><ellipse cx="32" cy="18" rx="7" ry="13"/><ellipse cx="46" cy="32" rx="13" ry="7"/><ellipse cx="32" cy="46" rx="7" ry="13"/><ellipse cx="18" cy="32" rx="13" ry="7"/></g><circle cx="32" cy="32" r="7" fill="#2f8a46"/></svg>';
+}
+var SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffd257" stroke="#0b1630" stroke-width="1"/></svg>';
+
+// ---------- saved progress ----------
+var save={bot:'rover',best:{},open:1};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(LEVELS.length,s.open|0||1));}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+
+var MEDAL=[null,{n:'Bronze',c:'var(--bronze)'},{n:'Silver',c:'var(--silver)'},{n:'Gold',c:'var(--gold)'}];
+function medalFor(lv,used){return used<=lv.par?3:used<=lv.par+2?2:1;}
+
+var $=function(id){return document.getElementById(id);};
+function show(id){['home','select','play'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);}
+
+// ---------- home ----------
+function drawPick(){
+  $('pick').innerHTML='';
+  Object.keys(BOTS).forEach(function(k){
+    var b=document.createElement('button');b.className='botcard';b.setAttribute('aria-pressed',save.bot===k);
+    b.innerHTML='<div class="pic" style="width:132px;height:132px">'+'<div style="width:112px;height:112px">'+botSvg(k)+'</div></div><b>'+BOTS[k].name+'</b><small>'+BOTS[k].blurb+'</small><span class="chip">'+(save.bot===k?'Chosen':'Tap to choose')+'</span>';
+    b.onclick=function(){save.bot=k;store();drawPick();};
+    $('pick').appendChild(b);
+  });
+  $('start').textContent='Start with '+BOTS[save.bot].name;
+}
+$('start').onclick=function(){drawSelect();show('select');};
+$('toHome').onclick=function(){drawPick();show('home');};
+var resetArmed=false;
+$('resetAll').onclick=function(){
+  if(!resetArmed){resetArmed=true;this.textContent='Tap again to wipe all medals on this computer';return;}
+  save={bot:save.bot,best:{},open:1};store();resetArmed=false;this.textContent='Progress reset';
+};
+
+// ---------- level select ----------
+function drawSelect(){
+  var t=[0,0,0,0];
+  Object.keys(save.best).forEach(function(i){t[save.best[i]]++;});
+  $('tally').innerHTML=[3,2,1].map(function(m){return '<span title="'+MEDAL[m].n+' medals"><i class="dot" style="background:'+MEDAL[m].c+'"></i>'+t[m]+'<span class="sr"> '+MEDAL[m].n+'</span></span>';}).join('');
+  $('levels').innerHTML='';
+  LEVELS.forEach(function(lv,i){
+    var b=document.createElement('button');b.className='lvcard';
+    var locked=i+1>save.open;b.disabled=locked;
+    var m=save.best[i];
+    b.innerHTML='<span class="n">Level '+(i+1)+'</span><b>'+lv.name+'</b><span class="m">'+(locked?'Locked':m?'<i class="dot" style="background:'+MEDAL[m].c+'"></i>'+MEDAL[m].n:'Not solved yet')+'</span>';
+    if(!locked)b.onclick=function(){startLevel(i);};
+    $('levels').appendChild(b);
+  });
+}
+$('toLevels').onclick=function(){stopRun();drawSelect();show('select');};
+
+// ---------- play ----------
+var cur=0,lv=null,prog=[],sel=-1,huh={};
+var world=null,pc=0,running=false,token=0,finished=false,errAt=-1;
+var tileEls=[],botEl=null,bubbleEl=null,sparkEl=null,angle=0;
+
+function startLevel(i){
+  stopRun();cur=i;lv=LEVELS[i];prog=[];sel=-1;huh={};
+  try{var p=JSON.parse(localStorage.getItem(KEY+'-prog-'+i)||'[]');if(Array.isArray(p))prog=p.filter(function(o){return OPS[o];}).slice(0,lv.slots);}catch(e){}
+  $('lvNum').textContent='World 1, Level '+(i+1);
+  $('lvName').textContent=lv.name;
+  $('goal').innerHTML=lv.goal;
+  var m=save.best[i];
+  $('targets').innerHTML=
+    '<span><i class="dot" style="background:var(--gold)"></i>Gold: '+lv.par+' blocks or fewer</span>'+
+    '<span><i class="dot" style="background:var(--silver)"></i>Silver: '+(lv.par+1)+' or '+(lv.par+2)+'</span>'+
+    '<span><i class="dot" style="background:var(--bronze)"></i>Bronze: solve it</span>'+
+    (m?'<span>Your best: <b style="color:'+MEDAL[m].c+'">'+MEDAL[m].n+'</b></span>':'');
+  var uses=i<2?['F','P']:['F','L','R','P'];
+  $('palette').innerHTML='';
+  uses.forEach(function(o){
+    var b=document.createElement('button');b.className='blk '+o;b.innerHTML=ICON[o]+OPS[o].label;
+    b.onclick=function(){addBlock(o);};
+    $('palette').appendChild(b);
+  });
+  show('play');buildRoom();resetWorld();drawProg();
+  setStatus('Build your program, then press Run. Step runs one block at a time.');
+}
+
+function buildRoom(){
+  var rows=lv.rows,H=rows.length,W=rows[0].length;
+  var avail=Math.min($('room').parentNode.clientWidth||520,560)-28;
+  var size=Math.min(104,Math.floor((avail-4*(Math.max(W,4)-1))/Math.max(W,4)));
+  if(window.innerWidth>900){var maxH=Math.max(240,window.innerHeight-300);size=Math.min(size,Math.floor((maxH-28-4*(H-1))/H));}
+  size=Math.max(44,size);
+  var g=$('grid');g.innerHTML='';
+  g.style.gridTemplateColumns='repeat('+W+','+size+'px)';
+  $('room').style.width=(W*size+(W-1)*4+28)+'px';
+  tileEls=[];
+  for(var r=0;r<H;r++){tileEls.push([]);for(var c=0;c<W;c++){
+    var ch=rows[r][c],t=document.createElement('div');t.className='tile';t.style.height=size+'px';
+    if(ch==='#'){t.innerHTML=furnSvg(r,c);t.style.background='#2a3a5e';}
+    g.appendChild(t);tileEls[r].push(t);
+  }}
+  botEl=document.createElement('div');botEl.className='botpos';
+  botEl.style.width=botEl.style.height=size+'px';
+  botEl.innerHTML='<div class="botspin">'+botSvg(save.bot)+'</div>'+SPARK+'<div class="bubble" aria-hidden="true">?</div>';
+  g.appendChild(botEl);
+  bubbleEl=botEl.querySelector('.bubble');sparkEl=botEl.querySelector('.spark');
+  botEl._size=size;
+}
+
+function resetWorld(){
+  var rows=lv.rows;world={r:0,c:0,d:FACE[lv.face],on:{}};
+  for(var r=0;r<rows.length;r++)for(var c=0;c<rows[0].length;c++){
+    var ch=rows[r][c],t=tileEls[r][c];
+    if(ch==='R'){world.r=r;world.c=c;}
+    if('LFT'.indexOf(ch)>=0){
+      world.on[r+','+c]=ch;
+      t.className='tile';
+      t.innerHTML=ch==='L'?lampSvg():ch==='F'?fanSvg():tvSvg();
+      t.setAttribute('aria-label',(ch==='L'?'Lamp':ch==='F'?'Fan':'TV')+', switched on');
+    }
+  }
+  pc=0;finished=false;errAt=-1;huh={};angle=world.d*90;
+  placeBot(true);botEl.classList.remove('bump','hop');
+  drawProg();drawCode();
+}
+function placeBot(instant){
+  var s=botEl._size+4;
+  if(instant){botEl.style.transition='none';botEl.firstChild.style.transition='none';}
+  botEl.style.transform='translate('+(world.c*s)+'px,'+(world.r*s)+'px)';
+  botEl.firstChild.style.transform='rotate('+angle+'deg)';
+  if(instant){botEl.offsetWidth;botEl.style.transition='';botEl.firstChild.style.transition='';}
+}
+
+// ---------- program editing ----------
+function addBlock(o){
+  if(running)return;
+  if(prog.length>=lv.slots){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full');setStatus('Your program is full. Take a block out, or find a shorter way.',true);return;}
+  if(sel>=0){prog.splice(sel+1,0,o);sel++;}else prog.push(o);
+  edited();
+}
+function edited(){
+  try{localStorage.setItem(KEY+'-prog-'+cur,JSON.stringify(prog));}catch(e){}
+  if(pc>0||finished)resetWorld();else{drawProg();drawCode();}
+}
+function drawProg(){
+  var p=$('prog');p.innerHTML='';
+  $('slots').textContent=prog.length+' of '+lv.slots+' slots';
+  prog.forEach(function(o,i){
+    var row=document.createElement('div');row.className='row'+(i===sel?' sel':'')+(pc>0&&i===pc-1&&i!==errAt?' now':'')+(i===errAt?' err':'');
+    row.innerHTML='<span class="ln">'+(i+1)+'</span>';
+    var b=document.createElement('button');b.className='blk '+o;b.innerHTML=ICON[o]+OPS[o].label+(huh[i]?'<span class="huh" title="Nothing to switch off here">?</span>':'');
+    b.setAttribute('aria-label','Line '+(i+1)+': '+OPS[o].label+(i===sel?', selected':'')+(huh[i]?', nothing to switch off here':''));
+    b.onclick=function(){if(running)return;sel=(sel===i?-1:i);drawProg();};
+    var d=document.createElement('button');d.className='del';d.innerHTML='&times;';d.setAttribute('aria-label','Remove line '+(i+1));
+    d.onclick=function(){if(running)return;prog.splice(i,1);if(sel>=prog.length)sel=prog.length-1;if(sel===i)sel=i-1;edited();};
+    row.appendChild(b);row.appendChild(d);p.appendChild(row);
+    if(i===sel){var ins=document.createElement('div');ins.className='insert';ins.setAttribute('aria-hidden','true');p.appendChild(ins);}
+  });
+  for(var k=prog.length;k<Math.min(lv.slots,prog.length+3);k++){
+    var e=document.createElement('div');e.className='row';e.innerHTML='<span class="ln">'+(k+1)+'</span><span class="empty"></span>';p.appendChild(e);
+  }
+  ['run','step','clear'].forEach(function(id){$(id).disabled=running||!prog.length;});
+}
+function drawCode(){
+  var c=$('code');
+  if(!prog.length){c.innerHTML='<div><i>1</i><span style="color:var(--soft)"># your program appears here</span></div>';return;}
+  c.innerHTML=prog.map(function(o,i){return '<div class="'+((running||pc>0)&&i===pc-1?'hl':'')+'"><i>'+(i+1)+'</i>'+OPS[o].py+'</div>';}).join('');
+}
+$('pyToggle').onclick=function(){var c=$('code'),h=c.hidden=!c.hidden;this.textContent=h?'Show':'Hide';};
+$('clear').onclick=function(){if(running)return;prog=[];sel=-1;edited();setStatus('Program cleared.');};
+$('reset').onclick=function(){stopRun();resetWorld();setStatus('Back to the start. Your program is still there.');};
+$('hintBtn').onclick=function(){setStatus('Hint: '+lv.hint);};
+
+function setStatus(msg,bad,win){var s=$('status');s.textContent=msg;s.className='status'+(bad?' bad':'')+(win?' win':'');}
+
+// ---------- running ----------
+function spd(){return +$('speed').value;}
+function wait(ms){return new Promise(function(res){setTimeout(res,ms);});}
+function stopRun(){token++;running=false;}
+function remaining(){return Object.keys(world.on).length;}
+
+function doStep(){ // runs prog[pc]; returns 'ok' | 'bump' | 'win' | 'end'
+  var o=prog[pc],i=pc;pc++;
+  document.documentElement.style.setProperty('--spd',(spd()/1000*0.9)+'s');
+  if(o==='F'){
+    var d=DIRS[world.d],nr=world.r+d[0],nc=world.c+d[1];
+    if(nr<0||nc<0||nr>=lv.rows.length||nc>=lv.rows[0].length||lv.rows[nr][nc]==='#'){
+      errAt=i;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');
+      return 'bump';
+    }
+    world.r=nr;world.c=nc;placeBot();
+  }else if(o==='L'){world.d=(world.d+3)%4;angle-=90;placeBot();}
+  else if(o==='R'){world.d=(world.d+1)%4;angle+=90;placeBot();}
+  else if(o==='P'){
+    var k=world.r+','+world.c;
+    if(world.on[k]){
+      var t=tileEls[world.r][world.c];t.classList.add('off');
+      t.setAttribute('aria-label',(world.on[k]==='L'?'Lamp':world.on[k]==='F'?'Fan':'TV')+', switched off');
+      delete world.on[k];
+      if(!remaining())return 'win';
+    }else{
+      huh[i]=true;
+      sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');
+      bubbleEl.classList.add('show');setTimeout(function(){bubbleEl.classList.remove('show');},Math.max(700,spd()*1.6));
+    }
+  }
+  return pc>=prog.length?'end':'ok';
+}
+function after(res){
+  drawProg();drawCode();
+  if(res==='bump'){finished=true;setStatus('Bump! Line '+(errAt+1)+' drove into something. Fix it, then run again.',true);return true;}
+  if(res==='win'){finished=true;win();return true;}
+  if(res==='end'){finished=true;var n=remaining();
+    setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(Object.keys(huh).length?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
+  var h=huh[pc-1];
+  if(h)setStatus('Huh? Line '+pc+' tried to power off, but there was nothing there. The robot carries on.',true);
+  return false;
+}
+$('run').onclick=async function(){
+  if(running||!prog.length)return;
+  if(pc>0||finished)resetWorld();
+  running=true;sel=-1;var my=++token;drawProg();setStatus('Running...');
+  await wait(120);
+  while(token===my){
+    var res=doStep(),stop=after(res);
+    if(stop)break;
+    await wait(spd());
+  }
+  if(token===my){running=false;drawProg();}
+};
+$('step').onclick=function(){
+  if(running||!prog.length)return;
+  if(finished)resetWorld();
+  sel=-1;
+  var res=doStep();
+  if(!after(res)&&!huh[pc-1])setStatus('Ran line '+pc+': '+OPS[prog[pc-1]].label+'. Press Step for the next line.');
+};
+
+// ---------- winning ----------
+function win(){
+  var used=prog.length,m=medalFor(lv,used),old=save.best[cur]||0;
+  if(m>old)save.best[cur]=m;
+  if(cur+2>save.open)save.open=Math.min(LEVELS.length,cur+2);
+  store();
+  botEl.classList.add('hop');
+  setStatus('Everything is off. Well done!',false,true);
+  setTimeout(function(){
+    $('doneMedal').textContent=MEDAL[m].n.toUpperCase();$('doneMedal').style.background=MEDAL[m].c;
+    $('doneMsg').textContent=m===3?'You used '+used+' blocks. That matches the best we know!':
+      m===2?'You used '+used+' blocks. Gold needs '+lv.par+'. Can you save '+(used-lv.par===1?'a block':(used-lv.par)+' blocks')+'?':
+      'It works, using '+used+' blocks. Gold needs '+lv.par+'. Can you find a shorter way?';
+    $('next').hidden=cur>=LEVELS.length-1;
+    $('again').textContent=m===3?'Play again':'Try for gold';
+    $('done').hidden=false;$('next').hidden?$('again').focus():$('next').focus();
+  },Math.max(600,spd()*1.5));
+}
+$('again').onclick=function(){$('done').hidden=true;resetWorld();setStatus('Your program is still here. Can you make it shorter?');};
+$('next').onclick=function(){$('done').hidden=true;startLevel(cur+1);};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('done').hidden){$('again').click();}});
+var lastW=window.innerWidth;
+window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!$('play').hidden&&!running){buildRoom();resetWorld();}});
+
+drawPick();
+// test hook for automated checks
+window.__wab={LEVELS:LEVELS,start:startLevel,load:function(p){prog=p.split('');sel=-1;edited();},state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errAt,huh:Object.keys(huh).length,running:running,best:save.best,open:save.open};}};
+})();
+</script>
+</body>
+</html>
