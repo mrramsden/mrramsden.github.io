@@ -154,7 +154,7 @@ kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1p
         <li>Arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> slide every tile. Swipe on a tablet or phone.</li>
         <li>Two tiles with the same value merge into one worth double, even if they are shown in different bases.</li>
         <li>In the mixed modes, each new tile picks its base at random.</li>
-        <li><kbd>1</kbd> to <kbd>6</kbd> switch modes at any point. Binary tiles show four bits per line, and each line is one hex digit.</li>
+        <li><kbd>1</kbd> to <kbd>6</kbd> switch modes at any point. Binary is shown in full groups of four bits (4, 8 or 12 bit), and each group is one hex digit.</li>
       </ul>
       <ul class="key" aria-label="Border colours">
         <li style="--bc:var(--dec)">Decimal, base 10</li>
@@ -187,7 +187,7 @@ let tiles=[],score=0,best=0,mode='dec',won=false,uid=0,undoSnap=null,els=new Map
 for(let r=0;r<4;r++)for(let c=0;c<4;c++)cellsEl.insertAdjacentHTML('beforeend',`<div class="cell" style="transform:translate(${c*100}%,${r*100}%)"></div>`);
 
 const pick=()=>{const a=MODES[mode];return a[Math.floor(Math.random()*a.length)]};
-function nibbles(v){const b=v.toString(2),n=[];for(let i=b.length;i>0;i-=4)n.unshift(b.slice(Math.max(0,i-4),i));return n}
+function nibbles(v){let b=v.toString(2);b=b.padStart(Math.ceil(b.length/4)*4,'0');const n=[];for(let i=0;i<b.length;i+=4)n.push(b.slice(i,i+4));return n}
 function binText(v){return nibbles(v).join(' ')}
 function fmtPlain(v,b){return b==='bin'?binText(v):b==='hex'?v.toString(16).toUpperCase():String(v)}
 function sizeFor(len){return len<=2?42:len<=3?34:len<=4?26:21}
