@@ -10,7 +10,7 @@
    PICTURE: a room at night seen from above, warm lamp glows, the robot moving tile by tile.
    COLOUR and TYPE: navy night room, amber light, cyan for code; Chakra Petch headings, Lexend body, JetBrains Mono code.
    LAYOUT: room on the left, program on the right, stacked on narrow screens. */
-:root{--bg:#0b1630;--panel:#13224a;--panel2:#0e1a3a;--line:#2f4a80;--ink:#e8f0ff;--soft:#a9bbdd;--cyan:#4cc9f0;--amber:#f5a524;--move:#2563eb;--act:#f5a524;--gold:#f2c14e;--silver:#c8d1dc;--bronze:#c98a4b;--good:#22c55e;--bad:#ff6b6b}
+:root{--loop:#7c3aed;--bg:#0b1630;--panel:#13224a;--panel2:#0e1a3a;--line:#2f4a80;--ink:#e8f0ff;--soft:#a9bbdd;--cyan:#4cc9f0;--amber:#f5a524;--move:#2563eb;--act:#f5a524;--gold:#f2c14e;--silver:#c8d1dc;--bronze:#c98a4b;--good:#22c55e;--bad:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -112,13 +112,27 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
 .card h2{font-size:15px;font-family:Lexend,sans-serif;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .card h2 span{font-weight:400;color:var(--soft);font-size:14px}
 .medals{display:flex;flex-wrap:wrap;gap:8px}
-.medals span{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--panel2);font-size:14px}
-.palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.medals span{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--panel2);font-size:14px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .blk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:0;font-weight:600;text-align:left;width:100%}
 .blk.F,.blk.L,.blk.R{background:var(--move);color:#fff}
 .blk.P{background:var(--act);color:#0b1630}
 .blk svg{width:20px;height:20px;flex:none}
-.prog{display:flex;flex-direction:column;gap:6px;max-height:max(220px,calc(100vh - 430px));overflow-y:auto;padding:2px 4px 2px 0}
+.loophead{display:flex;align-items:center;gap:6px;flex:1;min-height:44px;padding:0 6px 0 12px;border-radius:10px 10px 0 0;background:var(--loop);color:#fff;font-weight:600;border:0;text-align:left}
+.loophead .lbl{flex:1;display:flex;align-items:center;gap:8px}
+.loophead svg{width:20px;height:20px;flex:none}
+.cnt{display:flex;align-items:center;gap:4px}
+.cnt button{width:36px;height:36px;border-radius:8px;border:0;background:#5b21b6;color:#fff;font-size:20px;font-weight:700;line-height:1}
+.cnt b{min-width:22px;text-align:center;font-size:18px}
+.pass{font-size:12px;font-weight:700;background:#fff;color:#4c1d95;border-radius:99px;padding:2px 8px}
+.loopend{flex:1;height:22px;border-radius:0 0 10px 10px;background:var(--loop);border:0;color:#e9ddff;font-size:12px;text-align:left;padding:0 12px}
+.row.sel .loophead,.row.sel .loopend{box-shadow:0 0 0 3px #fff}
+.row.inner{border-left:6px solid var(--loop);margin-left:calc(30px + var(--d) * 16px);padding-left:8px}
+.row.inner .ln{display:none}
+.blk.Q{background:var(--loop);color:#fff}
+.rail{width:calc(var(--d) * 18px);flex:none;align-self:stretch;background:repeating-linear-gradient(90deg,var(--loop) 0 6px,transparent 6px 18px);margin:-3px 0;border-radius:2px}
+.prog{display:flex;flex-direction:column;gap:6px;max-height:max(200px,calc(100vh - 480px));overflow-y:auto;padding:2px 4px 2px 0}
 .row{display:flex;align-items:center;gap:8px}
 .ln{width:22px;flex:none;text-align:right;font:500 13px 'JetBrains Mono',monospace;color:var(--soft)}
 .row .blk{flex:1;position:relative}
@@ -150,6 +164,7 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
 .donebox .big{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Chakra Petch',sans-serif;color:#0b1630;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .donebox p{margin:0;color:var(--soft)}
 .donebox .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+@media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -175,11 +190,11 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
 
 <section class="screen" id="select" hidden>
   <div class="selhead">
-    <div><h1>World 1: Power Down</h1><p>Forward, turn and power off. Get the order exactly right.</p></div>
+    <div><h1>World 1: Power Down</h1><p>Forward, turn, power off and Repeat. Spot the pattern for gold.</p></div>
     <div class="tally" id="tally"></div>
   </div>
   <div class="levels" id="levels"></div>
-  <div class="soon">More worlds are on the way: loops, your own blocks, crates to push, switches and doors.</div>
+  <div class="soon">More worlds are on the way: your own blocks, crates to push, switches and doors.</div>
   <p style="margin-top:16px"><button class="btn" id="toHome">Change robot</button></p>
 </section>
 
@@ -190,7 +205,7 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
     <button class="btn" id="toLevels">Levels</button>
   </div>
   <div class="play">
-    <div>
+    <div style="overflow-x:clip">
       <div class="goal" id="goal"></div>
       <div class="room" id="room"><div class="grid" id="grid"></div></div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -207,15 +222,11 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
         <button class="btn" id="reset">Reset</button>
         <button class="btn" id="clear">Clear</button>
         <label class="speed">Speed <select id="speed"><option value="650">Slow</option><option value="380" selected>Normal</option><option value="170">Fast</option></select></label>
+      </div>
       <div class="card">
         <h2>Program <span id="slots">0 of 6</span></h2>
         <div class="prog" id="prog" aria-label="Your program"></div>
-        <p class="tip">Tap a block in your program to add new blocks after it. Tap it again to add at the end.</p>
-      </div>
-      <div class="card py">
-        <h2>Python <span><button class="btn" id="pyToggle" style="min-height:32px;padding:0 10px;font-size:13px">Hide</button></span></h2>
-        <div class="code" id="code"></div>
-      </div>
+        <p class="tip" id="tip">Tap a line in your program and new blocks go in after it. Tap it again to add at the end.</p>
       </div>
     </div>
   </div>
@@ -235,58 +246,55 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
 <script>
 (function(){
 'use strict';
-var KEY='watts-and-bots-v1';
+var KEY='watts-and-bots-v2';
 var DIRS=[[0,1],[1,0],[0,-1],[-1,0]]; // E S W N
 var FACE={E:0,S:1,W:2,N:3};
 
 // Levels. Rows top to bottom: . floor, # furniture, L lamp, F fan, T TV, R robot start.
-// Every par was found by a breadth-first search over all programs and checked by running it.
+// gold = the fewest blocks that solve the level with no wasted Power off. Proved by an exhaustive search of every
+// program (Repeat included, nested or not) up to that size. silver = up to gold + 3. blocks = which blocks are shown.
 var LEVELS=[
- {name:'Hello, Lamp',rows:['R.L..'],face:'E',par:3,slots:6,
+ {name:'Hello, Lamp',rows:['R.L'],face:'E',gold:3,slots:6,blocks:'FP',
   goal:'Drive onto the lamp, then use <b>Power off</b>. The robot has to be standing on something to switch it off.',
-  hint:'Count the tiles between the robot and the lamp. Then add Power off.'},
- {name:'Two in a Row',rows:['R.L.F'],face:'E',par:6,slots:8,
-  goal:'A lamp <b>and</b> a fan this time. Switch both off.',
-  hint:'Do the lamp first. Then do exactly the same again for the fan.'},
- {name:'Round the Corner',rows:['..L','...','R..'],face:'E',par:6,slots:8,
-  goal:'New blocks: <b>Turn left</b> and <b>Turn right</b>. Turning spins the robot on the spot.',
-  hint:'Turning does not move the robot. It only changes which way it faces.'},
- {name:'Behind You',rows:['....','T.R.','....'],face:'E',par:5,slots:8,
-  goal:'The TV is behind the robot. Turn it round to face the other way.',
-  hint:'How many quarter turns does it take to face the opposite way?'},
- {name:'Behind the Sofa',rows:['R..#','.##.','...T'],face:'E',par:8,slots:10,
-  goal:'Furniture blocks the way. If the robot drives into it, it bumps and stops.',
-  hint:'The short way is blocked. Go down first, then along.'},
- {name:'Down the Stairs',rows:['R##','..#','#.L'],face:'S',par:8,slots:10,
-  goal:'The robot is facing down the screen. Its left is not the same as your left!',
+  hint:'Two Forwards, then Power off.'},
+ {name:'Long Hall',rows:['R.....L'],face:'E',gold:3,slots:8,blocks:'FPQ',
+  goal:'New block: <b>Repeat</b>. Blocks inside a Repeat run again and again. Six Forwards work, but gold needs just 3 blocks.',
+  hint:'Add a Repeat, set it to 6, and put one Forward inside it. Then add Power off after the Repeat.'},
+ {name:'Lamps in a Row',rows:['R.L.L.L'],face:'E',gold:4,slots:10,blocks:'FPQ',
+  goal:'Three lamps, evenly spaced. Find the bit that happens three times.',
+  hint:'Getting to each lamp and switching it off takes the same three blocks every time.'},
+ {name:'Round the Corner',rows:['....L','.....','.....','.....','R....'],face:'E',gold:5,slots:10,blocks:'FLRPQ',
+  goal:'New blocks: <b>Turn left</b> and <b>Turn right</b>. Turning spins the robot on the spot. Silver is easy. Gold needs a Repeat inside a Repeat!',
+  hint:'Silver: Repeat 4 Forward, turn, Repeat 4 Forward, Power off. For gold, notice that "go 4, turn" happens twice.'},
+ {name:'Square Room',rows:['L..L','.##.','.##.','R..L'],face:'N',gold:5,slots:9,blocks:'FLRPQ',
+  goal:'A lamp in every corner. Not enough slots to do it the long way: look for the pattern.',
+  hint:'Along one side, power off, turn. Then the same again. And again.'},
+ {name:'Up the Stairs',rows:['....L','...L.','..L..','.L...','R....'],face:'E',gold:6,slots:9,blocks:'FLRPQ',
+  goal:'The lamps make a staircase. What does the robot do on every step?',
+  hint:'One step is: forward, turn, forward, turn back, power off.'},
+ {name:'Down the Stairs',rows:['R....','.L...','..L..','...L.','....L'],face:'S',gold:6,slots:9,blocks:'FLRPQ',
+  goal:'The robot is facing down the screen this time. Careful: its left is not the same as your left!',
   hint:'Imagine you are the robot, facing down. Which way is your left now?'},
- {name:'Which First?',rows:['..L..','#...#','..R.F','#...#','.....'],face:'N',par:11,slots:14,
-  goal:'Two things to switch off. Both orders work, but one needs fewer blocks.',
-  hint:'Try planning it both ways. Which one avoids an extra turn?'},
- {name:'Everything Off',rows:['L..T','.#..','R...','..#F'],face:'N',par:13,slots:16,
-  goal:'Three things left on. Plan the whole route before you add a block.',
-  hint:'Start with the lamp. Then think about which is closer: the TV or the fan.'}
+ {name:'Everything Off',rows:['L.L.L','.....','L.R.L'],face:'N',gold:7,slots:10,blocks:'FLRPQ',
+  goal:'Five lamps and only ten slots. Gold needs a Repeat inside a Repeat. Plan it before you place a block.',
+  hint:'Do the left-hand lamps as one pattern. Can the same pattern do the right-hand side?'}
 ];
 
-var OPS={
- F:{label:'Forward',py:'forward()'},
- L:{label:'Turn left',py:'turn_left()'},
- R:{label:'Turn right',py:'turn_right()'},
- P:{label:'Power off',py:'power_off()'}
-};
+var OPS={F:{label:'Forward'},L:{label:'Turn left'},R:{label:'Turn right'},P:{label:'Power off'},Q:{label:'Repeat'}};
 var ICON={
  F:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor"/></svg>',
  L:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 9.5 9 15v-3.5h5a4 4 0 014 4V20h3v-4.5a7 7 0 00-7-7H9z" fill="currentColor"/></svg>',
  R:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 5.5-6 5.5v-3.5h-5a4 4 0 00-4 4V20H3v-4.5a7 7 0 017-7h5z" fill="currentColor"/></svg>',
- P:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v10h-2z" fill="currentColor"/><path d="M7.05 5.6l1.4 1.42a7 7 0 107.1 0l1.4-1.42A9 9 0 117.05 5.6z" fill="currentColor"/></svg>'
+ P:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v10h-2z" fill="currentColor"/><path d="M7.05 5.6l1.4 1.42a7 7 0 107.1 0l1.4-1.42A9 9 0 117.05 5.6z" fill="currentColor"/></svg>',
+ Q:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor"/></svg>'
 };
 
 // ---------- robots (seen from above, facing right) ----------
 var BOTS={
- rover:{name:'Pip',blurb:'Small, round and curious. Never misses a thing.',svg:'<rect x="14" y="4" width="28" height="10" rx="5" fill="#2B3A55"/><rect x="14" y="50" width="28" height="10" rx="5" fill="#2B3A55"/><circle cx="28" cy="32" r="20" fill="#F5A524"/><circle cx="26" cy="32" r="11" fill="#FFD27A"/><circle cx="11" cy="32" r="3.5" fill="#FF6B6B"/><circle cx="42" cy="32" r="8" fill="#0B1630"/><circle cx="44" cy="32" r="3.5" fill="#7FE7FF"/><circle cx="45.5" cy="29.5" r="1.3" fill="#fff"/>'},
- beetle:{name:'Scuttle',blurb:'Six legs and two headlights. Loves a dark room.',svg:'<g stroke="#2B3A55" stroke-width="3" stroke-linecap="round"><line x1="20" y1="18" x2="14" y2="7"/><line x1="30" y1="16" x2="30" y2="5"/><line x1="40" y1="18" x2="46" y2="7"/><line x1="20" y1="46" x2="14" y2="57"/><line x1="30" y1="48" x2="30" y2="59"/><line x1="40" y1="46" x2="46" y2="57"/></g><ellipse cx="30" cy="32" rx="20" ry="17" fill="#2EC4B6"/><line x1="10" y1="32" x2="44" y2="32" stroke="#0B1630" stroke-width="2"/><circle cx="22" cy="24" r="3" fill="#1A8F84"/><circle cx="32" cy="41" r="3" fill="#1A8F84"/><circle cx="50" cy="32" r="9" fill="#1F2F52"/><circle cx="54" cy="27" r="3" fill="#FFE58A"/><circle cx="54" cy="37" r="3" fill="#FFE58A"/>'},
- drone:{name:'Hova',blurb:'Hums along on four rotors. Never touches the floor.',svg:'<g stroke="#2B3A55" stroke-width="4" stroke-linecap="round"><line x1="32" y1="32" x2="14" y2="14"/><line x1="32" y1="32" x2="50" y2="14"/><line x1="32" y1="32" x2="14" y2="50"/><line x1="32" y1="32" x2="50" y2="50"/></g><g fill="#9FB3D9" fill-opacity=".3" stroke="#9FB3D9" stroke-width="2"><circle cx="14" cy="14" r="9"/><circle cx="50" cy="14" r="9"/><circle cx="14" cy="50" r="9"/><circle cx="50" cy="50" r="9"/></g><rect x="20" y="21" width="24" height="22" rx="9" fill="#A78BFA"/><rect x="43" y="25" width="6" height="14" rx="3" fill="#7FE7FF"/><path d="M50 26L58 32 50 38z" fill="#7FE7FF"/><circle cx="37" cy="28" r="2.2" fill="#0B1630"/><circle cx="37" cy="36" r="2.2" fill="#0B1630"/>'},
- crab:{name:'Nipper',blurb:'Big claws, big goggles. Happiest when busy.',svg:'<g stroke="#C2410C" stroke-width="3" stroke-linecap="round"><line x1="18" y1="16" x2="12" y2="8"/><line x1="26" y1="14" x2="22" y2="5"/><line x1="18" y1="48" x2="12" y2="56"/><line x1="26" y1="50" x2="22" y2="59"/><line x1="38" y1="20" x2="48" y2="13"/><line x1="38" y1="44" x2="48" y2="51"/></g><path d="M52 5a6 6 0 104.2 10.3L52 11l6-2.6A6 6 0 0052 5z" fill="#FF7A59"/><path d="M52 47a6 6 0 104.2 10.3L52 53l6-2.6A6 6 0 0052 47z" fill="#FF7A59"/><ellipse cx="28" cy="32" rx="16" ry="18" fill="#FF7A59"/><circle cx="40" cy="26" r="4.5" fill="#fff"/><circle cx="41.5" cy="26" r="2" fill="#0B1630"/><circle cx="40" cy="38" r="4.5" fill="#fff"/><circle cx="41.5" cy="38" r="2" fill="#0B1630"/>'}
+ rover:{name:'Pip',blurb:'Small, round and curious. Never misses a thing.',svg:'<rect x="14" y="4" width="28" height="10" rx="5" fill="#8a9bbb"/><rect x="14" y="50" width="28" height="10" rx="5" fill="#8a9bbb"/><circle cx="28" cy="32" r="20" fill="#F5A524"/><circle cx="26" cy="32" r="11" fill="#FFD27A"/><circle cx="11" cy="32" r="3.5" fill="#FF6B6B"/><circle cx="42" cy="32" r="8" fill="#0B1630"/><circle cx="44" cy="32" r="3.5" fill="#7FE7FF"/><circle cx="45.5" cy="29.5" r="1.3" fill="#fff"/>'},
+ beetle:{name:'Scuttle',blurb:'Six legs and two headlights. Loves a dark room.',svg:'<g stroke="#b9e6df" stroke-width="3.5" stroke-linecap="round"><line x1="20" y1="18" x2="14" y2="7"/><line x1="30" y1="16" x2="30" y2="5"/><line x1="40" y1="18" x2="46" y2="7"/><line x1="20" y1="46" x2="14" y2="57"/><line x1="30" y1="48" x2="30" y2="59"/><line x1="40" y1="46" x2="46" y2="57"/></g><ellipse cx="30" cy="32" rx="20" ry="17" fill="#2EC4B6"/><line x1="10" y1="32" x2="44" y2="32" stroke="#0B1630" stroke-width="2"/><circle cx="22" cy="24" r="3" fill="#1A8F84"/><circle cx="32" cy="41" r="3" fill="#1A8F84"/><circle cx="50" cy="32" r="9" fill="#1F2F52"/><circle cx="54" cy="27" r="3" fill="#FFE58A"/><circle cx="54" cy="37" r="3" fill="#FFE58A"/>'},
+ drone:{name:'Hova',blurb:'Hums along on four rotors. Never touches the floor.',svg:'<g stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"><line x1="32" y1="32" x2="14" y2="14"/><line x1="32" y1="32" x2="50" y2="14"/><line x1="32" y1="32" x2="14" y2="50"/><line x1="32" y1="32" x2="50" y2="50"/></g><g fill="#c9d6ee" fill-opacity=".35" stroke="#e8f0ff" stroke-width="2"><circle cx="14" cy="14" r="9"/><circle cx="50" cy="14" r="9"/><circle cx="14" cy="50" r="9"/><circle cx="50" cy="50" r="9"/></g><rect x="20" y="21" width="24" height="22" rx="9" fill="#A78BFA"/><rect x="43" y="25" width="6" height="14" rx="3" fill="#7FE7FF"/><path d="M50 26L58 32 50 38z" fill="#7FE7FF"/><circle cx="37" cy="28" r="2.2" fill="#0B1630"/><circle cx="37" cy="36" r="2.2" fill="#0B1630"/>'},
+ crab:{name:'Nipper',blurb:'Big claws, big goggles. Happiest when busy.',svg:'<g stroke="#ffb199" stroke-width="3.5" stroke-linecap="round"><line x1="18" y1="16" x2="12" y2="8"/><line x1="26" y1="14" x2="22" y2="5"/><line x1="18" y1="48" x2="12" y2="56"/><line x1="26" y1="50" x2="22" y2="59"/><line x1="38" y1="20" x2="48" y2="13"/><line x1="38" y1="44" x2="48" y2="51"/></g><path d="M52 5a6 6 0 104.2 10.3L52 11l6-2.6A6 6 0 0052 5z" fill="#FF7A59"/><path d="M52 47a6 6 0 104.2 10.3L52 53l6-2.6A6 6 0 0052 47z" fill="#FF7A59"/><ellipse cx="28" cy="32" rx="16" ry="18" fill="#FF7A59"/><circle cx="40" cy="26" r="4.5" fill="#fff"/><circle cx="41.5" cy="26" r="2" fill="#0B1630"/><circle cx="40" cy="38" r="4.5" fill="#fff"/><circle cx="41.5" cy="38" r="2" fill="#0B1630"/>'}
 };
 function botSvg(kind){return '<svg viewBox="0 0 64 64" role="img" aria-label="'+BOTS[kind].name+' the robot">'+BOTS[kind].svg+'</svg>';}
 
@@ -302,13 +310,15 @@ function furnSvg(r,c){
 }
 var SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffd257" stroke="#0b1630" stroke-width="1"/></svg>';
 
+
 // ---------- saved progress ----------
 var save={bot:'rover',best:{},open:1};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(LEVELS.length,s.open|0||1));}}catch(e){}
+if(!localStorage.getItem(KEY)){try{var o=JSON.parse(localStorage.getItem('watts-and-bots-v1')||'null');if(o&&BOTS[o.bot])save.bot=o.bot;}catch(e){}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
 var MEDAL=[null,{n:'Bronze',c:'var(--bronze)'},{n:'Silver',c:'var(--silver)'},{n:'Gold',c:'var(--gold)'}];
-function medalFor(lv,used){return used<=lv.par?3:used<=lv.par+2?2:1;}
+function medalFor(level,used,fizzled){return used<=level.gold&&!fizzled?3:used<=level.gold+3?2:1;}
 
 var $=function(id){return document.getElementById(id);};
 function show(id){['home','select','play'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);}
@@ -318,7 +328,7 @@ function drawPick(){
   $('pick').innerHTML='';
   Object.keys(BOTS).forEach(function(k){
     var b=document.createElement('button');b.className='botcard';b.setAttribute('aria-pressed',save.bot===k);
-    b.innerHTML='<div class="pic" style="width:132px;height:132px">'+'<div style="width:112px;height:112px">'+botSvg(k)+'</div></div><b>'+BOTS[k].name+'</b><small>'+BOTS[k].blurb+'</small><span class="chip">'+(save.bot===k?'Chosen':'Tap to choose')+'</span>';
+    b.innerHTML='<div class="pic"><div style="width:112px;height:112px">'+botSvg(k)+'</div></div><b>'+BOTS[k].name+'</b><small>'+BOTS[k].blurb+'</small><span class="chip">'+(save.bot===k?'Chosen':'Tap to choose')+'</span>';
     b.onclick=function(){save.bot=k;store();drawPick();};
     $('pick').appendChild(b);
   });
@@ -329,7 +339,9 @@ $('toHome').onclick=function(){drawPick();show('home');};
 var resetArmed=false;
 $('resetAll').onclick=function(){
   if(!resetArmed){resetArmed=true;this.textContent='Tap again to wipe all medals on this computer';return;}
-  save={bot:save.bot,best:{},open:1};store();resetArmed=false;this.textContent='Progress reset';
+  save={bot:save.bot,best:{},open:1};store();
+  LEVELS.forEach(function(l,i){try{localStorage.removeItem(KEY+'-prog-'+i);}catch(e){}});
+  resetArmed=false;this.textContent='Progress reset';
 };
 
 // ---------- level select ----------
@@ -338,42 +350,68 @@ function drawSelect(){
   Object.keys(save.best).forEach(function(i){t[save.best[i]]++;});
   $('tally').innerHTML=[3,2,1].map(function(m){return '<span title="'+MEDAL[m].n+' medals"><i class="dot" style="background:'+MEDAL[m].c+'"></i>'+t[m]+'<span class="sr"> '+MEDAL[m].n+'</span></span>';}).join('');
   $('levels').innerHTML='';
-  LEVELS.forEach(function(lv,i){
+  LEVELS.forEach(function(level,i){
     var b=document.createElement('button');b.className='lvcard';
     var locked=i+1>save.open;b.disabled=locked;
     var m=save.best[i];
-    b.innerHTML='<span class="n">Level '+(i+1)+'</span><b>'+lv.name+'</b><span class="m">'+(locked?'Locked':m?'<i class="dot" style="background:'+MEDAL[m].c+'"></i>'+MEDAL[m].n:'Not solved yet')+'</span>';
+    b.innerHTML='<span class="n">Level '+(i+1)+'</span><b>'+level.name+'</b><span class="m">'+(locked?'Locked':m?'<i class="dot" style="background:'+MEDAL[m].c+'"></i>'+MEDAL[m].n:'Not solved yet')+'</span>';
     if(!locked)b.onclick=function(){startLevel(i);};
     $('levels').appendChild(b);
   });
 }
 $('toLevels').onclick=function(){stopRun();drawSelect();show('select');};
 
+// ---------- program model ----------
+// A program is a list of nodes: {op:'F'|'L'|'R'|'P'} or {op:'Q', n:2..9, body:[nodes]}.
+function size(list){var n=0;list.forEach(function(x){n+=1+(x.op==='Q'?size(x.body):0);});return n;}
+function flatten(){ // rows in display order
+  var rows=[],num=0;
+  (function walk(list,depth){
+    list.forEach(function(node,i){
+      if(node.op==='Q'){rows.push({k:'head',node:node,list:list,i:i,d:depth,num:++num});walk(node.body,depth+1);rows.push({k:'end',node:node,list:list,i:i,d:depth});}
+      else rows.push({k:'blk',node:node,list:list,i:i,d:depth,num:++num});
+    });
+  })(prog,0);
+  return rows;
+}
+function clean(list,depth){ // validate a saved program
+  if(!Array.isArray(list)||depth>4)return [];
+  var out=[];
+  list.forEach(function(x){
+    if(!x||!OPS[x.op])return;
+    if(x.op==='Q')out.push({op:'Q',n:Math.max(2,Math.min(9,x.n|0||2)),body:clean(x.body,depth+1)});
+    else out.push({op:x.op});
+  });
+  return out;
+}
+
 // ---------- play ----------
-var cur=0,lv=null,prog=[],sel=-1,huh={};
-var world=null,pc=0,running=false,token=0,finished=false,errAt=-1;
+var cur=0,lv=null,prog=[],sel=null,steps=[],huh=new Set(),errNode=null;
+var world=null,pc=0,running=false,token=0,finished=false;
 var tileEls=[],botEl=null,bubbleEl=null,sparkEl=null,angle=0;
 
 function startLevel(i){
-  stopRun();cur=i;lv=LEVELS[i];prog=[];sel=-1;huh={};
-  try{var p=JSON.parse(localStorage.getItem(KEY+'-prog-'+i)||'[]');if(Array.isArray(p))prog=p.filter(function(o){return OPS[o];}).slice(0,lv.slots);}catch(e){}
+  stopRun();cur=i;lv=LEVELS[i];prog=[];sel=null;
+  try{prog=clean(JSON.parse(localStorage.getItem(KEY+'-prog-'+i)||'[]'),0);if(size(prog)>lv.slots)prog=[];}catch(e){prog=[];}
   $('lvNum').textContent='World 1, Level '+(i+1);
   $('lvName').textContent=lv.name;
   $('goal').innerHTML=lv.goal;
   var m=save.best[i];
   $('targets').innerHTML=
-    '<span><i class="dot" style="background:var(--gold)"></i>Gold: '+lv.par+' blocks or fewer</span>'+
-    '<span><i class="dot" style="background:var(--silver)"></i>Silver: '+(lv.par+1)+' or '+(lv.par+2)+'</span>'+
+    '<span><i class="dot" style="background:var(--gold)"></i>Gold: '+lv.gold+' blocks, no ?</span>'+
+    '<span><i class="dot" style="background:var(--silver)"></i>Silver: up to '+(lv.gold+3)+'</span>'+
     '<span><i class="dot" style="background:var(--bronze)"></i>Bronze: solve it</span>'+
-    (m?'<span>Your best: <b style="color:'+MEDAL[m].c+'">'+MEDAL[m].n+'</b></span>':'');
-  var uses=i<2?['F','P']:['F','L','R','P'];
+    (m?'<span>Best: <b style="color:'+MEDAL[m].c+'">'+MEDAL[m].n+'</b></span>':'');
   $('palette').innerHTML='';
-  uses.forEach(function(o){
+  lv.blocks.split('').forEach(function(o){
     var b=document.createElement('button');b.className='blk '+o;b.innerHTML=ICON[o]+OPS[o].label;
     b.onclick=function(){addBlock(o);};
     $('palette').appendChild(b);
   });
-  show('play');buildRoom();resetWorld();drawProg();
+  $('tip').textContent=lv.blocks.indexOf('Q')>=0?
+    'Tap a line and new blocks go in after it. Tap the top of a Repeat to add blocks inside it, or its bottom bar to add after it.':
+    'Tap a line in your program and new blocks go in after it. Tap it again to add at the end.';
+  show('play');buildRoom();resetWorld();
   setStatus('Build your program, then press Run. Step runs one block at a time.');
 }
 
@@ -389,7 +427,7 @@ function buildRoom(){
   tileEls=[];
   for(var r=0;r<H;r++){tileEls.push([]);for(var c=0;c<W;c++){
     var ch=rows[r][c],t=document.createElement('div');t.className='tile';t.style.height=size+'px';
-    if(ch==='#'){t.innerHTML=furnSvg(r,c);t.style.background='#2a3a5e';}
+    if(ch==='#')t.innerHTML=furnSvg(r,c);
     g.appendChild(t);tileEls[r].push(t);
   }}
   botEl=document.createElement('div');botEl.className='botpos';
@@ -412,9 +450,9 @@ function resetWorld(){
       t.setAttribute('aria-label',(ch==='L'?'Lamp':ch==='F'?'Fan':'TV')+', switched on');
     }
   }
-  pc=0;finished=false;errAt=-1;huh={};angle=world.d*90;
+  pc=0;finished=false;errNode=null;huh=new Set();steps=[];angle=world.d*90;
   placeBot(true);botEl.classList.remove('bump','hop');
-  drawProg();drawCode();
+  drawProg();
 }
 function placeBot(instant){
   var s=botEl._size+4;
@@ -425,94 +463,153 @@ function placeBot(instant){
 }
 
 // ---------- program editing ----------
+function flash(){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full');}
 function addBlock(o){
   if(running)return;
-  if(prog.length>=lv.slots){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full');setStatus('Your program is full. Take a block out, or find a shorter way.',true);return;}
-  if(sel>=0){prog.splice(sel+1,0,o);sel++;}else prog.push(o);
+  if(size(prog)>=lv.slots){flash();setStatus('Your program is full. Take a block out, or look for a pattern to Repeat.',true);return;}
+  var node=o==='Q'?{op:'Q',n:2,body:[]}:{op:o};
+  var rows=flatten(),at=sel&&rows.filter(function(r){return r.node===sel.node&&r.k===sel.k;})[0];
+  if(!at)prog.push(node);
+  else if(at.k==='head')at.node.body.unshift(node);
+  else at.list.splice(at.i+1,0,node);
+  sel={node:node,k:o==='Q'?'head':'blk'};
+  edited();
+  if(o==='Q')setStatus('Repeat added. Blocks you add now go inside it. Use + and - to set how many times.');
+}
+function removeRow(row){
+  if(running)return;
+  row.list.splice(row.i,1);
+  if(sel&&(sel.node===row.node||contains(row.node,sel.node)))sel=null;
   edited();
 }
+function contains(loop,node){if(loop.op!=='Q')return false;return loop.body.some(function(x){return x===node||contains(x,node);});}
 function edited(){
   try{localStorage.setItem(KEY+'-prog-'+cur,JSON.stringify(prog));}catch(e){}
-  if(pc>0||finished)resetWorld();else{drawProg();drawCode();}
+  if(pc>0||finished)resetWorld();else drawProg();
 }
+function rail(d){return d?'<span class="rail" style="--d:'+d+'"></span>':'';}
 function drawProg(){
-  var p=$('prog');p.innerHTML='';
-  $('slots').textContent=prog.length+' of '+lv.slots+' slots';
-  prog.forEach(function(o,i){
-    var row=document.createElement('div');row.className='row'+(i===sel?' sel':'')+(pc>0&&i===pc-1&&i!==errAt?' now':'')+(i===errAt?' err':'');
-    row.innerHTML='<span class="ln">'+(i+1)+'</span>';
-    var b=document.createElement('button');b.className='blk '+o;b.innerHTML=ICON[o]+OPS[o].label+(huh[i]?'<span class="huh" title="Nothing to switch off here">?</span>':'');
-    b.setAttribute('aria-label','Line '+(i+1)+': '+OPS[o].label+(i===sel?', selected':'')+(huh[i]?', nothing to switch off here':''));
-    b.onclick=function(){if(running)return;sel=(sel===i?-1:i);drawProg();};
-    var d=document.createElement('button');d.className='del';d.innerHTML='&times;';d.setAttribute('aria-label','Remove line '+(i+1));
-    d.onclick=function(){if(running)return;prog.splice(i,1);if(sel>=prog.length)sel=prog.length-1;if(sel===i)sel=i-1;edited();};
-    row.appendChild(b);row.appendChild(d);p.appendChild(row);
-    if(i===sel){var ins=document.createElement('div');ins.className='insert';ins.setAttribute('aria-hidden','true');p.appendChild(ins);}
+  var p=$('prog'),keepScroll=p.scrollTop;p.innerHTML='';
+  var used=size(prog);
+  $('slots').textContent=used+' of '+lv.slots+' slots';
+  var nowStep=pc>0?steps[pc-1]:null,nowNode=nowStep&&!finished||nowStep&&errNode?nowStep.node:null;
+  var passes=new Map();if(nowStep&&!finished)nowStep.loops.forEach(function(l){passes.set(l.node,l.k+1);});
+  flatten().forEach(function(row){
+    var div=document.createElement('div');
+    var isSel=sel&&sel.node===row.node&&sel.k===row.k;
+    div.className='row'+(isSel?' sel':'')+(row.k==='blk'&&row.node===nowNode&&row.node!==errNode?' now':'')+(row.node===errNode&&row.k==='blk'?' err':'');
+    var tap=function(){if(running)return;sel=isSel?null:{node:row.node,k:row.k};drawProg();};
+    if(row.k==='blk'){
+      div.innerHTML='<span class="ln">'+row.num+'</span>'+rail(row.d);
+      var b=document.createElement('button');b.className='blk '+row.node.op;
+      b.innerHTML=ICON[row.node.op]+OPS[row.node.op].label+(huh.has(row.node)?'<span class="huh" title="Nothing to switch off here">?</span>':'');
+      b.setAttribute('aria-label','Line '+row.num+': '+OPS[row.node.op].label+(isSel?', selected':'')+(huh.has(row.node)?', nothing to switch off here':''));
+      b.onclick=tap;div.appendChild(b);
+      var d=document.createElement('button');d.className='del';d.innerHTML='&times;';d.setAttribute('aria-label','Remove line '+row.num);
+      d.onclick=function(){removeRow(row);};div.appendChild(d);
+    }else if(row.k==='head'){
+      div.innerHTML='<span class="ln">'+row.num+'</span>'+rail(row.d);
+      var h=document.createElement('div');h.className='loophead';
+      var lb=document.createElement('button');lb.className='lbl';lb.style.cssText='background:none;border:0;color:#fff;font:inherit;font-weight:600;min-height:44px;padding:0;text-align:left';
+      lb.innerHTML=ICON.Q+'Repeat';lb.setAttribute('aria-label','Line '+row.num+': Repeat '+row.node.n+' times'+(isSel?', selected, new blocks go inside':''));
+      lb.onclick=tap;h.appendChild(lb);
+      var cnt=document.createElement('span');cnt.className='cnt';
+      var minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Fewer times');
+      var plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','More times');
+      var nb=document.createElement('b');nb.textContent=row.node.n;
+      minus.onclick=function(){if(running||row.node.n<=2)return;row.node.n--;edited();};
+      plus.onclick=function(){if(running||row.node.n>=9)return;row.node.n++;edited();};
+      cnt.appendChild(minus);cnt.appendChild(nb);cnt.appendChild(plus);h.appendChild(cnt);
+      var tm=document.createElement('span');tm.textContent='times';tm.className='tm';tm.style.fontSize='14px';h.appendChild(tm);
+      if(passes.has(row.node)){var ps=document.createElement('span');ps.className='pass';ps.textContent=passes.get(row.node)+' of '+row.node.n;h.appendChild(ps);}
+      div.appendChild(h);
+      var d2=document.createElement('button');d2.className='del';d2.innerHTML='&times;';d2.setAttribute('aria-label','Remove the Repeat on line '+row.num+' and everything inside it');
+      d2.onclick=function(){removeRow(row);};div.appendChild(d2);
+    }else{
+      div.innerHTML='<span class="ln"></span>'+rail(row.d);
+      var e=document.createElement('button');e.className='loopend';
+      e.textContent=row.node.body.length?'end of repeat':'empty: tap the top of this Repeat, then add blocks';
+      e.setAttribute('aria-label','End of the Repeat'+(isSel?', selected, new blocks go after it':''));
+      e.onclick=tap;div.appendChild(e);
+      var sp=document.createElement('span');sp.style.cssText='width:40px;flex:none';div.appendChild(sp);
+    }
+    p.appendChild(div);
   });
-  for(var k=prog.length;k<Math.min(lv.slots,prog.length+3);k++){
-    var e=document.createElement('div');e.className='row';e.innerHTML='<span class="ln">'+(k+1)+'</span><span class="empty"></span>';p.appendChild(e);
+  for(var k=used;k<Math.min(lv.slots,used+2);k++){
+    var em=document.createElement('div');em.className='row';em.innerHTML='<span class="ln"></span><span class="empty"></span>';p.appendChild(em);
   }
   ['run','step','clear'].forEach(function(id){$(id).disabled=running||!prog.length;});
+  p.scrollTop=keepScroll;
+  var nr=p.querySelector('.row.now,.row.err');
+  if(nr){var top=nr.offsetTop-p.offsetTop;if(top<p.scrollTop||top+nr.offsetHeight>p.scrollTop+p.clientHeight)p.scrollTop=Math.max(0,top-p.clientHeight/2);}
 }
-function drawCode(){
-  var c=$('code');
-  if(!prog.length){c.innerHTML='<div><i>1</i><span style="color:var(--soft)"># your program appears here</span></div>';return;}
-  c.innerHTML=prog.map(function(o,i){return '<div class="'+((running||pc>0)&&i===pc-1?'hl':'')+'"><i>'+(i+1)+'</i>'+OPS[o].py+'</div>';}).join('');
-}
-$('pyToggle').onclick=function(){var c=$('code'),h=c.hidden=!c.hidden;this.textContent=h?'Show':'Hide';};
-$('clear').onclick=function(){if(running)return;prog=[];sel=-1;edited();setStatus('Program cleared.');};
+$('clear').onclick=function(){if(running)return;prog=[];sel=null;edited();setStatus('Program cleared.');};
 $('reset').onclick=function(){stopRun();resetWorld();setStatus('Back to the start. Your program is still there.');};
 $('hintBtn').onclick=function(){setStatus('Hint: '+lv.hint);};
 
 function setStatus(msg,bad,win){var s=$('status');s.textContent=msg;s.className='status'+(bad?' bad':'')+(win?' win':'');}
 
 // ---------- running ----------
+function compile(){
+  var out=[];
+  (function walk(list,loops){
+    list.forEach(function(node){
+      if(out.length>2000)return;
+      if(node.op==='Q'){for(var k=0;k<node.n;k++)walk(node.body,loops.concat([{node:node,k:k}]));}
+      else out.push({node:node,loops:loops});
+    });
+  })(prog,[]);
+  return out;
+}
 function spd(){return +$('speed').value;}
 function wait(ms){return new Promise(function(res){setTimeout(res,ms);});}
 function stopRun(){token++;running=false;}
 function remaining(){return Object.keys(world.on).length;}
+function lineOf(node){var r=flatten().filter(function(x){return x.node===node&&x.k==='blk';})[0];return r?r.num:'?';}
 
-function doStep(){ // runs prog[pc]; returns 'ok' | 'bump' | 'win' | 'end'
-  var o=prog[pc],i=pc;pc++;
+function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
+  if(!steps.length)steps=compile();
+  if(!steps.length)return 'end';
+  var st=steps[pc],o=st.node.op;pc++;
   document.documentElement.style.setProperty('--spd',(spd()/1000*0.9)+'s');
+  var res='ok';
   if(o==='F'){
     var d=DIRS[world.d],nr=world.r+d[0],nc=world.c+d[1];
     if(nr<0||nc<0||nr>=lv.rows.length||nc>=lv.rows[0].length||lv.rows[nr][nc]==='#'){
-      errAt=i;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');
+      errNode=st.node;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');
       return 'bump';
     }
     world.r=nr;world.c=nc;placeBot();
   }else if(o==='L'){world.d=(world.d+3)%4;angle-=90;placeBot();}
   else if(o==='R'){world.d=(world.d+1)%4;angle+=90;placeBot();}
   else if(o==='P'){
-    var k=world.r+','+world.c;
-    if(world.on[k]){
+    var key=world.r+','+world.c;
+    if(world.on[key]){
       var t=tileEls[world.r][world.c];t.classList.add('off');
-      t.setAttribute('aria-label',(world.on[k]==='L'?'Lamp':world.on[k]==='F'?'Fan':'TV')+', switched off');
-      delete world.on[k];
+      t.setAttribute('aria-label',(world.on[key]==='L'?'Lamp':world.on[key]==='F'?'Fan':'TV')+', switched off');
+      delete world.on[key];
       if(!remaining())return 'win';
     }else{
-      huh[i]=true;
+      huh.add(st.node);res='huh';
       sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');
       bubbleEl.classList.add('show');setTimeout(function(){bubbleEl.classList.remove('show');},Math.max(700,spd()*1.6));
     }
   }
-  return pc>=prog.length?'end':'ok';
+  return pc>=steps.length?'end':res;
 }
 function after(res){
-  drawProg();drawCode();
-  if(res==='bump'){finished=true;setStatus('Bump! Line '+(errAt+1)+' drove into something. Fix it, then run again.',true);return true;}
-  if(res==='win'){finished=true;win();return true;}
-  if(res==='end'){finished=true;var n=remaining();
-    setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(Object.keys(huh).length?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
-  var h=huh[pc-1];
-  if(h)setStatus('Huh? Line '+pc+' tried to power off, but there was nothing there. The robot carries on.',true);
+  if(res==='bump'){finished=true;drawProg();setStatus('Bump! Line '+lineOf(errNode)+' drove into something. Fix it, then run again.',true);return true;}
+  if(res==='win'){finished=true;drawProg();win();return true;}
+  if(res==='end'){finished=true;drawProg();var n=remaining();
+    setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(huh.size?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
+  drawProg();
+  if(res==='huh')setStatus('Huh? Line '+lineOf(steps[pc-1].node)+' tried to power off, but nothing was there. The robot carries on, but a ? costs you gold.',true);
   return false;
 }
 $('run').onclick=async function(){
   if(running||!prog.length)return;
   if(pc>0||finished)resetWorld();
-  running=true;sel=-1;var my=++token;drawProg();setStatus('Running...');
+  running=true;sel=null;var my=++token;drawProg();setStatus('Running...');
   await wait(120);
   while(token===my){
     var res=doStep(),stop=after(res);
@@ -524,14 +621,17 @@ $('run').onclick=async function(){
 $('step').onclick=function(){
   if(running||!prog.length)return;
   if(finished)resetWorld();
-  sel=-1;
+  sel=null;
   var res=doStep();
-  if(!after(res)&&!huh[pc-1])setStatus('Ran line '+pc+': '+OPS[prog[pc-1]].label+'. Press Step for the next line.');
+  if(!after(res)&&res!=='huh'){
+    var st=steps[pc-1],loop=st.loops.length?' (Repeat pass '+(st.loops[st.loops.length-1].k+1)+')':'';
+    setStatus('Ran line '+lineOf(st.node)+': '+OPS[st.node.op].label+loop+'. Press Step for the next one.');
+  }
 };
 
 // ---------- winning ----------
 function win(){
-  var used=prog.length,m=medalFor(lv,used),old=save.best[cur]||0;
+  var used=size(prog),fz=huh.size>0,m=medalFor(lv,used,fz),old=save.best[cur]||0;
   if(m>old)save.best[cur]=m;
   if(cur+2>save.open)save.open=Math.min(LEVELS.length,cur+2);
   store();
@@ -539,9 +639,12 @@ function win(){
   setStatus('Everything is off. Well done!',false,true);
   setTimeout(function(){
     $('doneMedal').textContent=MEDAL[m].n.toUpperCase();$('doneMedal').style.background=MEDAL[m].c;
-    $('doneMsg').textContent=m===3?'You used '+used+' blocks. That matches the best we know!':
-      m===2?'You used '+used+' blocks. Gold needs '+lv.par+'. Can you save '+(used-lv.par===1?'a block':(used-lv.par)+' blocks')+'?':
-      'It works, using '+used+' blocks. Gold needs '+lv.par+'. Can you find a shorter way?';
+    var msg;
+    if(m===3)msg='You used '+used+' blocks. That matches the best we know!';
+    else if(fz&&used<=lv.gold)msg='Only '+used+' blocks, but a Power off found nothing to switch off. Gold needs no ? marks.';
+    else if(m===2)msg='You used '+used+' blocks. Gold needs '+lv.gold+'. Is there a pattern you could Repeat?';
+    else msg='It works, using '+used+' blocks. Gold needs '+lv.gold+'. Look for a pattern: Repeat can save lots of blocks.';
+    $('doneMsg').textContent=msg;
     $('next').hidden=cur>=LEVELS.length-1;
     $('again').textContent=m===3?'Play again':'Try for gold';
     $('done').hidden=false;$('next').hidden?$('again').focus():$('next').focus();
@@ -554,8 +657,17 @@ var lastW=window.innerWidth;
 window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!$('play').hidden&&!running){buildRoom();resetWorld();}});
 
 drawPick();
-// test hook for automated checks
-window.__wab={LEVELS:LEVELS,start:startLevel,load:function(p){prog=p.split('');sel=-1;edited();},state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errAt,huh:Object.keys(huh).length,running:running,best:save.best,open:save.open};}};
+
+// test hook for automated checks: load('Q6[F]P') builds Repeat 6 [Forward], Power off
+function parse(str){
+  var i=0;
+  function list(){var out=[];while(i<str.length&&str[i]!==']'){var ch=str[i++];
+    if(ch==='Q'){var n=+str[i++];i++;var body=list();i++;out.push({op:'Q',n:n,body:body});}
+    else out.push({op:ch});}return out;}
+  return list();
+}
+window.__wab={LEVELS:LEVELS,start:startLevel,load:function(t){prog=parse(t);sel=null;edited();},
+  state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,size:size(prog)};}};
 })();
 </script>
 </body>
