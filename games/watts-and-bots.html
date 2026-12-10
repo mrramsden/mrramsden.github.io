@@ -463,7 +463,11 @@ var W2=[
  {name:'Crosswind',rows:['S==...','..=...','F.=..L','..=...','R.t...'],face:'N',gold:9,slots:12,blocks:'FLRPQ',
   circuits:[{sw:[0,0],app:[4,2],wire:[[0,1],[0,2],[1,2],[2,2],[3,2]]}],fans:[{pos:[2,0],dir:'E'}],
   goal:'A breeze, a live wire and a lamp. Riding the breeze would blow you straight into the wire. Only twelve slots.',
-  hint:'Fan, then switch, then across the top and down to the lamp. Gold: the same pattern, twice.'}
+  hint:'Fan, then switch, then across the top and down to the lamp. Gold: the same pattern, twice.'},
+ {name:'Bonus: Eye of the Storm',rows:['L....','.....','..F.R','.....','L....'],face:'W',gold:9,slots:12,blocks:'FLRPQ',
+  circuits:[],fans:[{pos:[2,2],dir:'W'}],
+  goal:'A bonus room for experts. The fan sits in the middle of the room. Two lamps, one fan, and a breeze that can help you if you let it.',
+  hint:'Let the breeze carry you to the first lamp, then switch the fan off on your way past. Gold: a Repeat inside a Repeat inside a Repeat.'}
 ];
 var WORLDS=[
  {title:'World 1: Power Down',blurb:'Forward, turn, power off and Repeat. Spot the pattern for gold.',levels:W1},
