@@ -254,7 +254,18 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 @keyframes flap{0%{transform:rotate(-16deg) scale(.95) translateY(-3%)}100%{transform:rotate(16deg) scale(1.05) translateY(3%)}}
 .blown .botsvg{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 @media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Reduced motion (often switched on by Windows "Animation effects" on school laptops): keep the things that show
+   what is still switched on (fan blades, breeze, wire sparks, flicker) and the robot gliding between tiles, but slower;
+   drop the decoration (idle bob, wobble, shakes, win spin, stars, bolts, dust, rings). */
+@media (prefers-reduced-motion:reduce){
+ .botbody,.gust .botbody,.blown .botbody,.zapped .botbody,.hop .botsvg,.bump .botspin,.treads,.legs,.claws,.donebox .big,.spark.show,.zapping{animation:none!important}
+ .star,.zbolt,.puff,.ring,.spark{display:none!important}
+ .fanblades,.blade{animation-duration:1.4s!important}
+ .breeze{animation-duration:1.8s!important}
+ .zz{animation-duration:2.6s!important}
+ .cable .cbase{animation-duration:2.4s!important}
+ .flicker:not(.off) .glow,.flicker:not(.off) .bulb{animation-duration:3s!important}
+}
 </style>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="icon" href="data:,">
@@ -328,7 +339,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
     <h2 id="doneTitle">Level complete!</h2>
     <div class="big" id="doneMedal">GOLD</div>
     <p id="doneMsg"></p>
-    <div class="acts"><button class="btn" id="again">Try again</button><button class="btn go" id="next">Next level</button></div>
+    <div class="acts"><button class="btn" id="doneLevels">All levels</button><button class="btn" id="again">Try again</button><button class="btn go" id="next">Next level</button></div>
   </div>
 </div>
 
@@ -457,7 +468,11 @@ var MEDAL=[null,{n:'Bronze',c:'var(--bronze)'},{n:'Silver',c:'var(--silver)'},{n
 function medalFor(level,used,fizzled){return used<=level.gold&&!fizzled?3:used<=level.gold+3?2:1;}
 
 var $=function(id){return document.getElementById(id);};
-function show(id){['home','select','play'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);}
+function show(id,fromHistory){
+  ['home','select','play'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);
+  // so the browser's Back button steps back through the game's screens instead of leaving it
+  if(!fromHistory){try{var st={screen:id,w:curW};if(history.state&&history.state.screen===id)history.replaceState(st,'');else history.pushState(st,'');}catch(e){}}
+}
 
 // ---------- home ----------
 function drawPick(){
@@ -1005,12 +1020,21 @@ function win(){
     $('done').hidden=false;$('next').hidden?$('again').focus():$('next').focus();
   },Math.max(600,spd()*1.5));
 }
+$('doneLevels').onclick=function(){$('done').hidden=true;stopRun();drawSelect();show('select');};
 $('again').onclick=function(){$('done').hidden=true;resetWorld();setStatus('Your program is still here. Can you make it shorter?');};
 $('next').onclick=function(){$('done').hidden=true;if(cur>=LEVELS().length-1){curW++;startLevel(0);}else startLevel(cur+1);};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('done').hidden){$('again').click();}});
 var lastW=window.innerWidth;
 window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!$('play').hidden&&!running){buildRoom();resetWorld();}});
 
+window.addEventListener('popstate',function(e){
+  var sc=(e.state&&e.state.screen)||'home';
+  stopRun();$('done').hidden=true;
+  if(sc==='play'&&lv){show('play',true);resetWorld();}
+  else if(sc==='select'||sc==='play'){if(e.state&&typeof e.state.w==='number')curW=e.state.w;drawSelect();show('select',true);}
+  else{drawPick();show('home',true);}
+});
+try{history.replaceState({screen:'home'},'');}catch(e){}
 drawPick();
 
 // test hook for automated checks: load('Q6[F]P') builds Repeat 6 [Forward], Power off
