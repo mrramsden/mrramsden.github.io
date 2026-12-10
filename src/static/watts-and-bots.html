@@ -132,7 +132,13 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
 .row.inner .ln{display:none}
 .blk.Q{background:var(--loop);color:#fff}
 .rail{width:calc(var(--d) * 18px);flex:none;align-self:stretch;background:repeating-linear-gradient(90deg,var(--loop) 0 6px,transparent 6px 18px);margin:-3px 0;border-radius:2px}
-.prog{display:flex;flex-direction:column;gap:6px;max-height:max(200px,calc(100vh - 480px));overflow-y:auto;padding:2px 4px 2px 0}
+.ghost{position:fixed;z-index:100;pointer-events:none;width:auto;min-width:150px;box-shadow:0 10px 28px rgba(0,0,0,.5);transform:translate(-28px,-50%) rotate(-2deg);opacity:.95}
+.dropline{position:absolute;right:48px;height:4px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);pointer-events:none;z-index:4}
+.row.lifted{opacity:.3}
+body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.palette .blk,.row .blk,.loophead{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.palette .blk{cursor:grab}
+.prog{position:relative;display:flex;flex-direction:column;gap:6px;max-height:max(200px,calc(100vh - 480px));overflow-y:auto;padding:2px 4px 2px 0}
 .row{display:flex;align-items:center;gap:8px}
 .ln{width:22px;flex:none;text-align:right;font:500 13px 'JetBrains Mono',monospace;color:var(--soft)}
 .row .blk{flex:1;position:relative}
@@ -210,7 +216,7 @@ h1,h2,h3{font-family:'Chakra Petch',Lexend,system-ui,sans-serif;margin:0;line-he
     <div class="side">
       <div class="card"><div class="medals" id="targets"></div></div>
       <div class="card">
-        <h2>Blocks <span>Tap to add</span></h2>
+        <h2>Blocks <span>Drag or tap</span></h2>
         <div class="palette" id="palette"></div>
       </div>
       <div class="controls">
@@ -401,13 +407,13 @@ function startLevel(i){
     (m?'<span>Best: <b style="color:'+MEDAL[m].c+'">'+MEDAL[m].n+'</b></span>':'');
   $('palette').innerHTML='';
   lv.blocks.split('').forEach(function(o){
-    var b=document.createElement('button');b.className='blk '+o;b.innerHTML=ICON[o]+OPS[o].label;
+    var b=document.createElement('button');b.className='blk '+o;b.setAttribute('data-op',o);b.innerHTML=ICON[o]+OPS[o].label;
     b.onclick=function(){addBlock(o);};
     $('palette').appendChild(b);
   });
   $('tip').textContent=lv.blocks.indexOf('Q')>=0?
-    'Tap a line and new blocks go in after it. Tap the top of a Repeat to add blocks inside it, or its bottom bar to add after it.':
-    'Tap a line in your program and new blocks go in after it. Tap it again to add at the end.';
+    'Drag blocks into your program, and into or out of a Repeat. Drag lines to move them. On a tablet, press and hold first. You can also tap a block to add it.':
+    'Drag blocks into your program, or tap a block to add it. Drag lines to move them. On a tablet, press and hold first.';
   show('play');buildRoom();resetWorld();
   setStatus('Build your program, then press Run. Step runs one block at a time.');
 }
@@ -486,13 +492,13 @@ function edited(){
 }
 function rail(d){return d?'<span class="rail" style="--d:'+d+'"></span>':'';}
 function drawProg(){
-  var p=$('prog'),keepScroll=p.scrollTop;p.innerHTML='';
+  var p=$('prog'),keepScroll=p.scrollTop;p.innerHTML='';lastRows=[];
   var used=size(prog);
   $('slots').textContent=used+' of '+lv.slots+' slots';
   var nowStep=pc>0?steps[pc-1]:null,nowNode=nowStep&&!finished||nowStep&&errNode?nowStep.node:null;
   var passes=new Map();if(nowStep&&!finished)nowStep.loops.forEach(function(l){passes.set(l.node,l.k+1);});
   flatten().forEach(function(row){
-    var div=document.createElement('div');
+    var div=document.createElement('div');div.setAttribute('data-r',lastRows.length);lastRows.push(row);
     var isSel=sel&&sel.node===row.node&&sel.k===row.k;
     div.className='row'+(isSel?' sel':'')+(row.k==='blk'&&row.node===nowNode&&row.node!==errNode?' now':'')+(row.node===errNode&&row.k==='blk'?' err':'');
     var tap=function(){if(running)return;sel=isSel?null:{node:row.node,k:row.k};drawProg();};
@@ -625,6 +631,96 @@ $('step').onclick=function(){
     setStatus('Ran line '+lineOf(st.node)+': '+OPS[st.node.op].label+loop+'. Press Step for the next one.');
   }
 };
+
+
+// ---------- drag and drop (mouse: just drag; touch: press and hold, then drag) ----------
+var drag=null,suppressClick=false,lastRows=[];
+function insideLoop(loop,list){return loop.body.some(function(x){return x.op==='Q'&&(x.body===list||insideLoop(x,list));});}
+document.addEventListener('click',function(e){if(suppressClick){suppressClick=false;e.stopPropagation();e.preventDefault();}},true);
+document.addEventListener('touchmove',function(e){if(drag&&drag.active)e.preventDefault();},{passive:false});
+document.addEventListener('contextmenu',function(e){if(drag)e.preventDefault();});
+document.addEventListener('pointerdown',function(e){
+  if(running||e.button>0||$('play').hidden)return;
+  if(e.target.closest('.del,.cnt,.loopend'))return;
+  var pb=e.target.closest('#palette .blk'),rowEl=e.target.closest('#prog .row[data-r]'),src=null;
+  if(pb)src={op:pb.getAttribute('data-op')};
+  else if(rowEl){var r=lastRows[+rowEl.getAttribute('data-r')];if(!r||r.k==='end')return;src={row:r,rowEl:rowEl};}
+  if(!src)return;
+  drag={src:src,x:e.clientX,y:e.clientY,id:e.pointerId,touch:e.pointerType!=='mouse',active:false,timer:null};
+  if(drag.touch)drag.timer=setTimeout(function(){if(drag&&!drag.active){startDrag();moveDrag(drag.x,drag.y);}},230);
+});
+document.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.active){
+    var moved=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);
+    if(drag.touch){if(moved>10){clearTimeout(drag.timer);drag=null;}return;}
+    if(moved<6)return;
+    startDrag();
+  }
+  moveDrag(e.clientX,e.clientY);
+});
+document.addEventListener('pointerup',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  clearTimeout(drag.timer);
+  var d=drag;drag=null;
+  if(d.active){endDrag(d,e.clientX,e.clientY);suppressClick=true;setTimeout(function(){suppressClick=false;},0);}
+});
+document.addEventListener('pointercancel',function(){if(!drag)return;clearTimeout(drag.timer);if(drag.active)cleanDrag(drag);drag=null;});
+function startDrag(){
+  drag.active=true;sel=null;
+  var g=document.createElement('div'),op=drag.src.op||drag.src.row.node.op;
+  g.className='ghost blk '+op;
+  g.innerHTML=ICON[op]+(op==='Q'?'Repeat'+(drag.src.row?' '+drag.src.row.node.n+' times':''):OPS[op].label);
+  document.body.appendChild(g);drag.ghost=g;
+  document.body.classList.add('dragging');
+  if(drag.src.rowEl)drag.src.rowEl.classList.add('lifted');
+  if(navigator.vibrate&&drag.touch)try{navigator.vibrate(15);}catch(err){}
+}
+function dropTarget(x,y){
+  var p=$('prog'),pr=p.getBoundingClientRect();
+  if(x<pr.left-40||x>pr.right+40||y<pr.top-40||y>pr.bottom+40)return null;
+  var els=[].slice.call(p.querySelectorAll('.row[data-r]')),before=null,t;
+  for(var i=0;i<els.length;i++){var b=els[i].getBoundingClientRect();if(y<b.top+b.height/2){before=els[i];break;}}
+  if(before){var r=lastRows[+before.getAttribute('data-r')];
+    t=r.k==='end'?{list:r.node.body,i:r.node.body.length,d:r.d+1,el:before}:{list:r.list,i:r.i,d:r.d,el:before};}
+  else t={list:prog,i:prog.length,d:0,el:null,last:els[els.length-1]};
+  var mv=drag.src.row&&drag.src.row.node;
+  if(mv&&mv.op==='Q'&&(t.list===mv.body||insideLoop(mv,t.list)))return null;
+  return t;
+}
+function moveDrag(x,y){
+  var d=drag;d.ghost.style.left=x+'px';d.ghost.style.top=y+'px';
+  var p=$('prog'),pr=p.getBoundingClientRect();
+  if(y<pr.top+30)p.scrollTop-=12;else if(y>pr.bottom-30)p.scrollTop+=12;
+  var t=dropTarget(x,y),line=p.querySelector('.dropline');
+  if(!t){if(line)line.remove();return;}
+  if(!line){line=document.createElement('div');line.className='dropline';p.appendChild(line);}
+  var top=t.el?t.el.offsetTop-4:(t.last?t.last.offsetTop+t.last.offsetHeight+1:2);
+  line.style.top=top+'px';line.style.left=(30+t.d*18)+'px';
+}
+function cleanDrag(d){
+  if(d.ghost)d.ghost.remove();
+  document.body.classList.remove('dragging');
+  var line=$('prog').querySelector('.dropline');if(line)line.remove();
+  if(d.src.rowEl)d.src.rowEl.classList.remove('lifted');
+}
+function endDrag(d,x,y){
+  drag=d;var t=dropTarget(x,y);drag=null;
+  cleanDrag(d);
+  if(!t)return;
+  if(d.src.op){
+    if(size(prog)>=lv.slots){flash();setStatus('Your program is full. Take a block out, or look for a pattern to Repeat.',true);return;}
+    var node=d.src.op==='Q'?{op:'Q',n:2,body:[]}:{op:d.src.op};
+    t.list.splice(t.i,0,node);
+    if(d.src.op==='Q')setStatus('Repeat added. Drag blocks into it, and use + and - to set how many times.');
+  }else{
+    var r=d.src.row,idx=t.i;
+    if(t.list===r.list&&idx>r.i)idx--;
+    if(t.list===r.list&&idx===r.i)return;
+    r.list.splice(r.i,1);t.list.splice(idx,0,r.node);
+  }
+  sel=null;edited();
+}
 
 // ---------- winning ----------
 function win(){
