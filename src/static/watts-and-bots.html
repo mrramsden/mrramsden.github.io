@@ -253,12 +253,37 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .blown .botbody{animation:flap .2s ease-in-out infinite alternate}
 @keyframes flap{0%{transform:rotate(-16deg) scale(.95) translateY(-3%)}100%{transform:rotate(16deg) scale(1.05) translateY(3%)}}
 .blown .botsvg{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+
+.watts{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:99px;padding:8px 16px;font-weight:700}
+#selShop,#homeShop{display:inline-flex;align-items:center;gap:6px}
+.shopgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.shopgrid{grid-template-columns:1fr}}
+.showcase{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage{width:220px;height:220px;border-radius:18px;background:#2a3a5e;background-image:repeating-linear-gradient(90deg,transparent 0 23%,rgba(0,0,0,.14) 23% 24%);display:grid;place-items:center}
+.showcase b{font-family:'Chakra Petch',sans-serif;font-size:24px}
+.shelves{display:flex;flex-direction:column;gap:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:14px;background:var(--panel2);border:2px solid transparent;text-align:center}
+.item.using{border-color:var(--cyan)}
+.item b{font-size:14px}
+.ipic{width:72px;height:72px;border-radius:10px;background:#1a2e5c;display:grid;place-items:center;overflow:hidden}
+.ipic svg.botsvg,.ipic .dpic{width:60px;height:60px}
+.item .btn{min-height:38px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.buyb{background:#3a2d06;border-color:#8a6a12;color:#ffe9a8}
+.buyb.cant{opacity:.55}
+.hop.dance-twirl .botsvg,.dpic.dance-twirl:hover .botsvg,#showBot.dance-twirl .botsvg{animation:twirl 1s ease-in-out}
+@keyframes twirl{to{transform:rotate(720deg)}}
+.hop.dance-bounce .botsvg,#showBot.dance-bounce .botsvg{animation:bounce 1s ease-out}
+@keyframes bounce{15%,50%,85%{transform:translateY(-22%) scale(1.12)}32%,68%,100%{transform:none}}
+.hop.dance-wiggle .botsvg,#showBot.dance-wiggle .botsvg{animation:wiggle 1s ease-in-out}
+@keyframes wiggle{15%{transform:rotate(-28deg)}30%{transform:rotate(28deg)}45%{transform:rotate(-22deg)}60%{transform:rotate(22deg)}80%{transform:rotate(-8deg)}100%{transform:none}}
+#showBot.dance-spin .botsvg{animation:winspin .9s cubic-bezier(.3,1.4,.5,1)}
 @media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
 /* Reduced motion (often switched on by Windows "Animation effects" on school laptops): keep the things that show
    what is still switched on (fan blades, breeze, wire sparks, flicker) and the robot gliding between tiles, but slower;
    drop the decoration (idle bob, wobble, shakes, win spin, stars, bolts, dust, rings). */
 @media (prefers-reduced-motion:reduce){
- .botbody,.gust .botbody,.blown .botbody,.zapped .botbody,.hop .botsvg,.bump .botspin,.treads,.legs,.claws,.donebox .big,.spark.show,.zapping{animation:none!important}
+ .botbody,.gust .botbody,.blown .botbody,.zapped .botbody,.hop .botsvg,#showBot .botsvg,.bump .botspin,.treads,.legs,.claws,.donebox .big,.spark.show,.zapping{animation:none!important}
  .star,.zbolt,.puff,.ring,.spark{display:none!important}
  .fanblades,.blade{animation-duration:1.4s!important}
  .breeze{animation-duration:1.8s!important}
@@ -281,18 +306,41 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
   </div>
   <h2 style="text-align:center;font-size:22px;margin-top:10px">Choose your robot</h2>
   <div class="pick" id="pick"></div>
-  <div class="homeactions"><button class="btn go big" id="start">Start</button></div>
+  <div class="homeactions"><button class="btn go big" id="start">Start</button><button class="btn big" id="homeShop">The Workshop</button></div>
   <div style="text-align:center"><button class="reset" id="resetAll">Reset my progress</button></div>
 </section>
 
 <section class="screen" id="select" hidden>
   <div class="selhead">
     <div><div class="wtabs" id="wtabs"></div><h1 id="wTitle">World 1: Power Down</h1><p id="wBlurb"></p></div>
-    <div class="tally" id="tally"></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="tally" id="tally"></div><button class="btn" id="selShop"></button></div>
   </div>
   <div class="levels" id="levels"></div>
   <div class="soon">More worlds are on the way: your own blocks, crates to push, doors and more.</div>
   <p style="margin-top:16px"><button class="btn" id="toHome">Change robot</button></p>
+</section>
+
+
+<section class="screen" id="shop" hidden>
+  <div class="selhead">
+    <div><h1>The Workshop</h1><p>Win medals to earn watts: bronze 10, silver 20, gold 30. A better medal earns the difference. Spend them here.</p></div>
+    <div style="display:flex;gap:10px;align-items:center"><span class="watts" id="shopWatts"></span><button class="btn" id="shopBack">Back to levels</button></div>
+  </div>
+  <div class="status" id="shopStatus" role="status" aria-live="polite" style="margin:0 0 14px">Tap a price to buy. Tap Use or Wear to change your robot.</div>
+  <div class="shopgrid">
+    <div class="card showcase">
+      <div class="stage"><div id="showBot" style="width:170px;height:170px"></div></div>
+      <b id="showName"></b>
+      <button class="btn" id="tryDance">Try my dance</button>
+      <p class="tip" style="text-align:center">Everything here is just for fun. It never makes a level easier.</p>
+    </div>
+    <div class="shelves">
+      <div class="card"><h2>Robots <span>50 watts each</span></h2><div class="items" id="shopRobots"></div></div>
+      <div class="card"><h2><i id="paintFor" style="font-style:normal">Paint</i><span>25 watts each</span></h2><div class="items" id="shopPaints"></div></div>
+      <div class="card"><h2>Accessories <span>fit every robot</span></h2><div class="items" id="shopAccs"></div></div>
+      <div class="card"><h2>Victory dances <span>when you finish a level</span></h2><div class="items" id="shopDances"></div></div>
+    </div>
+  </div>
 </section>
 
 <section class="screen" id="play" hidden>
@@ -440,7 +488,31 @@ var BOTS={
  drone:{name:'Hova',blurb:'Hums along on four rotors. Never touches the floor.',svg:'<g stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"><line x1="32" y1="32" x2="14" y2="14"/><line x1="32" y1="32" x2="50" y2="14"/><line x1="32" y1="32" x2="14" y2="50"/><line x1="32" y1="32" x2="50" y2="50"/></g><g fill="#c9d6ee" fill-opacity=".35" stroke="#e8f0ff" stroke-width="2"><circle cx="14" cy="14" r="9"/><circle cx="50" cy="14" r="9"/><circle cx="14" cy="50" r="9"/><circle cx="50" cy="50" r="9"/></g><g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line class="blade" style="transform-origin:14px 14px" x1="7" y1="14" x2="21" y2="14"/><line class="blade" style="transform-origin:50px 14px" x1="43" y1="14" x2="57" y2="14"/><line class="blade" style="transform-origin:14px 50px" x1="7" y1="50" x2="21" y2="50"/><line class="blade" style="transform-origin:50px 50px" x1="43" y1="50" x2="57" y2="50"/></g><rect x="20" y="21" width="24" height="22" rx="9" fill="#A78BFA"/><rect x="43" y="25" width="6" height="14" rx="3" fill="#7FE7FF"/><path d="M50 26L58 32 50 38z" fill="#7FE7FF"/><circle cx="37" cy="28" r="2.2" fill="#0B1630"/><circle cx="37" cy="36" r="2.2" fill="#0B1630"/>'},
  crab:{name:'Nipper',blurb:'Big claws, big goggles. Happiest when busy.',svg:'<g stroke="#ffb199" stroke-width="3.5" stroke-linecap="round"><line x1="18" y1="16" x2="12" y2="8"/><line x1="26" y1="14" x2="22" y2="5"/><line x1="18" y1="48" x2="12" y2="56"/><line x1="26" y1="50" x2="22" y2="59"/><line x1="38" y1="20" x2="48" y2="13"/><line x1="38" y1="44" x2="48" y2="51"/></g><g class="claws"><path d="M52 5a6 6 0 104.2 10.3L52 11l6-2.6A6 6 0 0052 5z" fill="#FF7A59"/><path d="M52 47a6 6 0 104.2 10.3L52 53l6-2.6A6 6 0 0052 47z" fill="#FF7A59"/></g><ellipse cx="28" cy="32" rx="16" ry="18" fill="#FF7A59"/><circle cx="40" cy="26" r="4.5" fill="#fff"/><circle cx="41.5" cy="26" r="2" fill="#0B1630"/><circle cx="40" cy="38" r="4.5" fill="#fff"/><circle cx="41.5" cy="38" r="2" fill="#0B1630"/>'}
 };
-function botSvg(kind){return '<svg class="botsvg" viewBox="0 0 64 64" role="img" aria-label="'+BOTS[kind].name+' the robot">'+BOTS[kind].svg+'</svg>';}
+// ---------- the Workshop's stock ----------
+// Paint jobs swap a robot's body colours; accessories are drawn once, from above, and sit on any robot.
+var PAINTS={
+ rover:[{id:'rover-mint',name:'Mint',swap:[['#F5A524','#34d399'],['#FFD27A','#a7f3d0']]},{id:'rover-berry',name:'Berry',swap:[['#F5A524','#ec4899'],['#FFD27A','#fbcfe8']]}],
+ beetle:[{id:'beetle-ruby',name:'Ruby',swap:[['#2EC4B6','#ef4444'],['#1A8F84','#991b1b']]},{id:'beetle-gold',name:'Gold',swap:[['#2EC4B6','#f59e0b'],['#1A8F84','#b45309']]}],
+ drone:[{id:'drone-lime',name:'Lime',swap:[['#A78BFA','#a3e635']]},{id:'drone-sky',name:'Sky',swap:[['#A78BFA','#38bdf8']]}],
+ crab:[{id:'crab-ocean',name:'Ocean',swap:[['#FF7A59','#3b82f6']]},{id:'crab-sunny',name:'Sunny',swap:[['#FF7A59','#facc15']]}]
+};
+var ACCS=[
+ {id:'bowtie',name:'Bowtie',price:20,svg:'<g transform="translate(19 32)"><path d="M0 0L-6-9H6ZM0 0L-6 9H6Z" fill="#e11d48"/><circle r="2.6" fill="#9f1239"/></g>'},
+ {id:'scarf',name:'Scarf',price:25,svg:'<path d="M17 21Q11 32 17 43" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/><path d="M15 41L4 47 6 52 17 45Z" fill="#16a34a"/>'},
+ {id:'party',name:'Party hat',price:25,svg:'<g transform="translate(26 32)"><circle r="9" fill="#a855f7"/><path d="M0-9A9 9 0 0 1 9 0L0 0Z M0 9A9 9 0 0 1-9 0L0 0Z" fill="#facc15"/><circle r="2.8" fill="#fff"/></g>'},
+ {id:'headphones',name:'Headphones',price:30,svg:'<path d="M27 13Q11 32 27 51" fill="none" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round"/><rect x="21" y="8" width="11" height="8" rx="3.5" fill="#0ea5e9"/><rect x="21" y="48" width="11" height="8" rx="3.5" fill="#0ea5e9"/>'},
+ {id:'tophat',name:'Top hat',price:40,svg:'<g transform="translate(26 32)"><circle r="11" fill="#111827"/><circle r="7.5" fill="#1f2937" stroke="#dc2626" stroke-width="2.2"/></g>'},
+ {id:'crown',name:'Crown',price:0,award:true,svg:'<g transform="translate(25 32)"><path d="M-9-9L-4-2 0-11 4-2 9-9 7 8H-7Z" fill="#facc15" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/><circle cy="3" r="2.2" fill="#ef4444"/></g>'}
+];
+var DANCES=[{id:'spin',name:'Spin',price:0},{id:'twirl',name:'Double twirl',price:20},{id:'bounce',name:'Bounce',price:20},{id:'wiggle',name:'Wiggle',price:20}];
+var ROBOT_PRICE=50,PAINT_PRICE=25,WATTS=[0,10,20,30];
+function botSvg(kind,paintId,accId){
+  var body=BOTS[kind].svg;
+  (PAINTS[kind]||[]).forEach(function(p){if(p.id===paintId)p.swap.forEach(function(sw){body=body.split(sw[0]).join(sw[1]);});});
+  var acc=ACCS.filter(function(a){return a.id===accId;})[0];
+  return '<svg class="botsvg" viewBox="0 0 64 64" role="img" aria-label="'+BOTS[kind].name+' the robot'+(acc?', wearing a '+acc.name.toLowerCase():'')+'">'+body+(acc?acc.svg:'')+'</svg>';
+}
+function myBot(kind){kind=kind||save.bot;return botSvg(kind,(save.wear.paint||{})[kind],save.wear.acc);}
 
 // ---------- room objects ----------
 function lampSvg(){return '<div class="glow"></div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#3b2f22"/><circle cx="32" cy="32" r="17" fill="#f4e4c1" class="bulb shade"/><circle cx="32" cy="32" r="7" class="bulb" fill="#ffd257"/><circle cx="32" cy="32" r="2.5" fill="#6b5a40"/></svg>';}
@@ -456,8 +528,19 @@ var SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 
 
 // ---------- saved progress ----------
-var save={bot:'rover',best:{},open:1,open2:1};
-try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(W1.length,s.open|0||1));save.open2=Math.max(1,Math.min(W2.length,s.open2|0||1));}}catch(e){}
+var save={bot:'rover',best:{},open:1,open2:1,spent:0,owned:{robots:['rover'],paints:[],accs:[],dances:['spin']},wear:{paint:{},acc:'',dance:'spin'}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(W1.length,s.open|0||1));save.open2=Math.max(1,Math.min(W2.length,s.open2|0||1));
+  save.spent=Math.max(0,s.spent|0);
+  if(s.owned&&typeof s.owned==='object'){['robots','paints','accs','dances'].forEach(function(k){if(Array.isArray(s.owned[k]))save.owned[k]=s.owned[k].filter(function(x){return typeof x==='string';});});}
+  else if(save.bot!=='rover')save.owned.robots.push(save.bot); // anyone who chose a robot before the Workshop keeps it
+  if(save.owned.robots.indexOf('rover')<0)save.owned.robots.push('rover');
+  if(save.owned.dances.indexOf('spin')<0)save.owned.dances.push('spin');
+  if(s.wear&&typeof s.wear==='object'){save.wear.paint=s.wear.paint&&typeof s.wear.paint==='object'?s.wear.paint:{};save.wear.acc=typeof s.wear.acc==='string'?s.wear.acc:'';save.wear.dance=typeof s.wear.dance==='string'?s.wear.dance:'spin';}
+  if(save.owned.robots.indexOf(save.bot)<0)save.bot='rover';
+}}catch(e){}
+function earned(){var n=0;Object.keys(save.best).forEach(function(k){n+=WATTS[save.best[k]]||0;});return n;}
+function balance(){return Math.max(0,earned()-save.spent);}
+function crownWon(){return WORLDS.some(function(wd,w){return wd.levels.every(function(l,i){return save.best[bkey(w,i)]===3;});});}
 if(!localStorage.getItem(KEY)){try{var o=JSON.parse(localStorage.getItem('watts-and-bots-v1')||'null');if(o&&BOTS[o.bot])save.bot=o.bot;}catch(e){}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
@@ -466,7 +549,7 @@ function medalFor(level,used,fizzled){return used<=level.gold&&!fizzled?3:used<=
 
 var $=function(id){return document.getElementById(id);};
 function show(id,fromHistory){
-  ['home','select','play'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);
+  ['home','select','play','shop'].forEach(function(s){$(s).hidden=s!==id;});window.scrollTo(0,0);
   // so the browser's Back button steps back through the game's screens instead of leaving it
   if(!fromHistory){try{var st={screen:id,w:curW};if(history.state&&history.state.screen===id)history.replaceState(st,'');else history.pushState(st,'');}catch(e){}}
 }
@@ -476,8 +559,9 @@ function drawPick(){
   $('pick').innerHTML='';
   Object.keys(BOTS).forEach(function(k){
     var b=document.createElement('button');b.className='botcard';b.setAttribute('aria-pressed',save.bot===k);
-    b.innerHTML='<div class="pic"><div style="width:112px;height:112px">'+botSvg(k)+'</div></div><b>'+BOTS[k].name+'</b><small>'+BOTS[k].blurb+'</small><span class="chip">'+(save.bot===k?'Chosen':'Tap to choose')+'</span>';
-    b.onclick=function(){save.bot=k;store();drawPick();};
+    var own=save.owned.robots.indexOf(k)>=0;
+    b.innerHTML='<div class="pic"><div style="width:112px;height:112px'+(own?'':';opacity:.45')+'">'+myBot(k)+'</div></div><b>'+BOTS[k].name+'</b><small>'+BOTS[k].blurb+'</small><span class="chip">'+(save.bot===k?'Chosen':own?'Tap to choose':'In the Workshop: '+ROBOT_PRICE+' watts')+'</span>';
+    b.onclick=function(){if(own){save.bot=k;store();drawPick();}else{drawShop();show('shop');}};
     $('pick').appendChild(b);
   });
   $('start').textContent='Start with '+BOTS[save.bot].name;
@@ -487,16 +571,78 @@ $('toHome').onclick=function(){drawPick();show('home');};
 var resetArmed=false;
 $('resetAll').onclick=function(){
   if(!resetArmed){resetArmed=true;this.textContent='Tap again to wipe all medals on this computer';return;}
-  save={bot:save.bot,best:{},open:1,open2:1};store();
+  save={bot:'rover',best:{},open:1,open2:1,spent:0,owned:{robots:['rover'],paints:[],accs:[],dances:['spin']},wear:{paint:{},acc:'',dance:'spin'}};store();
   WORLDS.forEach(function(wd,w){wd.levels.forEach(function(l,i){try{localStorage.removeItem(KEY+'-prog-'+bkey(w,i));}catch(e){}});});
   resetArmed=false;this.textContent='Progress reset';
 };
+
+
+// ---------- the Workshop ----------
+var boltIcon='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffd257"/></svg>';
+function wattsLabel(){return boltIcon+balance()+' watts';}
+function shopSay(msg,bad){var s=$('shopStatus');s.textContent=msg;s.className='status'+(bad?' bad':' win');}
+function buy(price,what,done){
+  if(balance()<price){shopSay('You need '+(price-balance())+' more watts for the '+what+'. Win better medals to earn more.',true);return;}
+  save.spent+=price;done();store();shopSay('You bought the '+what+'!');drawShop();
+}
+function item(box,o){ // o: {pic, name, sub, state:'buy'|'own'|'using'|'locked', price, onBuy, onUse, onOff, lockText}
+  var d=document.createElement('div');d.className='item'+(o.state==='using'?' using':'');
+  d.innerHTML='<div class="ipic">'+o.pic+'</div><b>'+o.name+'</b>';
+  var btn=document.createElement('button');btn.className='btn';
+  if(o.state==='buy'){btn.innerHTML=boltIcon+o.price;btn.className='btn buyb';btn.setAttribute('aria-label','Buy '+o.name+' for '+o.price+' watts');btn.disabled=balance()<o.price;btn.onclick=o.onBuy;
+    if(btn.disabled){btn.disabled=false;btn.classList.add('cant');}}
+  else if(o.state==='own'){btn.textContent=o.useWord||'Use';btn.onclick=o.onUse;}
+  else if(o.state==='using'){btn.textContent=o.onOff?'Take off':'In use';btn.disabled=!o.onOff;if(o.onOff)btn.onclick=o.onOff;}
+  else{btn.textContent=o.lockText||'Locked';btn.disabled=true;}
+  d.appendChild(btn);box.appendChild(d);
+}
+function drawShop(){
+  $('shopWatts').innerHTML=wattsLabel();$('selShop').innerHTML='The Workshop '+wattsLabel();
+  $('showBot').innerHTML=myBot();$('showName').textContent=BOTS[save.bot].name;
+  var r=$('shopRobots');r.innerHTML='';
+  Object.keys(BOTS).forEach(function(k){
+    var own=save.owned.robots.indexOf(k)>=0;
+    item(r,{pic:myBot(k),name:BOTS[k].name,state:save.bot===k?'using':own?'own':'buy',price:ROBOT_PRICE,
+      onBuy:function(){buy(ROBOT_PRICE,BOTS[k].name+' robot',function(){save.owned.robots.push(k);save.bot=k;});},
+      onUse:function(){save.bot=k;store();drawShop();shopSay(BOTS[k].name+' is ready to go.');}});
+  });
+  $('paintFor').textContent='Paint for '+BOTS[save.bot].name;
+  var p=$('shopPaints');p.innerHTML='';var cur=(save.wear.paint||{})[save.bot]||'';
+  item(p,{pic:botSvg(save.bot,'',save.wear.acc),name:'Original',state:cur?'own':'using',useWord:'Use',onUse:function(){save.wear.paint[save.bot]='';store();drawShop();}});
+  PAINTS[save.bot].forEach(function(pt){
+    var own=save.owned.paints.indexOf(pt.id)>=0;
+    item(p,{pic:botSvg(save.bot,pt.id,save.wear.acc),name:pt.name,state:cur===pt.id?'using':own?'own':'buy',price:PAINT_PRICE,
+      onBuy:function(){buy(PAINT_PRICE,pt.name+' paint',function(){save.owned.paints.push(pt.id);save.wear.paint[save.bot]=pt.id;});},
+      onUse:function(){save.wear.paint[save.bot]=pt.id;store();drawShop();}});
+  });
+  var a=$('shopAccs');a.innerHTML='';
+  ACCS.forEach(function(ac){
+    var own=save.owned.accs.indexOf(ac.id)>=0||(ac.award&&crownWon()),wearing=save.wear.acc===ac.id;
+    item(a,{pic:botSvg(save.bot,cur,ac.id),name:ac.name,state:wearing?'using':own?'own':ac.award?'locked':'buy',price:ac.price,useWord:'Wear',
+      lockText:'Gold on every level of a world',
+      onBuy:function(){buy(ac.price,ac.name.toLowerCase(),function(){save.owned.accs.push(ac.id);save.wear.acc=ac.id;});},
+      onUse:function(){save.wear.acc=ac.id;store();drawShop();},onOff:function(){save.wear.acc='';store();drawShop();}});
+  });
+  var dn=$('shopDances');dn.innerHTML='';
+  DANCES.forEach(function(dc){
+    var own=save.owned.dances.indexOf(dc.id)>=0;
+    item(dn,{pic:'<div class="dpic dance-'+dc.id+'">'+myBot()+'</div>',name:dc.name,state:save.wear.dance===dc.id?'using':own?'own':'buy',price:dc.price,
+      onBuy:function(){buy(dc.price,dc.name.toLowerCase()+' dance',function(){save.owned.dances.push(dc.id);save.wear.dance=dc.id;});},
+      onUse:function(){save.wear.dance=dc.id;store();drawShop();playDance();}});
+  });
+}
+function playDance(){var s=$('showBot');s.className='';void s.offsetWidth;s.className='hop dance-'+(save.wear.dance||'spin');setTimeout(function(){s.className='';},1300);}
+$('tryDance').onclick=playDance;
+$('homeShop').onclick=function(){drawShop();show('shop');};
+$('selShop').onclick=function(){drawShop();show('shop');};
+$('shopBack').onclick=function(){drawSelect();show('select');};
 
 // ---------- level select ----------
 function drawSelect(){
   var t=[0,0,0,0];
   Object.keys(save.best).forEach(function(i){t[save.best[i]]++;});
   $('tally').innerHTML=[3,2,1].map(function(m){return '<span title="'+MEDAL[m].n+' medals"><i class="dot" style="background:'+MEDAL[m].c+'"></i>'+t[m]+'<span class="sr"> '+MEDAL[m].n+'</span></span>';}).join('');
+  $('selShop').innerHTML='The Workshop '+wattsLabel();
   $('wtabs').innerHTML='';
   WORLDS.forEach(function(wd,w){
     var tb=document.createElement('button');tb.className='wtab';tb.setAttribute('aria-pressed',w===curW);
@@ -587,7 +733,7 @@ function buildRoom(){
   }}
   botEl=document.createElement('div');botEl.className='botpos';
   botEl.style.width=botEl.style.height=size+'px';
-  botEl.innerHTML='<div class="botspin"><div class="botbody">'+botSvg(save.bot)+'</div></div>'+SPARK+'<div class="bubble" aria-hidden="true">?</div><div class="say" aria-hidden="true"></div>';
+  botEl.innerHTML='<div class="botspin"><div class="botbody">'+myBot()+'</div></div>'+SPARK+'<div class="bubble" aria-hidden="true">?</div><div class="say" aria-hidden="true"></div>';
   var nt=document.createElement('div');nt.className='night';nt.id='night';g.appendChild(nt);
   g.appendChild(botEl);
   bubbleEl=botEl.querySelector('.bubble');sparkEl=botEl.querySelector('.spark');
@@ -665,7 +811,7 @@ function resetWorld(){
   }
   lv._breeze.forEach(function(b){b.cells.forEach(function(k){var p=k.split(','),bz=document.createElement('div');bz.className='breeze';bz.setAttribute('data-fan',b.key);bz.style.setProperty('--rot',(b.dir*90)+'deg');tileEls[+p[0]][+p[1]].appendChild(bz);});});
   pc=0;finished=false;errNode=null;huh=new Set();wallHuh=new Set();steps=[];angle=world.d*90;
-  placeBot(true);botEl.classList.remove('bump','hop','moving','zapped');world.total=remaining();dim();
+  placeBot(true);botEl.classList.remove('bump','hop','moving','zapped','dance-spin','dance-twirl','dance-bounce','dance-wiggle');world.total=remaining();dim();
   [].slice.call(document.querySelectorAll('.star,.puff,.ring,.zbolt')).forEach(function(x){x.remove();});
   var sb=botEl.querySelector('.say');if(sb)sb.classList.remove('show');
   drawProg();
@@ -994,11 +1140,11 @@ function endDrag(d,x,y){
 
 // ---------- winning ----------
 function win(){
-  var used=size(prog),fz=huh.size>0,m=medalFor(lv,used,fz),bk=bkey(curW,cur),old=save.best[bk]||0,firstW2=curW===0&&cur===W1.length-1&&!save.best['7'];
+  var watts0=earned(),hadCrown=crownWon(),used=size(prog),fz=huh.size>0,m=medalFor(lv,used,fz),bk=bkey(curW,cur),old=save.best[bk]||0,firstW2=curW===0&&cur===W1.length-1&&!save.best['7'];
   if(m>old)save.best[bk]=m;
   if(curW===0){if(cur+2>save.open)save.open=Math.min(W1.length,cur+2);}else if(cur+2>(save.open2||1))save.open2=Math.min(W2.length,cur+2);
   store();
-  botEl.classList.add('hop');stars();
+  botEl.classList.add('hop','dance-'+(save.wear.dance||'spin'));stars();
   setStatus('Everything is off. Well done!',false,true);
   setTimeout(function(){
     $('doneMedal').textContent=MEDAL[m].n.toUpperCase();$('doneMedal').style.background=MEDAL[m].c;
@@ -1012,6 +1158,9 @@ function win(){
     $('next').hidden=lastInWorld&&!more;
     $('next').textContent=lastInWorld?'Go to World '+(curW+2):'Next level';
     if(firstW2)msg+=' World 2 is now unlocked!';
+    var gain=earned()-watts0;
+    if(gain>0)msg+=' +'+gain+' watts for the Workshop.';
+    if(!hadCrown&&crownWon())msg+=' Gold on every level: you have won the crown! Wear it in the Workshop.';
     $('doneMsg').textContent=msg;
     $('again').textContent=m===3?'Play again':'Try for gold';
     $('done').hidden=false;$('next').hidden?$('again').focus():$('next').focus();
@@ -1028,6 +1177,7 @@ window.addEventListener('popstate',function(e){
   var sc=(e.state&&e.state.screen)||'home';
   stopRun();$('done').hidden=true;
   if(sc==='play'&&lv){show('play',true);resetWorld();}
+  else if(sc==='shop'){drawShop();show('shop',true);}
   else if(sc==='select'||sc==='play'){if(e.state&&typeof e.state.w==='number')curW=e.state.w;drawSelect();show('select',true);}
   else{drawPick();show('home',true);}
 });
@@ -1042,7 +1192,7 @@ function parse(str){
     else out.push({op:ch});}return out;}
   return list();
 }
-window.__wab={WORLDS:WORLDS,start:function(i,w){curW=w||0;startLevel(i);},load:function(t){prog=parse(t);sel=null;edited();},
+window.__wab={WORLDS:WORLDS,shop:function(){drawShop();show('shop');},earned:function(){return earned();},balance:function(){return balance();},save:function(){return save;},start:function(i,w){curW=w||0;startLevel(i);},load:function(t){prog=parse(t);sel=null;edited();},
   state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,open2:save.open2,world:curW,r:world.r,c:world.c,d:world.d,size:size(prog)};}};
 })();
 </script>
