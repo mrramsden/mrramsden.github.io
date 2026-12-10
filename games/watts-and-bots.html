@@ -198,6 +198,39 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .donebox .big{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Chakra Petch',sans-serif;color:#0b1630;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .donebox p{margin:0;color:var(--soft)}
 .donebox .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* world tabs */
+.wtabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.wtab{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px}
+.wtab[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06213a}
+/* World 2: wires, switches, breeze */
+.cable .cbase{fill:none;stroke:#f59e0b;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(245,158,11,.8))}
+.cable .cspark{fill:none;stroke:#fff3c4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 9;animation:crackle .5s linear infinite}
+@keyframes crackle{to{stroke-dashoffset:-12}}
+.dead .cable .cbase{stroke:#5b6578;filter:none}
+.dead .cable .cspark{display:none}
+.tile:not(.dead) .cable{z-index:5}
+.tile.obj.dead svg{z-index:3}
+.dead .rockon{transform:translateY(14px)}
+.rockon{transition:transform .25s}
+.dead .swled{fill:#475569}
+.flicker:not(.off) .glow{animation:flick 1.6s steps(1) infinite}
+.flicker:not(.off) .bulb{animation:flick 1.6s steps(1) infinite}
+@keyframes flick{0%,18%,24%,62%,66%{opacity:1}20%,64%{opacity:.25}}
+.zapping{animation:zapflash .45s}
+@keyframes zapflash{30%{background-color:#fff3c4}}
+.breeze{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:6px;transform:rotate(var(--rot));opacity:.85;transition:opacity .6s;
+ background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(214,226,248,.8) 10px 14px,transparent 13px 26px);background-size:26px 100%;
+ -webkit-mask:linear-gradient(transparent 15%,#000 30% 40%,transparent 50% 60%,#000 70% 80%,transparent 90%);mask:linear-gradient(transparent 15%,#000 30% 40%,transparent 50% 60%,#000 70% 80%,transparent 90%);animation:blow .7s linear infinite}
+@keyframes blow{to{background-position:26px 0}}
+.breeze.calm{opacity:0}
+.fandir{z-index:5}
+.off .fandir{opacity:.3}
+.say{position:absolute;left:50%;bottom:104%;translate:-50% 0;white-space:nowrap;background:#fff;color:#0b1630;font:700 13px/1.2 Lexend,sans-serif;padding:6px 10px;border-radius:10px;opacity:0;scale:.6;transition:opacity .2s,scale .2s;z-index:10;pointer-events:none}
+.say::after{content:'';position:absolute;left:50%;top:100%;translate:-50% 0;border:6px solid transparent;border-top-color:#fff}
+.say.show{opacity:1;scale:1}
+.gust .botbody{animation:gust .5s ease-out}
+@keyframes gust{40%{transform:scale(1.15) rotate(-12deg)}}
 @media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -224,11 +257,11 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 
 <section class="screen" id="select" hidden>
   <div class="selhead">
-    <div><h1>World 1: Power Down</h1><p>Forward, turn, power off and Repeat. Spot the pattern for gold.</p></div>
+    <div><div class="wtabs" id="wtabs"></div><h1 id="wTitle">World 1: Power Down</h1><p id="wBlurb"></p></div>
     <div class="tally" id="tally"></div>
   </div>
   <div class="levels" id="levels"></div>
-  <div class="soon">More worlds are on the way: your own blocks, crates to push, switches and doors.</div>
+  <div class="soon">More worlds are on the way: your own blocks, crates to push, doors and more.</div>
   <p style="margin-top:16px"><button class="btn" id="toHome">Change robot</button></p>
 </section>
 
@@ -287,7 +320,7 @@ var FACE={E:0,S:1,W:2,N:3};
 // Levels. Rows top to bottom: . floor, # furniture, L lamp, F fan, T TV, R robot start.
 // gold = the fewest blocks that solve the level with no wasted Power off. Proved by an exhaustive search of every
 // program (Repeat included, nested or not) up to that size. silver = up to gold + 3. blocks = which blocks are shown.
-var LEVELS=[
+var W1=[
  {name:'Hello, Lamp',rows:['R.L'],face:'E',gold:3,slots:6,blocks:'FP',
   goal:'Drive onto the lamp, then use <b>Power off</b>. The robot has to be standing on something to switch it off.',
   hint:'Two Forwards, then Power off.'},
@@ -313,6 +346,53 @@ var LEVELS=[
   goal:'Five lamps and only ten slots. Gold needs a Repeat inside a Repeat. Plan it before you place a block.',
   hint:'Do the left-hand lamps as one pattern. Can the same pattern do the right-hand side?'}
 ];
+
+// World 2: Live Wires. l t f = lamp, TV, fan wired to a wall switch S by wire =. Fans blow a breeze (dir) in a straight line.
+// Driving onto a live wire zaps the robot. Power off on the switch cuts the power. Driving INTO a breeze spins the robot right.
+var W2=[
+ {name:'Follow the Cable',rows:['..l..','..=..','R.S..'],face:'E',gold:3,slots:8,blocks:'FLRPQ',
+  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]}],
+  goal:'New: <b>wall switches</b>. This lamp is wired to the switch on the floor. Use <b>Power off</b> on the switch to cut its power.',
+  hint:'Drive onto the switch, then Power off.'},
+ {name:'Wire in the Way',rows:['RS=.L','..=..','..t..'],face:'E',gold:5,slots:9,blocks:'FLRPQ',
+  circuits:[{sw:[0,1],app:[2,2],wire:[[0,2],[1,2]]}],
+  goal:'Driving onto a <b>live wire</b> gives the robot a zap and stops the run. Cut the power first and the wire is safe.',
+  hint:'Power off at the switch first. Then the wire is safe to cross.'},
+ {name:'Three in a Row',rows:['..l.l.l','..=.=.=','R.S.S.S'],face:'E',gold:4,slots:10,blocks:'FLRPQ',
+  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]},{sw:[2,4],app:[0,4],wire:[[1,4]]},{sw:[2,6],app:[0,6],wire:[[1,6]]}],
+  goal:'Three switches, three lamps. Spot the pattern.',
+  hint:'Reaching each switch and powering it off takes the same blocks every time.'},
+ {name:'Flickering Lamp',rows:['R.l..','..=..','..==S'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
+  circuits:[{sw:[2,4],app:[0,2],wire:[[1,2],[2,2],[2,3]]}],
+  goal:'This lamp flickers because it is wired to a switch somewhere else. Powering off the lamp itself will not work.',
+  hint:'Follow the cable from the lamp to find its switch.'},
+ {name:'Breezy',rows:['R.L.','....','....','...F'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
+  fans:[{pos:[3,3],dir:'N'}],
+  goal:'New: <b>fans</b>. A fan blows a breeze in front of it. Driving into the breeze spins the robot a quarter turn to the right.',
+  hint:'The breeze can do one of your turns for you.'},
+ {name:'Two Switches',rows:['S.==SR','=.=...','t#l###'],face:'W',gold:5,slots:9,blocks:'FLRPQ',
+  circuits:[{sw:[0,0],app:[2,0],wire:[[1,0]]},{sw:[0,4],app:[2,2],wire:[[0,3],[0,2],[1,2]]}],
+  goal:'Two switches. One wire is in the way of the other switch. Which comes first?',
+  hint:'Cut the wire that is blocking you before you try to cross it.'},
+ {name:'Night Shift',rows:['..l.l.l.','..=.=.=.','R.S.S.SF'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
+  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]},{sw:[2,4],app:[0,4],wire:[[1,4]]},{sw:[2,6],app:[0,6],wire:[[1,6]]}],
+  fans:[{pos:[2,7],dir:'N'}],
+  goal:'Three lamps on switches, then the fan at the end. Only ten slots, so the long way will not fit.',
+  hint:'Something happens three times, then one last Power off.'},
+ {name:'Fan on a Wire',rows:['R.S=f','.....','....L'],face:'E',gold:7,slots:10,blocks:'FLRPQ',
+  circuits:[{sw:[0,2],app:[0,4],wire:[[0,3]]}],fans:[{pos:[0,4],dir:'S'}],
+  goal:'The fan is switched at the wall, and its breeze blows across the lamp. Gold needs one clever Repeat.',
+  hint:'Gold: the same six blocks, twice. One pass deals with the fan, the next with the lamp.'}
+];
+var WORLDS=[
+ {title:'World 1: Power Down',blurb:'Forward, turn, power off and Repeat. Spot the pattern for gold.',levels:W1},
+ {title:'World 2: Live Wires',blurb:'Wall switches, live wires and fans that spin you round. Cut the power at the source.',levels:W2}
+];
+var curW=0;
+function LEVELS(){return WORLDS[curW].levels;}
+function bkey(w,i){return w?w+'-'+i:String(i);}
+function openOf(w){return w?(save.open2||1):save.open;}
+function worldOpen(w){return !w||!!save.best['7'];}
 
 var OPS={F:{label:'Forward'},L:{label:'Turn left'},R:{label:'Turn right'},P:{label:'Power off'},Q:{label:'Repeat'}};
 var ICON={
@@ -346,8 +426,8 @@ var SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 
 
 // ---------- saved progress ----------
-var save={bot:'rover',best:{},open:1};
-try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(LEVELS.length,s.open|0||1));}}catch(e){}
+var save={bot:'rover',best:{},open:1,open2:1};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){save.bot=BOTS[s.bot]?s.bot:'rover';save.best=s.best||{};save.open=Math.max(1,Math.min(W1.length,s.open|0||1));save.open2=Math.max(1,Math.min(W2.length,s.open2|0||1));}}catch(e){}
 if(!localStorage.getItem(KEY)){try{var o=JSON.parse(localStorage.getItem('watts-and-bots-v1')||'null');if(o&&BOTS[o.bot])save.bot=o.bot;}catch(e){}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
@@ -373,8 +453,8 @@ $('toHome').onclick=function(){drawPick();show('home');};
 var resetArmed=false;
 $('resetAll').onclick=function(){
   if(!resetArmed){resetArmed=true;this.textContent='Tap again to wipe all medals on this computer';return;}
-  save={bot:save.bot,best:{},open:1};store();
-  LEVELS.forEach(function(l,i){try{localStorage.removeItem(KEY+'-prog-'+i);}catch(e){}});
+  save={bot:save.bot,best:{},open:1,open2:1};store();
+  WORLDS.forEach(function(wd,w){wd.levels.forEach(function(l,i){try{localStorage.removeItem(KEY+'-prog-'+bkey(w,i));}catch(e){}});});
   resetArmed=false;this.textContent='Progress reset';
 };
 
@@ -383,11 +463,18 @@ function drawSelect(){
   var t=[0,0,0,0];
   Object.keys(save.best).forEach(function(i){t[save.best[i]]++;});
   $('tally').innerHTML=[3,2,1].map(function(m){return '<span title="'+MEDAL[m].n+' medals"><i class="dot" style="background:'+MEDAL[m].c+'"></i>'+t[m]+'<span class="sr"> '+MEDAL[m].n+'</span></span>';}).join('');
+  $('wtabs').innerHTML='';
+  WORLDS.forEach(function(wd,w){
+    var tb=document.createElement('button');tb.className='wtab';tb.setAttribute('aria-pressed',w===curW);
+    tb.textContent='World '+(w+1)+(worldOpen(w)?'':' (locked)');
+    tb.onclick=function(){curW=w;drawSelect();};$('wtabs').appendChild(tb);
+  });
+  $('wTitle').textContent=WORLDS[curW].title;$('wBlurb').textContent=worldOpen(curW)?WORLDS[curW].blurb:'Solve the last level of World 1 to unlock World 2.';
   $('levels').innerHTML='';
-  LEVELS.forEach(function(level,i){
+  LEVELS().forEach(function(level,i){
     var b=document.createElement('button');b.className='lvcard';
-    var locked=i+1>save.open;b.disabled=locked;
-    var m=save.best[i];
+    var locked=!worldOpen(curW)||i+1>openOf(curW);b.disabled=locked;
+    var m=save.best[bkey(curW,i)];
     b.innerHTML='<span class="n">Level '+(i+1)+'</span><b>'+level.name+'</b><span class="m">'+(locked?'Locked':m?'<i class="dot" style="background:'+MEDAL[m].c+'"></i>'+MEDAL[m].n:'Not solved yet')+'</span>';
     if(!locked)b.onclick=function(){startLevel(i);};
     $('levels').appendChild(b);
@@ -420,17 +507,17 @@ function clean(list,depth){ // validate a saved program
 }
 
 // ---------- play ----------
-var cur=0,lv=null,prog=[],sel=null,steps=[],huh=new Set(),errNode=null;
+var cur=0,lv=null,prog=[],sel=null,steps=[],huh=new Set(),wallHuh=new Set(),errNode=null;
 var world=null,pc=0,running=false,token=0,finished=false;
 var tileEls=[],botEl=null,bubbleEl=null,sparkEl=null,angle=0;
 
 function startLevel(i){
-  stopRun();cur=i;lv=LEVELS[i];prog=[];sel=null;
-  try{prog=clean(JSON.parse(localStorage.getItem(KEY+'-prog-'+i)||'[]'),0);if(size(prog)>lv.slots)prog=[];}catch(e){prog=[];}
-  $('lvNum').textContent='World 1, Level '+(i+1);
+  stopRun();cur=i;lv=LEVELS()[i];prog=[];sel=null;prep();
+  try{prog=clean(JSON.parse(localStorage.getItem(KEY+'-prog-'+bkey(curW,i))||'[]'),0);if(size(prog)>lv.slots)prog=[];}catch(e){prog=[];}
+  $('lvNum').textContent='World '+(curW+1)+', Level '+(i+1);
   $('lvName').textContent=lv.name;
   $('goal').innerHTML=lv.goal;
-  var m=save.best[i];
+  var m=save.best[bkey(curW,i)];
   $('targets').innerHTML=
     '<span><i class="dot" style="background:var(--gold)"></i>Gold: '+lv.gold+' blocks, no ?</span>'+
     '<span><i class="dot" style="background:var(--silver)"></i>Silver: up to '+(lv.gold+3)+'</span>'+
@@ -461,33 +548,75 @@ function buildRoom(){
   tileEls=[];
   for(var r=0;r<H;r++){tileEls.push([]);for(var c=0;c<W;c++){
     var ch=rows[r][c],t=document.createElement('div');t.className='tile';t.style.height=size+'px';
-    if(ch==='#')t.innerHTML=furnSvg(r,c);
+    if(ch==='#'){t.innerHTML=furnSvg(r,c);t.setAttribute('aria-label','Furniture');}
     g.appendChild(t);tileEls[r].push(t);
   }}
   botEl=document.createElement('div');botEl.className='botpos';
   botEl.style.width=botEl.style.height=size+'px';
-  botEl.innerHTML='<div class="botspin"><div class="botbody">'+botSvg(save.bot)+'</div></div>'+SPARK+'<div class="bubble" aria-hidden="true">?</div>';
+  botEl.innerHTML='<div class="botspin"><div class="botbody">'+botSvg(save.bot)+'</div></div>'+SPARK+'<div class="bubble" aria-hidden="true">?</div><div class="say" aria-hidden="true"></div>';
   var nt=document.createElement('div');nt.className='night';nt.id='night';g.appendChild(nt);
   g.appendChild(botEl);
   bubbleEl=botEl.querySelector('.bubble');sparkEl=botEl.querySelector('.spark');
   botEl._size=size;
 }
 
+
+var NAMES={L:'Lamp',T:'TV',F:'Fan'};
+function prep(){
+  lv._wire={};lv._sw={};lv._app={};
+  (lv.circuits||[]).forEach(function(c){lv._sw[c.sw.join()]=c;lv._app[c.app.join()]=c;c.wire.forEach(function(w){lv._wire[w.join()]=c;});});
+  lv._breeze=(lv.fans||[]).map(function(f){
+    var cells=[],r=f.pos[0],c=f.pos[1],dd=FACE[f.dir],d=DIRS[dd];
+    for(;;){r+=d[0];c+=d[1];if(r<0||c<0||r>=lv.rows.length||c>=lv.rows[0].length||lv.rows[r][c]==='#')break;cells.push(r+','+c);}
+    return {key:f.pos.join(),dir:dd,cells:cells};
+  });
+}
+function dirsOf(circ,r,c){ // which sides of this tile the cable leaves by
+  var cells=[circ.sw.join(),circ.app.join()].concat(circ.wire.map(function(w){return w.join();})),out=[];
+  DIRS.forEach(function(d,k){if(cells.indexOf((r+d[0])+','+(c+d[1]))>=0)out.push(k);});
+  return out;
+}
+function cableSvg(dirs,full){
+  var ends=[[64,32],[32,64],[0,32],[32,0]],p='';
+  dirs.forEach(function(k){p+='M32 32L'+ends[k][0]+' '+ends[k][1];});
+  if(full&&dirs.length===1)p+='M32 32L'+(64-ends[dirs[0]][0])+' '+(64-ends[dirs[0]][1]);
+  return '<svg class="cable" viewBox="0 0 64 64" aria-hidden="true"><path class="cbase" d="'+p+'"/><path class="cspark" d="'+p+'"/></svg>';
+}
+function switchSvg(){return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="13" width="30" height="38" rx="6" fill="#e8edf5" stroke="#9aa8c2" stroke-width="2"/><rect class="rocker" x="24" y="19" width="16" height="26" rx="4" fill="#cbd5e1"/><rect class="rockon" x="24" y="19" width="16" height="12" rx="4" fill="#94a3b8"/><circle class="swled" cx="32" cy="40" r="3.5" fill="#ef4444"/></svg>';}
+function fanArrow(key){var b=lv._breeze.filter(function(x){return x.key===key;})[0];if(!b)return '';return '<svg class="fandir" viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate('+(b.dir*90)+'deg)"><path d="M52 24l9 8-9 8" fill="none" stroke="#c9d6ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function breezy(key){return lv._breeze.some(function(b){return world.on[b.key]&&b.cells.indexOf(key)>=0;});}
+function calm(fanKey){[].slice.call(document.querySelectorAll('.breeze[data-fan="'+fanKey+'"]')).forEach(function(x){x.classList.add('calm');});}
+function cut(c){
+  var ak=c.app.join(),t;
+  delete world.on[ak];
+  t=tileEls[c.app[0]][c.app[1]];t.classList.add('off','dead');t.setAttribute('aria-label',NAMES[lv.rows[c.app[0]][c.app[1]].toUpperCase()]+', switched off');
+  c.wire.forEach(function(w){var x=tileEls[w[0]][w[1]];x.classList.add('dead');x.setAttribute('aria-label','Dead wire, safe to cross');});
+  t=tileEls[c.sw[0]][c.sw[1]];t.classList.add('dead');t.setAttribute('aria-label','Wall switch, power off');zap(t);
+  calm(ak);dim();
+}
+function say(text){var b=botEl.querySelector('.say');b.textContent=text;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(say.t);say.t=setTimeout(function(){b.classList.remove('show');},Math.max(1600,spd()*3));}
+
 function resetWorld(){
   var rows=lv.rows;world={r:0,c:0,d:FACE[lv.face],on:{}};
   for(var r=0;r<rows.length;r++)for(var c=0;c<rows[0].length;c++){
     var ch=rows[r][c],t=tileEls[r][c];
     if(ch==='R'){world.r=r;world.c=c;}
-    if('LFT'.indexOf(ch)>=0){
-      world.on[r+','+c]=ch;
-      t.className='tile obj';
-      t.innerHTML=ch==='L'?lampSvg():ch==='F'?fanSvg():tvSvg();
-      t.setAttribute('aria-label',(ch==='L'?'Lamp':ch==='F'?'Fan':'TV')+', switched on');
-    }
+    var key=r+','+c,up=ch.toUpperCase();
+    if(ch==='#'||ch==='.'||ch==='R'){t.className='tile';if(ch!=='#'){t.innerHTML='';t.removeAttribute('aria-label');}}
+    if('LFT'.indexOf(up)>=0){
+      world.on[key]=up;
+      var wired=ch!==up,circ=wired&&lv._app[key];
+      t.className='tile obj'+(wired?' wired':'')+(up==='L'&&wired?' flicker':'');
+      t.innerHTML=(circ?cableSvg(dirsOf(circ,r,c)):'')+(up==='L'?lampSvg():up==='F'?fanSvg():tvSvg())+(up==='F'?fanArrow(key):'');
+      t.setAttribute('aria-label',NAMES[up]+(wired?', wired to a wall switch':'')+', switched on');
+    }else if(ch==='S'){var sc=lv._sw[key];t.className='tile obj';t.innerHTML=cableSvg(dirsOf(sc,r,c))+switchSvg();t.setAttribute('aria-label','Wall switch, power on');}
+    else if(ch==='='){var wc=lv._wire[key];t.className='tile';t.innerHTML=cableSvg(dirsOf(wc,r,c),true);t.setAttribute('aria-label','Live wire');}
   }
-  pc=0;finished=false;errNode=null;huh=new Set();steps=[];angle=world.d*90;
+  lv._breeze.forEach(function(b){b.cells.forEach(function(k){var p=k.split(','),bz=document.createElement('div');bz.className='breeze';bz.setAttribute('data-fan',b.key);bz.style.setProperty('--rot',(b.dir*90)+'deg');tileEls[+p[0]][+p[1]].appendChild(bz);});});
+  pc=0;finished=false;errNode=null;huh=new Set();wallHuh=new Set();steps=[];angle=world.d*90;
   placeBot(true);botEl.classList.remove('bump','hop','moving');world.total=remaining();dim();
   [].slice.call(document.querySelectorAll('.star,.puff,.ring')).forEach(function(x){x.remove();});
+  var sb=botEl.querySelector('.say');if(sb)sb.classList.remove('show');
   drawProg();
 }
 function placeBot(instant){
@@ -540,7 +669,7 @@ function removeRow(row){
 }
 function contains(loop,node){if(loop.op!=='Q')return false;return loop.body.some(function(x){return x===node||contains(x,node);});}
 function edited(){
-  try{localStorage.setItem(KEY+'-prog-'+cur,JSON.stringify(prog));}catch(e){}
+  try{localStorage.setItem(KEY+'-prog-'+bkey(curW,cur),JSON.stringify(prog));}catch(e){}
   if(pc>0||finished)resetWorld();else drawProg();
 }
 function rail(d){return d?'<span class="rail" style="--d:'+d+'"></span>':'';}
@@ -635,12 +764,28 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
       errNode=st.node;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');puff(d);
       return 'bump';
     }
-    world.r=nr;world.c=nc;placeBot();moving();
+    var k2=nr+','+nc,wc=lv._wire[k2];
+    if(wc&&world.on[wc.app.join()]){
+      errNode=st.node;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');
+      sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');
+      var wt=tileEls[nr][nc];wt.classList.remove('zapping');void wt.offsetWidth;wt.classList.add('zapping');
+      return 'zap';
+    }
+    var wasB=breezy(world.r+','+world.c),nowB=breezy(k2);
+    world.r=nr;world.c=nc;
+    if(nowB&&!wasB){world.d=(world.d+1)%4;angle+=90;botEl.classList.remove('gust');void botEl.offsetWidth;botEl.classList.add('gust');}
+    placeBot();moving();
   }else if(o==='L'){world.d=(world.d+3)%4;angle-=90;placeBot();}
   else if(o==='R'){world.d=(world.d+1)%4;angle+=90;placeBot();}
   else if(o==='P'){
-    var key=world.r+','+world.c;
-    if(world.on[key]){
+    var key=world.r+','+world.c,swc=lv._sw[key];
+    if(swc&&world.on[swc.app.join()]){
+      cut(swc);
+      if(!remaining())return 'win';
+    }else if(lv._app[key]&&world.on[key]){
+      huh.add(st.node);wallHuh.add(st.node);res='wall';say('The switch isn\u2019t here!');
+    }else if(world.on[key]){
+      if(world.on[key]==='F')calm(key);
       var t=tileEls[world.r][world.c];t.classList.add('off');zap(t);
       t.setAttribute('aria-label',(world.on[key]==='L'?'Lamp':world.on[key]==='F'?'Fan':'TV')+', switched off');
       delete world.on[key];
@@ -656,10 +801,12 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
 }
 function after(res){
   if(res==='bump'){finished=true;drawProg();setStatus('Bump! Line '+lineOf(errNode)+' drove into something. Fix it, then run again.',true);return true;}
+  if(res==='zap'){finished=true;drawProg();setStatus('Zap! Line '+lineOf(errNode)+' drove onto a live wire. Cut its power at the switch first, then the wire is safe.',true);return true;}
   if(res==='win'){finished=true;drawProg();win();return true;}
   if(res==='end'){finished=true;drawProg();var n=remaining();
     setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(huh.size?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
   drawProg();
+  if(res==='wall')setStatus('\u201cThe switch isn\u2019t here!\u201d Line '+lineOf(steps[pc-1].node)+' tried to power off something that is switched at the wall. Follow its cable to the switch. This costs you gold.',true);
   if(res==='huh')setStatus('Huh? Line '+lineOf(steps[pc-1].node)+' tried to power off, but nothing was there. The robot carries on, but a ? costs you gold.',true);
   return false;
 }
@@ -778,9 +925,9 @@ function endDrag(d,x,y){
 
 // ---------- winning ----------
 function win(){
-  var used=size(prog),fz=huh.size>0,m=medalFor(lv,used,fz),old=save.best[cur]||0;
-  if(m>old)save.best[cur]=m;
-  if(cur+2>save.open)save.open=Math.min(LEVELS.length,cur+2);
+  var used=size(prog),fz=huh.size>0,m=medalFor(lv,used,fz),bk=bkey(curW,cur),old=save.best[bk]||0,firstW2=curW===0&&cur===W1.length-1&&!save.best['7'];
+  if(m>old)save.best[bk]=m;
+  if(curW===0){if(cur+2>save.open)save.open=Math.min(W1.length,cur+2);}else if(cur+2>(save.open2||1))save.open2=Math.min(W2.length,cur+2);
   store();
   botEl.classList.add('hop');stars();
   setStatus('Everything is off. Well done!',false,true);
@@ -788,17 +935,21 @@ function win(){
     $('doneMedal').textContent=MEDAL[m].n.toUpperCase();$('doneMedal').style.background=MEDAL[m].c;
     var msg;
     if(m===3)msg='You used '+used+' blocks. That matches the best we know!';
-    else if(fz&&used<=lv.gold)msg='Only '+used+' blocks, but a Power off found nothing to switch off. Gold needs no ? marks.';
+    else if(fz&&used<=lv.gold)msg='Only '+used+' blocks, but '+(wallHuh.size?'a Power off was used on something switched at the wall':'a Power off found nothing to switch off')+'. Gold needs no ? marks.';
     else if(m===2)msg='You used '+used+' blocks. Gold needs '+lv.gold+'. Is there a pattern you could Repeat?';
     else msg='It works, using '+used+' blocks. Gold needs '+lv.gold+'. Look for a pattern: Repeat can save lots of blocks.';
+
+    var lastInWorld=cur>=LEVELS().length-1,more=curW<WORLDS.length-1;
+    $('next').hidden=lastInWorld&&!more;
+    $('next').textContent=lastInWorld?'Go to World '+(curW+2):'Next level';
+    if(firstW2)msg+=' World 2 is now unlocked!';
     $('doneMsg').textContent=msg;
-    $('next').hidden=cur>=LEVELS.length-1;
     $('again').textContent=m===3?'Play again':'Try for gold';
     $('done').hidden=false;$('next').hidden?$('again').focus():$('next').focus();
   },Math.max(600,spd()*1.5));
 }
 $('again').onclick=function(){$('done').hidden=true;resetWorld();setStatus('Your program is still here. Can you make it shorter?');};
-$('next').onclick=function(){$('done').hidden=true;startLevel(cur+1);};
+$('next').onclick=function(){$('done').hidden=true;if(cur>=LEVELS().length-1){curW++;startLevel(0);}else startLevel(cur+1);};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('done').hidden){$('again').click();}});
 var lastW=window.innerWidth;
 window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!$('play').hidden&&!running){buildRoom();resetWorld();}});
@@ -813,8 +964,8 @@ function parse(str){
     else out.push({op:ch});}return out;}
   return list();
 }
-window.__wab={LEVELS:LEVELS,start:startLevel,load:function(t){prog=parse(t);sel=null;edited();},
-  state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,size:size(prog)};}};
+window.__wab={WORLDS:WORLDS,start:function(i,w){curW=w||0;startLevel(i);},load:function(t){prog=parse(t);sel=null;edited();},
+  state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,open2:save.open2,world:curW,size:size(prog)};}};
 })();
 </script>
 </body>
