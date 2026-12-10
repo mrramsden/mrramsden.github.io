@@ -220,10 +220,10 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .zapping{animation:zapflash .45s}
 @keyframes zapflash{30%{background-color:#fff3c4}}
 .breeze{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:6px;transform:rotate(var(--rot));opacity:.85;transition:opacity .6s;
- background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(214,226,248,.8) 10px 14px,transparent 13px 26px);background-size:26px 100%;
+ background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(214,226,248,.85) 6px 22px,transparent 22px 30px);background-size:30px 100%;
  -webkit-mask:linear-gradient(transparent 15%,#000 30% 40%,transparent 50% 60%,#000 70% 80%,transparent 90%);mask:linear-gradient(transparent 15%,#000 30% 40%,transparent 50% 60%,#000 70% 80%,transparent 90%);animation:blow .7s linear infinite}
-@keyframes blow{to{background-position:26px 0}}
-.breeze.calm{opacity:0}
+@keyframes blow{to{background-position:30px 0}}
+.breeze.calm{opacity:0;transition:opacity 1.4s cubic-bezier(.5,0,.9,.6);animation-duration:2.6s}
 .fandir{z-index:5}
 .off .fandir{opacity:.3}
 .say{position:absolute;left:50%;bottom:104%;translate:-50% 0;white-space:nowrap;background:#fff;color:#0b1630;font:700 13px/1.2 Lexend,sans-serif;padding:6px 10px;border-radius:10px;opacity:0;scale:.6;transition:opacity .2s,scale .2s;z-index:10;pointer-events:none}
@@ -364,45 +364,45 @@ var W1=[
 ];
 
 // World 2: Live Wires. l t f = lamp, TV, fan wired to a wall switch S by wire =. Fans blow a breeze (dir) in a straight line.
-// Driving onto a live wire zaps the robot. Power off on the switch cuts the power. Driving INTO a breeze spins the robot right.
+// Driving onto a live wire zaps the robot. Power off on the switch cuts the power. Driving into a breeze carries the robot
+// to the far end of it; driving against the breeze is too windy (the run stops).
 var W2=[
- {name:'Follow the Cable',rows:['..l..','..=..','R.S..'],face:'E',gold:3,slots:8,blocks:'FLRPQ',
-  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]}],
-  goal:'New: <b>wall switches</b>. This lamp is wired to the switch on the floor. Use <b>Power off</b> on the switch to cut its power.',
-  hint:'Drive onto the switch, then Power off.'},
- {name:'Wire in the Way',rows:['RS=.L','..=..','..t..'],face:'E',gold:5,slots:9,blocks:'FLRPQ',
-  circuits:[{sw:[0,1],app:[2,2],wire:[[0,2],[1,2]]}],
-  goal:'Driving onto a <b>live wire</b> gives the robot a zap and stops the run. Cut the power first and the wire is safe.',
-  hint:'Power off at the switch first. Then the wire is safe to cross.'},
- {name:'Three in a Row',rows:['..l.l.l','..=.=.=','R.S.S.S'],face:'E',gold:4,slots:10,blocks:'FLRPQ',
-  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]},{sw:[2,4],app:[0,4],wire:[[1,4]]},{sw:[2,6],app:[0,6],wire:[[1,6]]}],
-  goal:'Three switches, three lamps. Spot the pattern.',
-  hint:'Reaching each switch and powering it off takes the same blocks every time.'},
- {name:'Flickering Lamp',rows:['R.l..','..=..','..==S'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
-  circuits:[{sw:[2,4],app:[0,2],wire:[[1,2],[2,2],[2,3]]}],
-  goal:'This lamp flickers because it is wired to a switch somewhere else. Powering off the lamp itself will not work.',
-  hint:'Follow the cable from the lamp to find its switch.'},
- {name:'Breezy',rows:['R.L.','....','....','...F'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
-  fans:[{pos:[3,3],dir:'N'}],
-  goal:'New: <b>fans</b>. A fan blows a breeze in front of it. Driving into the breeze spins the robot a quarter turn to the right.',
-  hint:'The breeze can do one of your turns for you.'},
- {name:'Two Switches',rows:['S.==SR','=.=...','t#l###'],face:'W',gold:5,slots:9,blocks:'FLRPQ',
-  circuits:[{sw:[0,0],app:[2,0],wire:[[1,0]]},{sw:[0,4],app:[2,2],wire:[[0,3],[0,2],[1,2]]}],
-  goal:'Two switches. One wire is in the way of the other switch. Which comes first?',
-  hint:'Cut the wire that is blocking you before you try to cross it.'},
- {name:'Night Shift',rows:['..l.l.l.','..=.=.=.','R.S.S.SF'],face:'E',gold:6,slots:10,blocks:'FLRPQ',
-  circuits:[{sw:[2,2],app:[0,2],wire:[[1,2]]},{sw:[2,4],app:[0,4],wire:[[1,4]]},{sw:[2,6],app:[0,6],wire:[[1,6]]}],
-  fans:[{pos:[2,7],dir:'N'}],
-  goal:'Three lamps on switches, then the fan at the end. Only ten slots, so the long way will not fit.',
-  hint:'Something happens three times, then one last Power off.'},
- {name:'Fan on a Wire',rows:['R.S=f','.....','....L'],face:'E',gold:7,slots:10,blocks:'FLRPQ',
-  circuits:[{sw:[0,2],app:[0,4],wire:[[0,3]]}],fans:[{pos:[0,4],dir:'S'}],
-  goal:'The fan is switched at the wall, and its breeze blows across the lamp. Gold needs one clever Repeat.',
-  hint:'Gold: the same six blocks, twice. One pass deals with the fan, the next with the lamp.'}
+ {name:'Follow the Cable',rows:['R.l','..=','S=='],face:'E',gold:4,slots:8,blocks:'FLRPQ',
+  circuits:[{sw:[2,0],app:[0,2],wire:[[1,2],[2,2],[2,1]]}],
+  goal:'New: <b>wall switches</b>. This lamp is wired to a switch. Powering off the lamp itself will not work: follow the cable and use <b>Power off</b> on the switch.',
+  hint:'The cable goes down and round to the switch in the corner.'},
+ {name:'Wire in the Way',rows:['..S..','R.=.L','..t..'],face:'E',gold:8,slots:12,blocks:'FLRPQ',
+  circuits:[{sw:[0,2],app:[2,2],wire:[[1,2]]}],
+  goal:'Driving onto a <b>live wire</b> zaps the robot and stops the run. The switch is not on your way: you will have to go round.',
+  hint:'Go up to the switch, cut the power, then come back down to the lamp on the far side.'},
+ {name:'Flickering Lamp',rows:['R..l.','.##=.','.#S=.','.....'],face:'E',gold:8,slots:12,blocks:'FLRPQ',
+  circuits:[{sw:[2,2],app:[0,3],wire:[[1,3],[2,3]]}],
+  goal:'The flickering lamp is wired to a switch tucked away behind the furniture. Find the only way in.',
+  hint:'The switch can only be reached from underneath.'},
+ {name:'Behind You',rows:['..L..','S===t','.....','..R..'],face:'N',gold:8,slots:12,blocks:'FLRPQ',
+  circuits:[{sw:[1,0],app:[1,4],wire:[[1,1],[1,2],[1,3]]}],
+  goal:'A live wire stretches right across the room. The lamp is on the other side.',
+  hint:'The switch is at the left-hand end of the wire.'},
+ {name:'Ride the Breeze',rows:['.....','F...L','.....','R....'],face:'N',gold:7,slots:11,blocks:'FLRPQ',
+  fans:[{pos:[1,0],dir:'E'}],
+  goal:'New: <b>fans</b>. Drive into a fan’s breeze and it blows you right to the end. You cannot drive against the wind. Everything must be switched off, fans too.',
+  hint:'Riding the breeze is fun, but how would you get back to the fan afterwards?'},
+ {name:'Tailwind',rows:['F.L.L','.....','.R...'],face:'N',gold:9,slots:12,blocks:'FLRPQ',
+  fans:[{pos:[0,0],dir:'E'}],
+  goal:'Two lamps in the breeze. The breeze will not let you stop halfway along it.',
+  hint:'Switch the fan off first. You can reach it from below, but not against the wind.'},
+ {name:'Wind Gate',rows:['L...','....','...F','R...'],face:'N',gold:9,slots:12,blocks:'FLRPQ',
+  fans:[{pos:[2,3],dir:'W'}],
+  goal:'The fan blows across the room. You cannot walk up its breeze to reach it.',
+  hint:'Get to the fan from above or below, not along the breeze.'},
+ {name:'Crosswind',rows:['S==...','..=...','F.=..L','..=...','R.t...'],face:'N',gold:9,slots:12,blocks:'FLRPQ',
+  circuits:[{sw:[0,0],app:[4,2],wire:[[0,1],[0,2],[1,2],[2,2],[3,2]]}],fans:[{pos:[2,0],dir:'E'}],
+  goal:'A breeze, a live wire and a lamp. Riding the breeze would blow you straight into the wire. Only twelve slots.',
+  hint:'Fan, then switch, then across the top and down to the lamp. Gold: the same pattern, twice.'}
 ];
 var WORLDS=[
  {title:'World 1: Power Down',blurb:'Forward, turn, power off and Repeat. Spot the pattern for gold.',levels:W1},
- {title:'World 2: Live Wires',blurb:'Wall switches, live wires and fans that spin you round. Cut the power at the source.',levels:W2}
+ {title:'World 2: Live Wires',blurb:'Wall switches, live wires and fans that blow you along. Cut the power at the source.',levels:W2}
 ];
 var curW=0;
 function LEVELS(){return WORLDS[curW].levels;}
@@ -798,16 +798,28 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
       return 'bump';
     }
     var k2=nr+','+nc,wc=lv._wire[k2];
+    var windy=lv._breeze.filter(function(b){return world.on[b.key]&&world.d===(b.dir+2)%4&&(b.cells.indexOf(k2)>=0||b.cells.indexOf(world.r+','+world.c)>=0);})[0];
+    if(windy){errNode=st.node;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');say('Too windy!');return 'wind';}
     if(wc&&world.on[wc.app.join()]){
       errNode=st.node;botEl.classList.remove('zapped');void botEl.offsetWidth;botEl.classList.add('zapped');
       sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');zapBolts(d);
       var wt=tileEls[nr][nc];wt.classList.remove('zapping');void wt.offsetWidth;wt.classList.add('zapping');
       return 'zap';
     }
-    var wasB=breezy(world.r+','+world.c),nowB=breezy(k2);
-    world.r=nr;world.c=nc;
-    if(nowB&&!wasB){world.d=(world.d+1)%4;angle+=90;botEl.classList.remove('gust');void botEl.offsetWidth;botEl.classList.add('gust');}
-    placeBot();moving();
+    world.r=nr;world.c=nc;placeBot();moving();
+    var bz=lv._breeze.filter(function(b){return world.on[b.key]&&b.cells.indexOf(k2)>=0;})[0];
+    if(bz){ // blown to the far end of the air column
+      var fd=DIRS[bz.dir],cr=nr,cc=nc,zapped=false;
+      for(;;){var tr=cr+fd[0],tc=cc+fd[1];if(bz.cells.indexOf(tr+','+tc)<0)break;
+        var tw=lv._wire[tr+','+tc];if(tw&&world.on[tw.app.join()]){zapped=true;break;}cr=tr;cc=tc;}
+      if(cr!==nr||cc!==nc||zapped){
+        world.r=cr;world.c=cc;
+        setTimeout(function(){placeBot();botEl.classList.remove('gust');void botEl.offsetWidth;botEl.classList.add('gust');},Math.round(spd()*0.45));
+      }
+      if(zapped){errNode=st.node;var zr=cr+fd[0],zc=cc+fd[1];
+        setTimeout(function(){botEl.classList.remove('zapped');void botEl.offsetWidth;botEl.classList.add('zapped');zapBolts(fd);var t2=tileEls[zr][zc];t2.classList.remove('zapping');void t2.offsetWidth;t2.classList.add('zapping');},Math.round(spd()*0.8));
+        return 'zap';}
+    }
   }else if(o==='L'){world.d=(world.d+3)%4;angle-=90;placeBot();}
   else if(o==='R'){world.d=(world.d+1)%4;angle+=90;placeBot();}
   else if(o==='P'){
@@ -834,10 +846,11 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
 }
 function after(res){
   if(res==='bump'){finished=true;drawProg();setStatus('Bump! Line '+lineOf(errNode)+' drove into something. Fix it, then run again.',true);return true;}
-  if(res==='zap'){finished=true;drawProg();setStatus('Zap! Line '+lineOf(errNode)+' drove onto a live wire. Cut its power at the switch first, then the wire is safe.',true);return true;}
+  if(res==='wind'){finished=true;drawProg();setStatus('Too windy! Line '+lineOf(errNode)+' tried to drive against a fan\u2019s breeze. Switch the fan off first, or find another way round.',true);return true;}
+  if(res==='zap'){finished=true;drawProg();setStatus('Zap! Line '+lineOf(errNode)+' took the robot onto a live wire. Cut its power at the switch first, then the wire is safe.',true);return true;}
   if(res==='win'){finished=true;drawProg();win();return true;}
   if(res==='end'){finished=true;drawProg();var n=remaining();
-    setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(huh.size?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
+    setStatus('The program has finished, but '+n+(n===1?' thing is':' things are')+' still switched on.'+(wallHuh.size?' Look at the lines marked ?: something there is switched at the wall, so follow its cable.':huh.size?' Check the lines marked ? too: nothing was there to switch off.':''),true);return true;}
   drawProg();
   if(res==='wall')setStatus('\u201cThe switch isn\u2019t here!\u201d Line '+lineOf(steps[pc-1].node)+' tried to power off something that is switched at the wall. Follow its cable to the switch. This costs you gold.',true);
   if(res==='huh')setStatus('Huh? Line '+lineOf(steps[pc-1].node)+' tried to power off, but nothing was there. The robot carries on, but a ? costs you gold.',true);
@@ -998,7 +1011,7 @@ function parse(str){
   return list();
 }
 window.__wab={WORLDS:WORLDS,start:function(i,w){curW=w||0;startLevel(i);},load:function(t){prog=parse(t);sel=null;edited();},
-  state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,open2:save.open2,world:curW,size:size(prog)};}};
+  state:function(){return {pc:pc,finished:finished,on:Object.keys(world.on).length,err:errNode?lineOf(errNode):null,huh:huh.size,running:running,best:save.best,open:save.open,open2:save.open2,world:curW,r:world.r,c:world.c,d:world.d,size:size(prog)};}};
 })();
 </script>
 </body>
