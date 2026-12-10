@@ -231,6 +231,25 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .say.show{opacity:1;scale:1}
 .gust .botbody{animation:gust .5s ease-out}
 @keyframes gust{40%{transform:scale(1.15) rotate(-12deg)}}
+
+.cable .cbase{animation:hum 1.1s ease-in-out infinite}
+@keyframes hum{50%{stroke:#ffd257;filter:drop-shadow(0 0 6px rgba(255,214,90,1))}}
+.dead .cable .cbase{animation:none}
+.zz{fill:none;stroke:#fffbe0;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffd257);opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:fizz 1.4s steps(1) infinite}
+@keyframes fizz{0%{opacity:1;transform:scale(1)}6%{opacity:.6;transform:scale(1.25) rotate(20deg)}12%{opacity:0}100%{opacity:0}}
+.dead .zz{display:none}
+.zapped .botbody{animation:jolt .75s linear}
+@keyframes jolt{0%,100%{transform:none;filter:none}
+ 8%{transform:translate(-7%,3%) rotate(-6deg);filter:brightness(2.2) saturate(.3)}
+ 16%{transform:translate(7%,-3%) rotate(6deg);filter:none}
+ 24%{transform:translate(-6%,-2%) rotate(-5deg);filter:brightness(2.2) saturate(.3)}
+ 32%{transform:translate(6%,2%) rotate(5deg);filter:none}
+ 40%{transform:translate(-4%,1%) rotate(-3deg);filter:brightness(1.8)}
+ 52%{transform:translate(3%,-1%) rotate(2deg);filter:none}
+ 64%{transform:translate(-2%,0) rotate(-1deg)}}
+.zbolt{position:absolute;z-index:9;pointer-events:none;animation:bolt .65s ease-out forwards}
+.zbolt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px #ffd257)}
+@keyframes bolt{from{opacity:1;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1)}}
 @media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -580,7 +599,14 @@ function cableSvg(dirs,full){
   var ends=[[64,32],[32,64],[0,32],[32,0]],p='';
   dirs.forEach(function(k){p+='M32 32L'+ends[k][0]+' '+ends[k][1];});
   if(full&&dirs.length===1)p+='M32 32L'+(64-ends[dirs[0]][0])+' '+(64-ends[dirs[0]][1]);
-  return '<svg class="cable" viewBox="0 0 64 64" aria-hidden="true"><path class="cbase" d="'+p+'"/><path class="cspark" d="'+p+'"/></svg>';
+  var zz='';
+  if(full){ // little sparks that crackle along a live wire, each tile on its own rhythm
+    var spots=[[32,32]];dirs.forEach(function(k){spots.push([(32+ends[k][0])/2,(32+ends[k][1])/2]);});
+    spots.forEach(function(pt,n){
+      zz+='<g transform="translate('+pt[0]+' '+pt[1]+')"><path class="zz" style="animation-delay:-'+(Math.random()*1.6).toFixed(2)+'s;animation-duration:'+(1.1+Math.random()*0.9).toFixed(2)+'s" d="M-3-13l7 10-6 2 6 13M-11-2l6 3M6 4l6-2" /></g>';
+    });
+  }
+  return '<svg class="cable" viewBox="0 0 64 64" aria-hidden="true"><path class="cbase" d="'+p+'"/><path class="cspark" d="'+p+'"/>'+zz+'</svg>';
 }
 function switchSvg(){return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="13" width="30" height="38" rx="6" fill="#e8edf5" stroke="#9aa8c2" stroke-width="2"/><rect class="rocker" x="24" y="19" width="16" height="26" rx="4" fill="#cbd5e1"/><rect class="rockon" x="24" y="19" width="16" height="12" rx="4" fill="#94a3b8"/><circle class="swled" cx="32" cy="40" r="3.5" fill="#ef4444"/></svg>';}
 function fanArrow(key){var b=lv._breeze.filter(function(x){return x.key===key;})[0];if(!b)return '';return '<svg class="fandir" viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate('+(b.dir*90)+'deg)"><path d="M52 24l9 8-9 8" fill="none" stroke="#c9d6ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
@@ -593,6 +619,16 @@ function cut(c){
   c.wire.forEach(function(w){var x=tileEls[w[0]][w[1]];x.classList.add('dead');x.setAttribute('aria-label','Dead wire, safe to cross');});
   t=tileEls[c.sw[0]][c.sw[1]];t.classList.add('dead');t.setAttribute('aria-label','Wall switch, power off');zap(t);
   calm(ak);dim();
+}
+function zapBolts(d){ // jagged bolts burst out around the robot
+  var s=botEl._size+4,cx=world.c*s+botEl._size/2+d[1]*botEl._size*0.35,cy=world.r*s+botEl._size/2+d[0]*botEl._size*0.35;
+  for(var i=0;i<6;i++){
+    var b=document.createElement('div');b.className='zbolt';var a=i/6*Math.PI*2+0.3,r=botEl._size*0.55;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1L4 14h6l-1 9 9-13h-6z" fill="#ffe066" stroke="#fff" stroke-width="1"/></svg>';
+    b.style.width=b.style.height=Math.round(botEl._size*0.3)+'px';
+    b.style.left=cx+'px';b.style.top=cy+'px';b.style.setProperty('--dx',Math.round(Math.cos(a)*r)+'px');b.style.setProperty('--dy',Math.round(Math.sin(a)*r)+'px');
+    $('grid').appendChild(b);(function(x){setTimeout(function(){x.remove();},700);})(b);
+  }
 }
 function say(text){var b=botEl.querySelector('.say');b.textContent=text;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(say.t);say.t=setTimeout(function(){b.classList.remove('show');},Math.max(1600,spd()*3));}
 
@@ -614,8 +650,8 @@ function resetWorld(){
   }
   lv._breeze.forEach(function(b){b.cells.forEach(function(k){var p=k.split(','),bz=document.createElement('div');bz.className='breeze';bz.setAttribute('data-fan',b.key);bz.style.setProperty('--rot',(b.dir*90)+'deg');tileEls[+p[0]][+p[1]].appendChild(bz);});});
   pc=0;finished=false;errNode=null;huh=new Set();wallHuh=new Set();steps=[];angle=world.d*90;
-  placeBot(true);botEl.classList.remove('bump','hop','moving');world.total=remaining();dim();
-  [].slice.call(document.querySelectorAll('.star,.puff,.ring')).forEach(function(x){x.remove();});
+  placeBot(true);botEl.classList.remove('bump','hop','moving','zapped');world.total=remaining();dim();
+  [].slice.call(document.querySelectorAll('.star,.puff,.ring,.zbolt')).forEach(function(x){x.remove();});
   var sb=botEl.querySelector('.say');if(sb)sb.classList.remove('show');
   drawProg();
 }
@@ -766,8 +802,8 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
     }
     var k2=nr+','+nc,wc=lv._wire[k2];
     if(wc&&world.on[wc.app.join()]){
-      errNode=st.node;botEl.classList.remove('bump');void botEl.offsetWidth;botEl.classList.add('bump');
-      sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');
+      errNode=st.node;botEl.classList.remove('zapped');void botEl.offsetWidth;botEl.classList.add('zapped');
+      sparkEl.classList.remove('show');void sparkEl.offsetWidth;sparkEl.classList.add('show');zapBolts(d);
       var wt=tileEls[nr][nc];wt.classList.remove('zapping');void wt.offsetWidth;wt.classList.add('zapping');
       return 'zap';
     }
