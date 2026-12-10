@@ -250,6 +250,9 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .zbolt{position:absolute;z-index:9;pointer-events:none;animation:bolt .65s ease-out forwards}
 .zbolt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px #ffd257)}
 @keyframes bolt{from{opacity:1;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1)}}
+.blown .botbody{animation:flap .2s ease-in-out infinite alternate}
+@keyframes flap{0%{transform:rotate(-16deg) scale(.95) translateY(-3%)}100%{transform:rotate(16deg) scale(1.05) translateY(3%)}}
+.blown .botsvg{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 @media (max-width:480px){.loophead .tm{display:none}.cnt button{width:32px;height:32px}.rail{width:calc(var(--d) * 12px)}.row{gap:6px}.ln{width:16px}.blk{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -526,7 +529,7 @@ function clean(list,depth){ // validate a saved program
 }
 
 // ---------- play ----------
-var cur=0,lv=null,prog=[],sel=null,steps=[],huh=new Set(),wallHuh=new Set(),errNode=null;
+var extraWait=0,cur=0,lv=null,prog=[],sel=null,steps=[],huh=new Set(),wallHuh=new Set(),errNode=null;
 var world=null,pc=0,running=false,token=0,finished=false;
 var tileEls=[],botEl=null,bubbleEl=null,sparkEl=null,angle=0;
 
@@ -815,12 +818,17 @@ function doStep(){ // returns 'ok' | 'bump' | 'win' | 'end' | 'huh'
       var fd=DIRS[bz.dir],cr=nr,cc=nc,zapped=false;
       for(;;){var tr=cr+fd[0],tc=cc+fd[1];if(bz.cells.indexOf(tr+','+tc)<0)break;
         var tw=lv._wire[tr+','+tc];if(tw&&world.on[tw.app.join()]){zapped=true;break;}cr=tr;cc=tc;}
+      var dist=Math.abs(cr-nr)+Math.abs(cc-nc)+(zapped?1:0),lead=Math.round(spd()*0.5),carryMs=Math.round(Math.max(420,dist*Math.max(260,spd()*0.75)));
       if(cr!==nr||cc!==nc||zapped){
-        world.r=cr;world.c=cc;
-        setTimeout(function(){placeBot();botEl.classList.remove('gust');void botEl.offsetWidth;botEl.classList.add('gust');},Math.round(spd()*0.45));
+        world.r=cr;world.c=cc;extraWait=lead+carryMs;
+        setTimeout(function(){ // the robot is blown along, flapping about, a little slower than a normal move
+          botEl.style.transition='transform '+carryMs+'ms cubic-bezier(.35,.05,.45,1)';
+          botEl.classList.add('blown');placeBot();
+          setTimeout(function(){botEl.classList.remove('blown');botEl.style.transition='';},carryMs);
+        },lead);
       }
       if(zapped){errNode=st.node;var zr=cr+fd[0],zc=cc+fd[1];
-        setTimeout(function(){botEl.classList.remove('zapped');void botEl.offsetWidth;botEl.classList.add('zapped');zapBolts(fd);var t2=tileEls[zr][zc];t2.classList.remove('zapping');void t2.offsetWidth;t2.classList.add('zapping');},Math.round(spd()*0.8));
+        setTimeout(function(){botEl.classList.remove('zapped');void botEl.offsetWidth;botEl.classList.add('zapped');zapBolts(fd);var t2=tileEls[zr][zc];t2.classList.remove('zapping');void t2.offsetWidth;t2.classList.add('zapping');},lead+carryMs);
         return 'zap';}
     }
   }else if(o==='L'){world.d=(world.d+3)%4;angle-=90;placeBot();}
@@ -867,7 +875,7 @@ $('run').onclick=async function(){
   while(token===my){
     var res=doStep(),stop=after(res);
     if(stop)break;
-    await wait(spd());
+    var ew=extraWait;extraWait=0;await wait(spd()+ew);
   }
   if(token===my){running=false;drawProg();}
 };
