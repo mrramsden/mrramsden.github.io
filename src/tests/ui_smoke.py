@@ -18,7 +18,8 @@ from solutions4 import GOOD as G4         # noqa: E402
 
 # section page -> the pages its cards should open
 SECTIONS = {
-    "christmas/": ["../ks3/year-7/operation-present-vault.html", "../ks3/year-9/neko-christmas.html", "../ks5/neko-christmas.html"],
+    # Christmas card is hidden out of season: uncomment this line when it comes back (see src/_readme.md)
+    # "christmas/": ["../ks3/year-7/operation-present-vault.html", "../ks3/year-9/neko-christmas.html", "../ks5/neko-christmas.html"],
     "games/": ["watts-and-bots.html", "2048-binary.html", "../ks4/gcse-jeopardy.html", "../ks5/alevel-jeopardy.html"],
     "ks3/": ["year-7/", "year-8/", "year-9/"],
     "ks3/year-7/": ["html-setup.html", "html-reference.html", "microbit-mission-control.html", "operation-present-vault.html"],
@@ -78,7 +79,7 @@ async def main(base):
 
         await pg.goto(base)
         cards = await pg.locator("a.card").count()
-        print("welcome page cards:", cards); problems += cards != 6
+        print("welcome page cards:", cards); problems += cards != 5  # 6 when the Christmas card is showing
         await pg.screenshot(path=os.path.join(HERE, "smoke_menu.png"), full_page=True)
         for sec, pages in SECTIONS.items():
             # reach each section page the way a pupil would: by clicking its card on the page above
