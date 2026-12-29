@@ -64,6 +64,7 @@ PAGES = {
          "The pseudocode playground with the A Level extras, and Python challenge boards from procedural to object-oriented.",
          "The same playground as GCSE with the A Level extras, then Python challenge boards to build real programs.", [
             ("Pseudocode", "byVal and byRef, classes and inheritance, on top of everything from GCSE.", ["ks4/pseudocode-playground.html@ks5"]),
+            ("Learn it", "Start here if classes and objects are new, or if you need a refresher.", ["ks5/oop-monster-workshop.html"]),
             ("Python challenges", "Challenge boards to work through in your own Python editor. Each card has hints and a worked answer when you need it.",
              ["ks5/robot-game-procedural.html", "ks5/robot-game-oop.html", "ks5/shelter-project.html", "ks5/ashwood-manor.html", "ks4/crystal-caves.html@ks5", "ks5/noticeboard.html", "ks5/cheque-printer.html", "ks5/neko-christmas.html"]),
         ]),

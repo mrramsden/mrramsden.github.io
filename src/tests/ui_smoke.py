@@ -34,7 +34,7 @@ SECTIONS = {
     "ks4/revision/": ["../gcse-jeopardy.html", "../../games/2048-binary.html"],
     "ks5/": ["algorithms/", "programming/", "theory/", "revision/"],
     "ks5/algorithms/": ["../algorithms-lab.html", "../merge-sort-recursion.html", "../dijkstra-table-method.html", "../a-star-table-method.html", "../../ks4/sorting-visualiser.html"],
-    "ks5/programming/": ["../../ks4/pseudocode-playground.html", "../robot-game-procedural.html", "../robot-game-oop.html", "../shelter-project.html", "../ashwood-manor.html", "../../ks4/crystal-caves.html", "../noticeboard.html", "../cheque-printer.html", "../neko-christmas.html"],
+    "ks5/programming/": ["../../ks4/pseudocode-playground.html", "../oop-monster-workshop.html", "../robot-game-procedural.html", "../robot-game-oop.html", "../shelter-project.html", "../ashwood-manor.html", "../../ks4/crystal-caves.html", "../noticeboard.html", "../cheque-printer.html", "../neko-christmas.html"],
     "ks5/theory/": ["../boolean-algebra-slips.html"],
     "ks5/revision/": ["../alevel-jeopardy.html", "../../games/2048-binary.html"],
 }

@@ -229,5 +229,12 @@
   "t": "Revision Jeopardy: A Level",
   "d": "Pick a topic and play in teams: object-oriented programming, data structures, databases and computational thinking.",
   "go": "Play Jeopardy &rarr;"
+ },
+ "ks5/oop-monster-workshop.html": {
+  "c": "var(--blue)",
+  "icon": "book",
+  "t": "The Monster Workshop: OOP from scratch",
+  "d": "Ten object-oriented ideas, from class to polymorphism, built into one growing Python program. Runs in the page and checks your code, with OCR and AQA exam notes, questions and a glossary.",
+  "go": "Open the workshop &rarr;"
  }
 }
